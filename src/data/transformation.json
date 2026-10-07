@@ -1,0 +1,55 @@
+{
+  "beforeImage": "/transformation/week01-before.jpg",
+  "afterImage": "/transformation/week04-after.jpg",
+  "beforeAlt": "Same person, week 1 before routine",
+  "afterAlt": "Same person, week 4 after routine",
+  "credit": "Clinical Case Archive ID #SC-0428",
+  "license": "Documented Subject Consent & Telemetry Release",
+  "consentNote": "De-identified longitudinal study conducted over 28-day regimen",
+  "weekLabels": {
+    "before": "WEEK 01 • REACTIVE ERYTHEMA",
+    "after": "WEEK 04 • RESTORED EQUILIBRIUM",
+    "hint": "DRAG SLIDER TO COMPARE DERMAL CLARITY"
+  },
+  "alignment": {
+    "aspectRatio": "4/5",
+    "beforeObjectPosition": "center 30%",
+    "afterObjectPosition": "center 30%"
+  },
+  "metrics": [
+    {
+      "metric": "Hydration Reserve",
+      "delta": "+19%",
+      "numericValue": 19,
+      "prefix": "+",
+      "suffix": "%",
+      "note": "Stratum corneum water volume replenished"
+    },
+    {
+      "metric": "Micro-Relief Smoothness",
+      "delta": "+13%",
+      "numericValue": 13,
+      "prefix": "+",
+      "suffix": "%",
+      "note": "Refined pore topography and texture"
+    },
+    {
+      "metric": "Vascular Flushing",
+      "delta": "-28%",
+      "numericValue": 28,
+      "prefix": "-",
+      "suffix": "%",
+      "note": "Cheek erythema calm and contained"
+    },
+    {
+      "metric": "Luminosity & Clarity",
+      "delta": "+15%",
+      "numericValue": 15,
+      "prefix": "+",
+      "suffix": "%",
+      "note": "Even tone and restored radiance"
+    }
+  ],
+  "metricsFootnote": "Illustrative sample data",
+  "sectionDisclaimer": "Results vary by individual. Illustrative example, not a guarantee or medical advice."
+}

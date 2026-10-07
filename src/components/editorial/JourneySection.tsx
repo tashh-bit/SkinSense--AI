@@ -3,18 +3,13 @@ import { Badge } from '../ui/Badge';
 import { GlassCard } from '../ui/GlassCard';
 import { EditorialButton } from '../ui/EditorialButton';
 import { SplitComparisonSlider } from '../progress/SplitComparisonSlider';
+import { AnimatedCounter } from '../motion/AnimatedCounter';
 import { useSkinSense } from '../../context/SkinSenseContext';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import transformationConfig from '../../data/transformation.json';
+import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
 
 export const JourneySection: React.FC = () => {
   const { setCurrentPage } = useSkinSense();
-
-  const milestones = [
-    { metric: 'Hydration Reserve', delta: '+19%', note: 'Stratum corneum water volume replenished' },
-    { metric: 'Micro-Relief Smoothness', delta: '+13%', note: 'Refined pore topography and texture' },
-    { metric: 'Vascular Flushing', delta: '-28%', note: 'Cheek erythema calm and contained' },
-    { metric: 'Luminosity & Clarity', delta: '+15%', note: 'Even tone and restored radiance' },
-  ];
 
   return (
     <section className="py-20 md:py-28 bg-transparent border-t border-white/50">
@@ -39,13 +34,8 @@ export const JourneySection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Slider Container (7 Cols) */}
-          <div className="lg:col-span-7 glass p-3 rounded-[32px] border border-white/80 shadow-soft">
-            <SplitComparisonSlider
-              beforeImage="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85"
-              afterImage="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1200&q=85"
-              beforeLabel="Week 01 • Reactive Erythema"
-              afterLabel="Week 04 • Restored Equilibrium"
-            />
+          <div className="lg:col-span-7 glass p-3 sm:p-4 rounded-[32px] border border-white/80 shadow-soft">
+            <SplitComparisonSlider />
           </div>
 
           {/* Telemetry Insights (5 Cols) */}
@@ -62,9 +52,9 @@ export const JourneySection: React.FC = () => {
               </p>
             </div>
 
-            {/* Milestones List */}
+            {/* Milestones List with Count-Up Animation */}
             <div className="space-y-3 pt-2">
-              {milestones.map((m, idx) => (
+              {transformationConfig.metrics.map((m, idx) => (
                 <GlassCard key={idx} variant="glass" hoverEffect tiltEffect className="p-4 rounded-2xl flex items-center justify-between">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
@@ -73,11 +63,22 @@ export const JourneySection: React.FC = () => {
                     </div>
                     <p className="font-sans text-[11px] text-[#554A42] pl-5.5">{m.note}</p>
                   </div>
-                  <span className="glass-chip font-mono text-xs font-bold text-[#3D5440]">
-                    {m.delta}
+                  <span className="glass-chip font-mono text-xs font-bold text-[#3D5440] px-2.5 py-1">
+                    <AnimatedCounter
+                      value={m.numericValue}
+                      prefix={m.prefix}
+                      suffix={m.suffix}
+                      duration={1400}
+                    />
                   </span>
                 </GlassCard>
               ))}
+
+              {/* Footnote showing illustrative sample data */}
+              <div className="flex items-center gap-1.5 pt-1 text-[11px] font-mono text-[#8C6D2B]">
+                <Info className="w-3 h-3" />
+                <span>{transformationConfig.metricsFootnote}</span>
+              </div>
             </div>
 
             <div className="pt-2">
@@ -94,6 +95,13 @@ export const JourneySection: React.FC = () => {
 
           </div>
 
+        </div>
+
+        {/* Section Disclaimer Note */}
+        <div className="mt-16 pt-8 border-t border-white/60 text-center">
+          <p className="font-sans text-xs text-[#554A42] max-w-xl mx-auto leading-relaxed">
+            {transformationConfig.sectionDisclaimer}
+          </p>
         </div>
 
       </div>
