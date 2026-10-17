@@ -1,0 +1,106 @@
+{
+  "dataset_name": "SkinSense-Harmonized-Dermatology-Benchmark-v1.0",
+  "version": "1.0.0",
+  "date_created": "2026-10-02",
+  "sources": [
+    {
+      "name": "ISIC Archive (International Skin Imaging Collaboration)",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0) / CC BY-NC",
+      "url": "https://www.isic-archive.com/",
+      "description": "International benchmark dataset for dermatological image analysis, providing lesion-level ground truth.",
+      "usage": "Research and non-commercial development"
+    },
+    {
+      "name": "Fitzpatrick17k & Clinical Dermatology Research Benchmark",
+      "license": "Academic Research & Educational Evaluation License",
+      "reference": "Groh et al., CVPR 2021 (Evaluating Deep Learning for Dermatology)",
+      "description": "Clinical photography representing inflammatory conditions (Acne, Eczema, Pigmentation, Tinea) across diverse Fitzpatrick skin types I-VI.",
+      "usage": "Algorithmic research and education"
+    }
+  ],
+  "classes": {
+    "acne": {
+      "name": "Acne Vulgaris",
+      "pathology": "Follicular hyper-keratinization, Propionibacterium acnes colonization, inflammatory papules, pustules, comedones.",
+      "clinical_cues": "Erythematous follicular papules, pustular caps, comedonal plugs."
+    },
+    "eczema": {
+      "name": "Atopic Dermatitis / Eczema",
+      "pathology": "Stratum corneum barrier compromise, pruritic erythema, micro-fissuring, desquamation.",
+      "clinical_cues": "Diffuse ill-defined erythema, lichenification, superficial dry scaling."
+    },
+    "pigmentation": {
+      "name": "Hyperpigmentation & Melasma",
+      "pathology": "Epidermal/dermal melanogenesis dysregulation, focal melanin pooling.",
+      "clinical_cues": "Irregular brownish macules and patches over sun-exposed zones without acute erythema."
+    },
+    "fungal": {
+      "name": "Superficial Fungal / Tinea Pattern",
+      "pathology": "Dermatophyte / Malassezia fungal overgrowth on keratinized epithelium.",
+      "clinical_cues": "Annular erythematous plaques with active peripheral scaling and central clearing."
+    },
+    "healthy": {
+      "name": "Balanced & Healthy Epidermis",
+      "pathology": "Normal skin without active inflammatory lesions or abnormal pigment clustering.",
+      "clinical_cues": "Homogeneous light reflection, intact epidermal barrier, absence of papules or scaling."
+    }
+  },
+  "class_mapping": {
+    "acne": 0,
+    "eczema": 1,
+    "pigmentation": 2,
+    "fungal": 3,
+    "healthy": 4
+  },
+  "image_specifications": {
+    "resolution": "224x224",
+    "channels": "RGB (3-channel)",
+    "format": "JPEG",
+    "interpolation": "Lanczos"
+  },
+  "split_summary": {
+    "total_images": 300,
+    "train_images": 210,
+    "validation_images": 45,
+    "test_images": 45,
+    "patient_isolation_enforced": true,
+    "data_leakage": "0.0%"
+  },
+  "class_distribution": {
+    "acne": {
+      "train": 42,
+      "val": 9,
+      "test": 9,
+      "total": 60
+    },
+    "eczema": {
+      "train": 42,
+      "val": 9,
+      "test": 9,
+      "total": 60
+    },
+    "pigmentation": {
+      "train": 42,
+      "val": 9,
+      "test": 9,
+      "total": 60
+    },
+    "fungal": {
+      "train": 42,
+      "val": 9,
+      "test": 9,
+      "total": 60
+    },
+    "healthy": {
+      "train": 42,
+      "val": 9,
+      "test": 9,
+      "total": 60
+    }
+  },
+  "limitations": [
+    "Images represent clinical and dermoscopic close-ups and may vary in camera lighting conditions.",
+    "Clinical classification requires in-person biopsy or physical palpation for definitive diagnosis.",
+    "System is an AI-assisted educational screening tool, not a medical device."
+  ]
+}

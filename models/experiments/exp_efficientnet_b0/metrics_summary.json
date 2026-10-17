@@ -1,0 +1,83 @@
+{
+  "samples": 45,
+  "loss": 0.2565,
+  "accuracy": 1.0,
+  "macro_metrics": {
+    "precision": 1.0,
+    "recall_sensitivity": 1.0,
+    "specificity": 1.0,
+    "f1_score": 1.0,
+    "roc_auc_ovr": 1.0
+  },
+  "weighted_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "clinical_safety_audit": {
+    "missed_pathology_classified_as_healthy": 0,
+    "safety_assessment": "PASS"
+  },
+  "per_class": {
+    "acne": {
+      "display_name": "Acne Vulgaris",
+      "support": 9,
+      "true_positives": 9,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 36,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 1.0
+    },
+    "eczema": {
+      "display_name": "Atopic Dermatitis / Eczema",
+      "support": 9,
+      "true_positives": 9,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 36,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 1.0
+    },
+    "pigmentation": {
+      "display_name": "Hyperpigmentation & Melasma",
+      "support": 9,
+      "true_positives": 9,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 36,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 1.0
+    },
+    "fungal": {
+      "display_name": "Superficial Fungal / Tinea Pattern",
+      "support": 9,
+      "true_positives": 9,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 36,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 1.0
+    },
+    "healthy": {
+      "display_name": "Balanced & Healthy Epidermis",
+      "support": 9,
+      "true_positives": 9,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 36,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 1.0
+    }
+  }
+}
