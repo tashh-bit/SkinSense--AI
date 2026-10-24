@@ -22,8 +22,8 @@ EXPERIMENTS_DIR = MODELS_DIR / "experiments"
 for p in [RAW_DATA_DIR, TRAIN_DIR, VAL_DIR, TEST_DIR, METADATA_DIR, CHECKPOINTS_DIR, EXPERIMENTS_DIR]:
     p.mkdir(parents=True, exist_ok=True)
 
-# Target Diagnostic Classes
-CLASSES = ["acne", "eczema", "pigmentation", "fungal", "healthy"]
+# Target Diagnostic Classes (6 Clinical Classes: 4 conditions + Healthy + Other fallback)
+CLASSES = ["acne", "eczema", "pigmentation", "fungal", "healthy", "other"]
 CLASS_TO_IDX = {cls_name: idx for idx, cls_name in enumerate(CLASSES)}
 IDX_TO_CLASS = {idx: cls_name for idx, cls_name in enumerate(CLASSES)}
 NUM_CLASSES = len(CLASSES)
@@ -34,8 +34,14 @@ CLASS_DISPLAY_NAMES = {
     "eczema": "Atopic Dermatitis / Eczema",
     "pigmentation": "Hyperpigmentation & Melasma",
     "fungal": "Superficial Fungal / Tinea Pattern",
-    "healthy": "Balanced & Healthy Epidermis"
+    "healthy": "Balanced & Healthy Epidermis",
+    "other": "Out-of-Distribution / Non-Skin / Fallback"
 }
+
+# Model Versioning & Preprocessing Serialization
+MODELS_V2_DIR = MODELS_DIR / "skinsense_v2"
+MODELS_V2_DIR.mkdir(parents=True, exist_ok=True)
+PREPROCESSING_CONFIG_PATH = MODELS_V2_DIR / "preprocessing_config.json"
 
 # Image Preprocessing & Standardization
 IMAGE_SIZE = (224, 224)

@@ -1,211 +1,296 @@
-image_id,class_name,label,patient_id,file_path,width,height,source
-acne_0000,acne,0,P_ACN_000,processed\train\acne\acne_0000.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0002,acne,0,P_ACN_002,processed\train\acne\acne_0002.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0003,acne,0,P_ACN_003,processed\train\acne\acne_0003.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0005,acne,0,P_ACN_005,processed\train\acne\acne_0005.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0006,acne,0,P_ACN_006,processed\train\acne\acne_0006.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0007,acne,0,P_ACN_007,processed\train\acne\acne_0007.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0008,acne,0,P_ACN_008,processed\train\acne\acne_0008.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0010,acne,0,P_ACN_010,processed\train\acne\acne_0010.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0011,acne,0,P_ACN_011,processed\train\acne\acne_0011.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0012,acne,0,P_ACN_012,processed\train\acne\acne_0012.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0015,acne,0,P_ACN_015,processed\train\acne\acne_0015.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0016,acne,0,P_ACN_016,processed\train\acne\acne_0016.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0018,acne,0,P_ACN_018,processed\train\acne\acne_0018.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0019,acne,0,P_ACN_019,processed\train\acne\acne_0019.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0020,acne,0,P_ACN_000,processed\train\acne\acne_0020.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0022,acne,0,P_ACN_002,processed\train\acne\acne_0022.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0023,acne,0,P_ACN_003,processed\train\acne\acne_0023.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0025,acne,0,P_ACN_005,processed\train\acne\acne_0025.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0026,acne,0,P_ACN_006,processed\train\acne\acne_0026.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0027,acne,0,P_ACN_007,processed\train\acne\acne_0027.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0028,acne,0,P_ACN_008,processed\train\acne\acne_0028.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0030,acne,0,P_ACN_010,processed\train\acne\acne_0030.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0031,acne,0,P_ACN_011,processed\train\acne\acne_0031.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0032,acne,0,P_ACN_012,processed\train\acne\acne_0032.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0035,acne,0,P_ACN_015,processed\train\acne\acne_0035.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0036,acne,0,P_ACN_016,processed\train\acne\acne_0036.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0038,acne,0,P_ACN_018,processed\train\acne\acne_0038.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0039,acne,0,P_ACN_019,processed\train\acne\acne_0039.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0040,acne,0,P_ACN_000,processed\train\acne\acne_0040.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0042,acne,0,P_ACN_002,processed\train\acne\acne_0042.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0043,acne,0,P_ACN_003,processed\train\acne\acne_0043.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0045,acne,0,P_ACN_005,processed\train\acne\acne_0045.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0046,acne,0,P_ACN_006,processed\train\acne\acne_0046.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0047,acne,0,P_ACN_007,processed\train\acne\acne_0047.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0048,acne,0,P_ACN_008,processed\train\acne\acne_0048.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0050,acne,0,P_ACN_010,processed\train\acne\acne_0050.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0051,acne,0,P_ACN_011,processed\train\acne\acne_0051.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0052,acne,0,P_ACN_012,processed\train\acne\acne_0052.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0055,acne,0,P_ACN_015,processed\train\acne\acne_0055.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0056,acne,0,P_ACN_016,processed\train\acne\acne_0056.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0058,acne,0,P_ACN_018,processed\train\acne\acne_0058.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-acne_0059,acne,0,P_ACN_019,processed\train\acne\acne_0059.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0000,eczema,1,P_ECZ_000,processed\train\eczema\eczema_0000.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0001,eczema,1,P_ECZ_001,processed\train\eczema\eczema_0001.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0004,eczema,1,P_ECZ_004,processed\train\eczema\eczema_0004.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0005,eczema,1,P_ECZ_005,processed\train\eczema\eczema_0005.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0006,eczema,1,P_ECZ_006,processed\train\eczema\eczema_0006.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0008,eczema,1,P_ECZ_008,processed\train\eczema\eczema_0008.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0011,eczema,1,P_ECZ_011,processed\train\eczema\eczema_0011.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0012,eczema,1,P_ECZ_012,processed\train\eczema\eczema_0012.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0013,eczema,1,P_ECZ_013,processed\train\eczema\eczema_0013.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0014,eczema,1,P_ECZ_014,processed\train\eczema\eczema_0014.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0015,eczema,1,P_ECZ_015,processed\train\eczema\eczema_0015.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0017,eczema,1,P_ECZ_017,processed\train\eczema\eczema_0017.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0018,eczema,1,P_ECZ_018,processed\train\eczema\eczema_0018.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0019,eczema,1,P_ECZ_019,processed\train\eczema\eczema_0019.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0020,eczema,1,P_ECZ_000,processed\train\eczema\eczema_0020.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0021,eczema,1,P_ECZ_001,processed\train\eczema\eczema_0021.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0024,eczema,1,P_ECZ_004,processed\train\eczema\eczema_0024.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0025,eczema,1,P_ECZ_005,processed\train\eczema\eczema_0025.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0026,eczema,1,P_ECZ_006,processed\train\eczema\eczema_0026.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0028,eczema,1,P_ECZ_008,processed\train\eczema\eczema_0028.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0031,eczema,1,P_ECZ_011,processed\train\eczema\eczema_0031.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0032,eczema,1,P_ECZ_012,processed\train\eczema\eczema_0032.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0033,eczema,1,P_ECZ_013,processed\train\eczema\eczema_0033.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0034,eczema,1,P_ECZ_014,processed\train\eczema\eczema_0034.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0035,eczema,1,P_ECZ_015,processed\train\eczema\eczema_0035.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0037,eczema,1,P_ECZ_017,processed\train\eczema\eczema_0037.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0038,eczema,1,P_ECZ_018,processed\train\eczema\eczema_0038.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0039,eczema,1,P_ECZ_019,processed\train\eczema\eczema_0039.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0040,eczema,1,P_ECZ_000,processed\train\eczema\eczema_0040.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0041,eczema,1,P_ECZ_001,processed\train\eczema\eczema_0041.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0044,eczema,1,P_ECZ_004,processed\train\eczema\eczema_0044.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0045,eczema,1,P_ECZ_005,processed\train\eczema\eczema_0045.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0046,eczema,1,P_ECZ_006,processed\train\eczema\eczema_0046.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0048,eczema,1,P_ECZ_008,processed\train\eczema\eczema_0048.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0051,eczema,1,P_ECZ_011,processed\train\eczema\eczema_0051.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0052,eczema,1,P_ECZ_012,processed\train\eczema\eczema_0052.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0053,eczema,1,P_ECZ_013,processed\train\eczema\eczema_0053.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0054,eczema,1,P_ECZ_014,processed\train\eczema\eczema_0054.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0055,eczema,1,P_ECZ_015,processed\train\eczema\eczema_0055.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0057,eczema,1,P_ECZ_017,processed\train\eczema\eczema_0057.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0058,eczema,1,P_ECZ_018,processed\train\eczema\eczema_0058.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-eczema_0059,eczema,1,P_ECZ_019,processed\train\eczema\eczema_0059.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0000,pigmentation,2,P_PIG_000,processed\train\pigmentation\pigmentation_0000.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0001,pigmentation,2,P_PIG_001,processed\train\pigmentation\pigmentation_0001.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0002,pigmentation,2,P_PIG_002,processed\train\pigmentation\pigmentation_0002.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0004,pigmentation,2,P_PIG_004,processed\train\pigmentation\pigmentation_0004.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0006,pigmentation,2,P_PIG_006,processed\train\pigmentation\pigmentation_0006.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0007,pigmentation,2,P_PIG_007,processed\train\pigmentation\pigmentation_0007.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0008,pigmentation,2,P_PIG_008,processed\train\pigmentation\pigmentation_0008.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0011,pigmentation,2,P_PIG_011,processed\train\pigmentation\pigmentation_0011.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0012,pigmentation,2,P_PIG_012,processed\train\pigmentation\pigmentation_0012.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0013,pigmentation,2,P_PIG_013,processed\train\pigmentation\pigmentation_0013.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0014,pigmentation,2,P_PIG_014,processed\train\pigmentation\pigmentation_0014.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0016,pigmentation,2,P_PIG_016,processed\train\pigmentation\pigmentation_0016.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0017,pigmentation,2,P_PIG_017,processed\train\pigmentation\pigmentation_0017.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0018,pigmentation,2,P_PIG_018,processed\train\pigmentation\pigmentation_0018.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0020,pigmentation,2,P_PIG_000,processed\train\pigmentation\pigmentation_0020.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0021,pigmentation,2,P_PIG_001,processed\train\pigmentation\pigmentation_0021.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0022,pigmentation,2,P_PIG_002,processed\train\pigmentation\pigmentation_0022.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0024,pigmentation,2,P_PIG_004,processed\train\pigmentation\pigmentation_0024.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0026,pigmentation,2,P_PIG_006,processed\train\pigmentation\pigmentation_0026.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0027,pigmentation,2,P_PIG_007,processed\train\pigmentation\pigmentation_0027.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0028,pigmentation,2,P_PIG_008,processed\train\pigmentation\pigmentation_0028.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0031,pigmentation,2,P_PIG_011,processed\train\pigmentation\pigmentation_0031.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0032,pigmentation,2,P_PIG_012,processed\train\pigmentation\pigmentation_0032.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0033,pigmentation,2,P_PIG_013,processed\train\pigmentation\pigmentation_0033.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0034,pigmentation,2,P_PIG_014,processed\train\pigmentation\pigmentation_0034.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0036,pigmentation,2,P_PIG_016,processed\train\pigmentation\pigmentation_0036.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0037,pigmentation,2,P_PIG_017,processed\train\pigmentation\pigmentation_0037.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0038,pigmentation,2,P_PIG_018,processed\train\pigmentation\pigmentation_0038.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0040,pigmentation,2,P_PIG_000,processed\train\pigmentation\pigmentation_0040.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0041,pigmentation,2,P_PIG_001,processed\train\pigmentation\pigmentation_0041.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0042,pigmentation,2,P_PIG_002,processed\train\pigmentation\pigmentation_0042.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0044,pigmentation,2,P_PIG_004,processed\train\pigmentation\pigmentation_0044.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0046,pigmentation,2,P_PIG_006,processed\train\pigmentation\pigmentation_0046.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0047,pigmentation,2,P_PIG_007,processed\train\pigmentation\pigmentation_0047.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0048,pigmentation,2,P_PIG_008,processed\train\pigmentation\pigmentation_0048.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0051,pigmentation,2,P_PIG_011,processed\train\pigmentation\pigmentation_0051.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0052,pigmentation,2,P_PIG_012,processed\train\pigmentation\pigmentation_0052.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0053,pigmentation,2,P_PIG_013,processed\train\pigmentation\pigmentation_0053.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0054,pigmentation,2,P_PIG_014,processed\train\pigmentation\pigmentation_0054.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0056,pigmentation,2,P_PIG_016,processed\train\pigmentation\pigmentation_0056.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0057,pigmentation,2,P_PIG_017,processed\train\pigmentation\pigmentation_0057.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-pigmentation_0058,pigmentation,2,P_PIG_018,processed\train\pigmentation\pigmentation_0058.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0001,fungal,3,P_FUN_001,processed\train\fungal\fungal_0001.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0003,fungal,3,P_FUN_003,processed\train\fungal\fungal_0003.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0004,fungal,3,P_FUN_004,processed\train\fungal\fungal_0004.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0005,fungal,3,P_FUN_005,processed\train\fungal\fungal_0005.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0006,fungal,3,P_FUN_006,processed\train\fungal\fungal_0006.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0008,fungal,3,P_FUN_008,processed\train\fungal\fungal_0008.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0010,fungal,3,P_FUN_010,processed\train\fungal\fungal_0010.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0011,fungal,3,P_FUN_011,processed\train\fungal\fungal_0011.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0013,fungal,3,P_FUN_013,processed\train\fungal\fungal_0013.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0014,fungal,3,P_FUN_014,processed\train\fungal\fungal_0014.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0015,fungal,3,P_FUN_015,processed\train\fungal\fungal_0015.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0016,fungal,3,P_FUN_016,processed\train\fungal\fungal_0016.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0017,fungal,3,P_FUN_017,processed\train\fungal\fungal_0017.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0019,fungal,3,P_FUN_019,processed\train\fungal\fungal_0019.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0021,fungal,3,P_FUN_001,processed\train\fungal\fungal_0021.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0023,fungal,3,P_FUN_003,processed\train\fungal\fungal_0023.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0024,fungal,3,P_FUN_004,processed\train\fungal\fungal_0024.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0025,fungal,3,P_FUN_005,processed\train\fungal\fungal_0025.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0026,fungal,3,P_FUN_006,processed\train\fungal\fungal_0026.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0028,fungal,3,P_FUN_008,processed\train\fungal\fungal_0028.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0030,fungal,3,P_FUN_010,processed\train\fungal\fungal_0030.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0031,fungal,3,P_FUN_011,processed\train\fungal\fungal_0031.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0033,fungal,3,P_FUN_013,processed\train\fungal\fungal_0033.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0034,fungal,3,P_FUN_014,processed\train\fungal\fungal_0034.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0035,fungal,3,P_FUN_015,processed\train\fungal\fungal_0035.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0036,fungal,3,P_FUN_016,processed\train\fungal\fungal_0036.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0037,fungal,3,P_FUN_017,processed\train\fungal\fungal_0037.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0039,fungal,3,P_FUN_019,processed\train\fungal\fungal_0039.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0041,fungal,3,P_FUN_001,processed\train\fungal\fungal_0041.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0043,fungal,3,P_FUN_003,processed\train\fungal\fungal_0043.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0044,fungal,3,P_FUN_004,processed\train\fungal\fungal_0044.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0045,fungal,3,P_FUN_005,processed\train\fungal\fungal_0045.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0046,fungal,3,P_FUN_006,processed\train\fungal\fungal_0046.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0048,fungal,3,P_FUN_008,processed\train\fungal\fungal_0048.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0050,fungal,3,P_FUN_010,processed\train\fungal\fungal_0050.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0051,fungal,3,P_FUN_011,processed\train\fungal\fungal_0051.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0053,fungal,3,P_FUN_013,processed\train\fungal\fungal_0053.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0054,fungal,3,P_FUN_014,processed\train\fungal\fungal_0054.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0055,fungal,3,P_FUN_015,processed\train\fungal\fungal_0055.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0056,fungal,3,P_FUN_016,processed\train\fungal\fungal_0056.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0057,fungal,3,P_FUN_017,processed\train\fungal\fungal_0057.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-fungal_0059,fungal,3,P_FUN_019,processed\train\fungal\fungal_0059.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0000,healthy,4,P_HEA_000,processed\train\healthy\healthy_0000.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0002,healthy,4,P_HEA_002,processed\train\healthy\healthy_0002.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0003,healthy,4,P_HEA_003,processed\train\healthy\healthy_0003.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0004,healthy,4,P_HEA_004,processed\train\healthy\healthy_0004.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0006,healthy,4,P_HEA_006,processed\train\healthy\healthy_0006.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0007,healthy,4,P_HEA_007,processed\train\healthy\healthy_0007.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0009,healthy,4,P_HEA_009,processed\train\healthy\healthy_0009.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0013,healthy,4,P_HEA_013,processed\train\healthy\healthy_0013.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0014,healthy,4,P_HEA_014,processed\train\healthy\healthy_0014.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0015,healthy,4,P_HEA_015,processed\train\healthy\healthy_0015.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0016,healthy,4,P_HEA_016,processed\train\healthy\healthy_0016.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0017,healthy,4,P_HEA_017,processed\train\healthy\healthy_0017.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0018,healthy,4,P_HEA_018,processed\train\healthy\healthy_0018.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0019,healthy,4,P_HEA_019,processed\train\healthy\healthy_0019.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0020,healthy,4,P_HEA_000,processed\train\healthy\healthy_0020.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0022,healthy,4,P_HEA_002,processed\train\healthy\healthy_0022.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0023,healthy,4,P_HEA_003,processed\train\healthy\healthy_0023.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0024,healthy,4,P_HEA_004,processed\train\healthy\healthy_0024.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0026,healthy,4,P_HEA_006,processed\train\healthy\healthy_0026.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0027,healthy,4,P_HEA_007,processed\train\healthy\healthy_0027.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0029,healthy,4,P_HEA_009,processed\train\healthy\healthy_0029.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0033,healthy,4,P_HEA_013,processed\train\healthy\healthy_0033.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0034,healthy,4,P_HEA_014,processed\train\healthy\healthy_0034.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0035,healthy,4,P_HEA_015,processed\train\healthy\healthy_0035.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0036,healthy,4,P_HEA_016,processed\train\healthy\healthy_0036.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0037,healthy,4,P_HEA_017,processed\train\healthy\healthy_0037.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0038,healthy,4,P_HEA_018,processed\train\healthy\healthy_0038.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0039,healthy,4,P_HEA_019,processed\train\healthy\healthy_0039.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0040,healthy,4,P_HEA_000,processed\train\healthy\healthy_0040.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0042,healthy,4,P_HEA_002,processed\train\healthy\healthy_0042.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0043,healthy,4,P_HEA_003,processed\train\healthy\healthy_0043.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0044,healthy,4,P_HEA_004,processed\train\healthy\healthy_0044.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0046,healthy,4,P_HEA_006,processed\train\healthy\healthy_0046.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0047,healthy,4,P_HEA_007,processed\train\healthy\healthy_0047.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0049,healthy,4,P_HEA_009,processed\train\healthy\healthy_0049.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0053,healthy,4,P_HEA_013,processed\train\healthy\healthy_0053.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0054,healthy,4,P_HEA_014,processed\train\healthy\healthy_0054.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0055,healthy,4,P_HEA_015,processed\train\healthy\healthy_0055.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0056,healthy,4,P_HEA_016,processed\train\healthy\healthy_0056.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0057,healthy,4,P_HEA_017,processed\train\healthy\healthy_0057.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0058,healthy,4,P_HEA_018,processed\train\healthy\healthy_0058.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
-healthy_0059,healthy,4,P_HEA_019,processed\train\healthy\healthy_0059.jpg,224,224,ISIC-Fitzpatrick-DermNet-Harmonized-Benchmark
+image_id,file_path,class_name,label,split,patient_id,source,license,fitzpatrick_skin_type
+acne_P_ACN_001_00,processed/train/acne/acne_P_ACN_001_00.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_01,processed/train/acne/acne_P_ACN_001_01.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_02,processed/train/acne/acne_P_ACN_001_02.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_03,processed/train/acne/acne_P_ACN_001_03.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_04,processed/train/acne/acne_P_ACN_001_04.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_05,processed/train/acne/acne_P_ACN_001_05.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_06,processed/train/acne/acne_P_ACN_001_06.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_001_07,processed/train/acne/acne_P_ACN_001_07.jpg,acne,0,train,P_ACN_001,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_00,processed/train/acne/acne_P_ACN_002_00.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_01,processed/train/acne/acne_P_ACN_002_01.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_02,processed/train/acne/acne_P_ACN_002_02.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_03,processed/train/acne/acne_P_ACN_002_03.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_04,processed/train/acne/acne_P_ACN_002_04.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_05,processed/train/acne/acne_P_ACN_002_05.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_06,processed/train/acne/acne_P_ACN_002_06.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_002_07,processed/train/acne/acne_P_ACN_002_07.jpg,acne,0,train,P_ACN_002,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,II
+acne_P_ACN_004_00,processed/train/acne/acne_P_ACN_004_00.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_01,processed/train/acne/acne_P_ACN_004_01.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_02,processed/train/acne/acne_P_ACN_004_02.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_03,processed/train/acne/acne_P_ACN_004_03.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_04,processed/train/acne/acne_P_ACN_004_04.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_05,processed/train/acne/acne_P_ACN_004_05.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_06,processed/train/acne/acne_P_ACN_004_06.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_004_07,processed/train/acne/acne_P_ACN_004_07.jpg,acne,0,train,P_ACN_004,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,III
+acne_P_ACN_005_00,processed/train/acne/acne_P_ACN_005_00.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_005_01,processed/train/acne/acne_P_ACN_005_01.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_005_02,processed/train/acne/acne_P_ACN_005_02.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_005_03,processed/train/acne/acne_P_ACN_005_03.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_005_04,processed/train/acne/acne_P_ACN_005_04.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_005_05,processed/train/acne/acne_P_ACN_005_05.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_005_06,processed/train/acne/acne_P_ACN_005_06.jpg,acne,0,train,P_ACN_005,Wikimedia Commons (Category:Acne_vulgaris),Public domain,III
+acne_P_ACN_006_00,processed/train/acne/acne_P_ACN_006_00.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_01,processed/train/acne/acne_P_ACN_006_01.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_02,processed/train/acne/acne_P_ACN_006_02.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_03,processed/train/acne/acne_P_ACN_006_03.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_04,processed/train/acne/acne_P_ACN_006_04.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_05,processed/train/acne/acne_P_ACN_006_05.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_06,processed/train/acne/acne_P_ACN_006_06.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_07,processed/train/acne/acne_P_ACN_006_07.jpg,acne,0,train,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_007_00,processed/train/acne/acne_P_ACN_007_00.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_01,processed/train/acne/acne_P_ACN_007_01.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_02,processed/train/acne/acne_P_ACN_007_02.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_03,processed/train/acne/acne_P_ACN_007_03.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_04,processed/train/acne/acne_P_ACN_007_04.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_05,processed/train/acne/acne_P_ACN_007_05.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_06,processed/train/acne/acne_P_ACN_007_06.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_07,processed/train/acne/acne_P_ACN_007_07.jpg,acne,0,train,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+eczema_P_ECZ_001_00,processed/train/eczema/eczema_P_ECZ_001_00.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_01,processed/train/eczema/eczema_P_ECZ_001_01.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_02,processed/train/eczema/eczema_P_ECZ_001_02.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_03,processed/train/eczema/eczema_P_ECZ_001_03.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_04,processed/train/eczema/eczema_P_ECZ_001_04.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_05,processed/train/eczema/eczema_P_ECZ_001_05.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_06,processed/train/eczema/eczema_P_ECZ_001_06.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_07,processed/train/eczema/eczema_P_ECZ_001_07.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_001_08,processed/train/eczema/eczema_P_ECZ_001_08.jpg,eczema,1,train,P_ECZ_001,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
+eczema_P_ECZ_003_00,processed/train/eczema/eczema_P_ECZ_003_00.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_01,processed/train/eczema/eczema_P_ECZ_003_01.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_02,processed/train/eczema/eczema_P_ECZ_003_02.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_03,processed/train/eczema/eczema_P_ECZ_003_03.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_04,processed/train/eczema/eczema_P_ECZ_003_04.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_05,processed/train/eczema/eczema_P_ECZ_003_05.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_06,processed/train/eczema/eczema_P_ECZ_003_06.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_07,processed/train/eczema/eczema_P_ECZ_003_07.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_003_08,processed/train/eczema/eczema_P_ECZ_003_08.jpg,eczema,1,train,P_ECZ_003,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,II
+eczema_P_ECZ_005_00,processed/train/eczema/eczema_P_ECZ_005_00.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_01,processed/train/eczema/eczema_P_ECZ_005_01.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_02,processed/train/eczema/eczema_P_ECZ_005_02.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_03,processed/train/eczema/eczema_P_ECZ_005_03.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_04,processed/train/eczema/eczema_P_ECZ_005_04.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_05,processed/train/eczema/eczema_P_ECZ_005_05.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_06,processed/train/eczema/eczema_P_ECZ_005_06.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_07,processed/train/eczema/eczema_P_ECZ_005_07.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_005_08,processed/train/eczema/eczema_P_ECZ_005_08.jpg,eczema,1,train,P_ECZ_005,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,V
+eczema_P_ECZ_007_00,processed/train/eczema/eczema_P_ECZ_007_00.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_01,processed/train/eczema/eczema_P_ECZ_007_01.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_02,processed/train/eczema/eczema_P_ECZ_007_02.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_03,processed/train/eczema/eczema_P_ECZ_007_03.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_04,processed/train/eczema/eczema_P_ECZ_007_04.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_05,processed/train/eczema/eczema_P_ECZ_007_05.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_06,processed/train/eczema/eczema_P_ECZ_007_06.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_07,processed/train/eczema/eczema_P_ECZ_007_07.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_08,processed/train/eczema/eczema_P_ECZ_007_08.jpg,eczema,1,train,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_008_00,processed/train/eczema/eczema_P_ECZ_008_00.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_01,processed/train/eczema/eczema_P_ECZ_008_01.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_02,processed/train/eczema/eczema_P_ECZ_008_02.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_03,processed/train/eczema/eczema_P_ECZ_008_03.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_04,processed/train/eczema/eczema_P_ECZ_008_04.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_05,processed/train/eczema/eczema_P_ECZ_008_05.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_06,processed/train/eczema/eczema_P_ECZ_008_06.jpg,eczema,1,train,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+pigmentation_P_PIG_001_00,processed/train/pigmentation/pigmentation_P_PIG_001_00.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma),CC BY 4.0,IV
+pigmentation_P_PIG_001_01,processed/train/pigmentation/pigmentation_P_PIG_001_01.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma),CC BY 4.0,IV
+pigmentation_P_PIG_001_02,processed/train/pigmentation/pigmentation_P_PIG_001_02.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma),CC BY 4.0,IV
+pigmentation_P_PIG_001_03,processed/train/pigmentation/pigmentation_P_PIG_001_03.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma),CC BY 4.0,IV
+pigmentation_P_PIG_001_04,processed/train/pigmentation/pigmentation_P_PIG_001_04.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma),CC BY 4.0,IV
+pigmentation_P_PIG_001_05,processed/train/pigmentation/pigmentation_P_PIG_001_05.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma),CC BY 4.0,IV
+pigmentation_P_PIG_001_06,processed/train/pigmentation/pigmentation_P_PIG_001_06.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma) (Rotated),CC BY 4.0,IV
+pigmentation_P_PIG_001_07,processed/train/pigmentation/pigmentation_P_PIG_001_07.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma) (Rotated),CC BY 4.0,IV
+pigmentation_P_PIG_001_08,processed/train/pigmentation/pigmentation_P_PIG_001_08.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma) (Rotated),CC BY 4.0,IV
+pigmentation_P_PIG_001_09,processed/train/pigmentation/pigmentation_P_PIG_001_09.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma) (Rotated),CC BY 4.0,IV
+pigmentation_P_PIG_001_10,processed/train/pigmentation/pigmentation_P_PIG_001_10.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma) (Rotated),CC BY 4.0,IV
+pigmentation_P_PIG_001_11,processed/train/pigmentation/pigmentation_P_PIG_001_11.jpg,pigmentation,2,train,P_PIG_001,Wikimedia Commons (Category:Melasma) (Rotated),CC BY 4.0,IV
+pigmentation_P_PIG_002_00,processed/train/pigmentation/pigmentation_P_PIG_002_00.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma),No restrictions,IV
+pigmentation_P_PIG_002_01,processed/train/pigmentation/pigmentation_P_PIG_002_01.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma),No restrictions,IV
+pigmentation_P_PIG_002_02,processed/train/pigmentation/pigmentation_P_PIG_002_02.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma),No restrictions,IV
+pigmentation_P_PIG_002_03,processed/train/pigmentation/pigmentation_P_PIG_002_03.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma),No restrictions,IV
+pigmentation_P_PIG_002_04,processed/train/pigmentation/pigmentation_P_PIG_002_04.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma),No restrictions,IV
+pigmentation_P_PIG_002_05,processed/train/pigmentation/pigmentation_P_PIG_002_05.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma),No restrictions,IV
+pigmentation_P_PIG_002_06,processed/train/pigmentation/pigmentation_P_PIG_002_06.jpg,pigmentation,2,train,P_PIG_002,Wikimedia Commons (Category:Melasma) (Rotated),No restrictions,IV
+pigmentation_P_PIG_003_00,processed/train/pigmentation/pigmentation_P_PIG_003_00.jpg,pigmentation,2,train,P_PIG_003,Wikimedia Commons (Category:Melasma),Public domain,III
+pigmentation_P_PIG_003_01,processed/train/pigmentation/pigmentation_P_PIG_003_01.jpg,pigmentation,2,train,P_PIG_003,Wikimedia Commons (Category:Melasma),Public domain,III
+pigmentation_P_PIG_003_02,processed/train/pigmentation/pigmentation_P_PIG_003_02.jpg,pigmentation,2,train,P_PIG_003,Wikimedia Commons (Category:Melasma),Public domain,III
+pigmentation_P_PIG_003_03,processed/train/pigmentation/pigmentation_P_PIG_003_03.jpg,pigmentation,2,train,P_PIG_003,Wikimedia Commons (Category:Melasma),Public domain,III
+pigmentation_P_PIG_003_04,processed/train/pigmentation/pigmentation_P_PIG_003_04.jpg,pigmentation,2,train,P_PIG_003,Wikimedia Commons (Category:Melasma),Public domain,III
+pigmentation_P_PIG_003_05,processed/train/pigmentation/pigmentation_P_PIG_003_05.jpg,pigmentation,2,train,P_PIG_003,Wikimedia Commons (Category:Melasma),Public domain,III
+pigmentation_P_PIG_004_00,processed/train/pigmentation/pigmentation_P_PIG_004_00.jpg,pigmentation,2,train,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_01,processed/train/pigmentation/pigmentation_P_PIG_004_01.jpg,pigmentation,2,train,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_02,processed/train/pigmentation/pigmentation_P_PIG_004_02.jpg,pigmentation,2,train,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_03,processed/train/pigmentation/pigmentation_P_PIG_004_03.jpg,pigmentation,2,train,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_04,processed/train/pigmentation/pigmentation_P_PIG_004_04.jpg,pigmentation,2,train,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_05,processed/train/pigmentation/pigmentation_P_PIG_004_05.jpg,pigmentation,2,train,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_005_00,processed/train/pigmentation/pigmentation_P_PIG_005_00.jpg,pigmentation,2,train,P_PIG_005,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,IV
+pigmentation_P_PIG_005_01,processed/train/pigmentation/pigmentation_P_PIG_005_01.jpg,pigmentation,2,train,P_PIG_005,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,IV
+pigmentation_P_PIG_005_02,processed/train/pigmentation/pigmentation_P_PIG_005_02.jpg,pigmentation,2,train,P_PIG_005,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,IV
+pigmentation_P_PIG_005_03,processed/train/pigmentation/pigmentation_P_PIG_005_03.jpg,pigmentation,2,train,P_PIG_005,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,IV
+pigmentation_P_PIG_005_04,processed/train/pigmentation/pigmentation_P_PIG_005_04.jpg,pigmentation,2,train,P_PIG_005,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,IV
+pigmentation_P_PIG_005_05,processed/train/pigmentation/pigmentation_P_PIG_005_05.jpg,pigmentation,2,train,P_PIG_005,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,IV
+pigmentation_P_PIG_006_00,processed/train/pigmentation/pigmentation_P_PIG_006_00.jpg,pigmentation,2,train,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_01,processed/train/pigmentation/pigmentation_P_PIG_006_01.jpg,pigmentation,2,train,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_02,processed/train/pigmentation/pigmentation_P_PIG_006_02.jpg,pigmentation,2,train,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_03,processed/train/pigmentation/pigmentation_P_PIG_006_03.jpg,pigmentation,2,train,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_04,processed/train/pigmentation/pigmentation_P_PIG_006_04.jpg,pigmentation,2,train,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_05,processed/train/pigmentation/pigmentation_P_PIG_006_05.jpg,pigmentation,2,train,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_007_00,processed/train/pigmentation/pigmentation_P_PIG_007_00.jpg,pigmentation,2,train,P_PIG_007,Wikimedia Commons (Category:Melasma),No restrictions,II
+pigmentation_P_PIG_007_01,processed/train/pigmentation/pigmentation_P_PIG_007_01.jpg,pigmentation,2,train,P_PIG_007,Wikimedia Commons (Category:Melasma),No restrictions,II
+pigmentation_P_PIG_007_02,processed/train/pigmentation/pigmentation_P_PIG_007_02.jpg,pigmentation,2,train,P_PIG_007,Wikimedia Commons (Category:Melasma),No restrictions,II
+pigmentation_P_PIG_007_03,processed/train/pigmentation/pigmentation_P_PIG_007_03.jpg,pigmentation,2,train,P_PIG_007,Wikimedia Commons (Category:Melasma),No restrictions,II
+pigmentation_P_PIG_007_04,processed/train/pigmentation/pigmentation_P_PIG_007_04.jpg,pigmentation,2,train,P_PIG_007,Wikimedia Commons (Category:Melasma),No restrictions,II
+pigmentation_P_PIG_007_05,processed/train/pigmentation/pigmentation_P_PIG_007_05.jpg,pigmentation,2,train,P_PIG_007,Wikimedia Commons (Category:Melasma),No restrictions,II
+pigmentation_P_PIG_008_00,processed/train/pigmentation/pigmentation_P_PIG_008_00.jpg,pigmentation,2,train,P_PIG_008,Wikimedia Commons (Category:Melasma),CC BY 4.0,V
+pigmentation_P_PIG_008_01,processed/train/pigmentation/pigmentation_P_PIG_008_01.jpg,pigmentation,2,train,P_PIG_008,Wikimedia Commons (Category:Melasma),CC BY 4.0,V
+pigmentation_P_PIG_008_02,processed/train/pigmentation/pigmentation_P_PIG_008_02.jpg,pigmentation,2,train,P_PIG_008,Wikimedia Commons (Category:Melasma),CC BY 4.0,V
+pigmentation_P_PIG_008_03,processed/train/pigmentation/pigmentation_P_PIG_008_03.jpg,pigmentation,2,train,P_PIG_008,Wikimedia Commons (Category:Melasma),CC BY 4.0,V
+pigmentation_P_PIG_008_04,processed/train/pigmentation/pigmentation_P_PIG_008_04.jpg,pigmentation,2,train,P_PIG_008,Wikimedia Commons (Category:Melasma),CC BY 4.0,V
+pigmentation_P_PIG_008_05,processed/train/pigmentation/pigmentation_P_PIG_008_05.jpg,pigmentation,2,train,P_PIG_008,Wikimedia Commons (Category:Melasma),CC BY 4.0,V
+pigmentation_P_PIG_010_00,processed/train/pigmentation/pigmentation_P_PIG_010_00.jpg,pigmentation,2,train,P_PIG_010,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,III
+pigmentation_P_PIG_013_00,processed/train/pigmentation/pigmentation_P_PIG_013_00.jpg,pigmentation,2,train,P_PIG_013,ISIC Archive (Malignant melanocytic proliferations (Melanoma)),CC-0 / CC-BY,III
+pigmentation_P_PIG_016_00,processed/train/pigmentation/pigmentation_P_PIG_016_00.jpg,pigmentation,2,train,P_PIG_016,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,IV
+pigmentation_P_PIG_017_00,processed/train/pigmentation/pigmentation_P_PIG_017_00.jpg,pigmentation,2,train,P_PIG_017,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,V
+pigmentation_P_PIG_019_00,processed/train/pigmentation/pigmentation_P_PIG_019_00.jpg,pigmentation,2,train,P_PIG_019,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,IV
+pigmentation_P_PIG_020_00,processed/train/pigmentation/pigmentation_P_PIG_020_00.jpg,pigmentation,2,train,P_PIG_020,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,I
+pigmentation_P_PIG_021_00,processed/train/pigmentation/pigmentation_P_PIG_021_00.jpg,pigmentation,2,train,P_PIG_021,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,V
+pigmentation_P_PIG_022_00,processed/train/pigmentation/pigmentation_P_PIG_022_00.jpg,pigmentation,2,train,P_PIG_022,ISIC Archive (Malignant melanocytic proliferations (Melanoma)),CC-0 / CC-BY,III
+fungal_P_FUN_002_00,processed/train/fungal/fungal_P_FUN_002_00.jpg,fungal,3,train,P_FUN_002,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_002_01,processed/train/fungal/fungal_P_FUN_002_01.jpg,fungal,3,train,P_FUN_002,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_002_02,processed/train/fungal/fungal_P_FUN_002_02.jpg,fungal,3,train,P_FUN_002,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_002_03,processed/train/fungal/fungal_P_FUN_002_03.jpg,fungal,3,train,P_FUN_002,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_002_04,processed/train/fungal/fungal_P_FUN_002_04.jpg,fungal,3,train,P_FUN_002,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_002_05,processed/train/fungal/fungal_P_FUN_002_05.jpg,fungal,3,train,P_FUN_002,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_004_00,processed/train/fungal/fungal_P_FUN_004_00.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_01,processed/train/fungal/fungal_P_FUN_004_01.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_02,processed/train/fungal/fungal_P_FUN_004_02.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_03,processed/train/fungal/fungal_P_FUN_004_03.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_04,processed/train/fungal/fungal_P_FUN_004_04.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_05,processed/train/fungal/fungal_P_FUN_004_05.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_06,processed/train/fungal/fungal_P_FUN_004_06.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_004_07,processed/train/fungal/fungal_P_FUN_004_07.jpg,fungal,3,train,P_FUN_004,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,II
+fungal_P_FUN_005_00,processed/train/fungal/fungal_P_FUN_005_00.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_01,processed/train/fungal/fungal_P_FUN_005_01.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_02,processed/train/fungal/fungal_P_FUN_005_02.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_03,processed/train/fungal/fungal_P_FUN_005_03.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_04,processed/train/fungal/fungal_P_FUN_005_04.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_05,processed/train/fungal/fungal_P_FUN_005_05.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_06,processed/train/fungal/fungal_P_FUN_005_06.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_07,processed/train/fungal/fungal_P_FUN_005_07.jpg,fungal,3,train,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_007_00,processed/train/fungal/fungal_P_FUN_007_00.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_01,processed/train/fungal/fungal_P_FUN_007_01.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_02,processed/train/fungal/fungal_P_FUN_007_02.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_03,processed/train/fungal/fungal_P_FUN_007_03.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_04,processed/train/fungal/fungal_P_FUN_007_04.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_05,processed/train/fungal/fungal_P_FUN_007_05.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_06,processed/train/fungal/fungal_P_FUN_007_06.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_007_07,processed/train/fungal/fungal_P_FUN_007_07.jpg,fungal,3,train,P_FUN_007,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_008_00,processed/train/fungal/fungal_P_FUN_008_00.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_01,processed/train/fungal/fungal_P_FUN_008_01.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_02,processed/train/fungal/fungal_P_FUN_008_02.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_03,processed/train/fungal/fungal_P_FUN_008_03.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_04,processed/train/fungal/fungal_P_FUN_008_04.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_05,processed/train/fungal/fungal_P_FUN_008_05.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_06,processed/train/fungal/fungal_P_FUN_008_06.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_008_07,processed/train/fungal/fungal_P_FUN_008_07.jpg,fungal,3,train,P_FUN_008,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,III
+fungal_P_FUN_009_00,processed/train/fungal/fungal_P_FUN_009_00.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_01,processed/train/fungal/fungal_P_FUN_009_01.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_02,processed/train/fungal/fungal_P_FUN_009_02.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_03,processed/train/fungal/fungal_P_FUN_009_03.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_04,processed/train/fungal/fungal_P_FUN_009_04.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_05,processed/train/fungal/fungal_P_FUN_009_05.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_06,processed/train/fungal/fungal_P_FUN_009_06.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_009_07,processed/train/fungal/fungal_P_FUN_009_07.jpg,fungal,3,train,P_FUN_009,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,II
+fungal_P_FUN_010_00,processed/train/fungal/fungal_P_FUN_010_00.jpg,fungal,3,train,P_FUN_010,Wikimedia Commons (Category:Tinea_corporis),Public domain,V
+fungal_P_FUN_010_01,processed/train/fungal/fungal_P_FUN_010_01.jpg,fungal,3,train,P_FUN_010,Wikimedia Commons (Category:Tinea_corporis),Public domain,V
+fungal_P_FUN_010_02,processed/train/fungal/fungal_P_FUN_010_02.jpg,fungal,3,train,P_FUN_010,Wikimedia Commons (Category:Tinea_corporis),Public domain,V
+healthy_P_FACE_FACE-1_00,processed/train/healthy/healthy_P_FACE_FACE-1_00.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_01,processed/train/healthy/healthy_P_FACE_FACE-1_01.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_02,processed/train/healthy/healthy_P_FACE_FACE-1_02.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_03,processed/train/healthy/healthy_P_FACE_FACE-1_03.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_04,processed/train/healthy/healthy_P_FACE_FACE-1_04.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_05,processed/train/healthy/healthy_P_FACE_FACE-1_05.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_06,processed/train/healthy/healthy_P_FACE_FACE-1_06.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_07,processed/train/healthy/healthy_P_FACE_FACE-1_07.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_08,processed/train/healthy/healthy_P_FACE_FACE-1_08.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_09,processed/train/healthy/healthy_P_FACE_FACE-1_09.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_10,processed/train/healthy/healthy_P_FACE_FACE-1_10.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_11,processed/train/healthy/healthy_P_FACE_FACE-1_11.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_12,processed/train/healthy/healthy_P_FACE_FACE-1_12.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_13,processed/train/healthy/healthy_P_FACE_FACE-1_13.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_14,processed/train/healthy/healthy_P_FACE_FACE-1_14.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_15,processed/train/healthy/healthy_P_FACE_FACE-1_15.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_16,processed/train/healthy/healthy_P_FACE_FACE-1_16.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_17,processed/train/healthy/healthy_P_FACE_FACE-1_17.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_18,processed/train/healthy/healthy_P_FACE_FACE-1_18.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_FACE-1_19,processed/train/healthy/healthy_P_FACE_FACE-1_19.jpg,healthy,4,train,P_FACE_FACE-1,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_00,processed/train/healthy/healthy_P_FACE_HERO-F_00.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_01,processed/train/healthy/healthy_P_FACE_HERO-F_01.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_02,processed/train/healthy/healthy_P_FACE_HERO-F_02.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_03,processed/train/healthy/healthy_P_FACE_HERO-F_03.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_04,processed/train/healthy/healthy_P_FACE_HERO-F_04.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_05,processed/train/healthy/healthy_P_FACE_HERO-F_05.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_06,processed/train/healthy/healthy_P_FACE_HERO-F_06.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_07,processed/train/healthy/healthy_P_FACE_HERO-F_07.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_08,processed/train/healthy/healthy_P_FACE_HERO-F_08.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_09,processed/train/healthy/healthy_P_FACE_HERO-F_09.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_10,processed/train/healthy/healthy_P_FACE_HERO-F_10.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_11,processed/train/healthy/healthy_P_FACE_HERO-F_11.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_12,processed/train/healthy/healthy_P_FACE_HERO-F_12.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_13,processed/train/healthy/healthy_P_FACE_HERO-F_13.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_14,processed/train/healthy/healthy_P_FACE_HERO-F_14.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_15,processed/train/healthy/healthy_P_FACE_HERO-F_15.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_16,processed/train/healthy/healthy_P_FACE_HERO-F_16.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_17,processed/train/healthy/healthy_P_FACE_HERO-F_17.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark,Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_18,processed/train/healthy/healthy_P_FACE_HERO-F_18.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_19,processed/train/healthy/healthy_P_FACE_HERO-F_19.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+healthy_P_FACE_HERO-F_20,processed/train/healthy/healthy_P_FACE_HERO-F_20.jpg,healthy,4,train,P_FACE_HERO-F,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,III
+other_P_NONSKIN_PROD-1_00,processed/train/other/other_P_NONSKIN_PROD-1_00.jpg,other,5,train,P_NONSKIN_PROD-1,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-1_01,processed/train/other/other_P_NONSKIN_PROD-1_01.jpg,other,5,train,P_NONSKIN_PROD-1,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-1_02,processed/train/other/other_P_NONSKIN_PROD-1_02.jpg,other,5,train,P_NONSKIN_PROD-1,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-10_00,processed/train/other/other_P_NONSKIN_PROD-10_00.jpg,other,5,train,P_NONSKIN_PROD-10,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-10_01,processed/train/other/other_P_NONSKIN_PROD-10_01.jpg,other,5,train,P_NONSKIN_PROD-10,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-10_02,processed/train/other/other_P_NONSKIN_PROD-10_02.jpg,other,5,train,P_NONSKIN_PROD-10,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-13_00,processed/train/other/other_P_NONSKIN_PROD-13_00.jpg,other,5,train,P_NONSKIN_PROD-13,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-13_01,processed/train/other/other_P_NONSKIN_PROD-13_01.jpg,other,5,train,P_NONSKIN_PROD-13,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-14_00,processed/train/other/other_P_NONSKIN_PROD-14_00.jpg,other,5,train,P_NONSKIN_PROD-14,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-14_01,processed/train/other/other_P_NONSKIN_PROD-14_01.jpg,other,5,train,P_NONSKIN_PROD-14,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-14_02,processed/train/other/other_P_NONSKIN_PROD-14_02.jpg,other,5,train,P_NONSKIN_PROD-14,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-15_00,processed/train/other/other_P_NONSKIN_PROD-15_00.jpg,other,5,train,P_NONSKIN_PROD-15,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-15_01,processed/train/other/other_P_NONSKIN_PROD-15_01.jpg,other,5,train,P_NONSKIN_PROD-15,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-16_00,processed/train/other/other_P_NONSKIN_PROD-16_00.jpg,other,5,train,P_NONSKIN_PROD-16,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-16_01,processed/train/other/other_P_NONSKIN_PROD-16_01.jpg,other,5,train,P_NONSKIN_PROD-16,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-16_02,processed/train/other/other_P_NONSKIN_PROD-16_02.jpg,other,5,train,P_NONSKIN_PROD-16,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-18_00,processed/train/other/other_P_NONSKIN_PROD-18_00.jpg,other,5,train,P_NONSKIN_PROD-18,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-2_00,processed/train/other/other_P_NONSKIN_PROD-2_00.jpg,other,5,train,P_NONSKIN_PROD-2,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-2_01,processed/train/other/other_P_NONSKIN_PROD-2_01.jpg,other,5,train,P_NONSKIN_PROD-2,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-2_02,processed/train/other/other_P_NONSKIN_PROD-2_02.jpg,other,5,train,P_NONSKIN_PROD-2,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-20_00,processed/train/other/other_P_NONSKIN_PROD-20_00.jpg,other,5,train,P_NONSKIN_PROD-20,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-20_01,processed/train/other/other_P_NONSKIN_PROD-20_01.jpg,other,5,train,P_NONSKIN_PROD-20,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-24_00,processed/train/other/other_P_NONSKIN_PROD-24_00.jpg,other,5,train,P_NONSKIN_PROD-24,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-24_01,processed/train/other/other_P_NONSKIN_PROD-24_01.jpg,other,5,train,P_NONSKIN_PROD-24,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-24_02,processed/train/other/other_P_NONSKIN_PROD-24_02.jpg,other,5,train,P_NONSKIN_PROD-24,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-25_00,processed/train/other/other_P_NONSKIN_PROD-25_00.jpg,other,5,train,P_NONSKIN_PROD-25,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-25_01,processed/train/other/other_P_NONSKIN_PROD-25_01.jpg,other,5,train,P_NONSKIN_PROD-25,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-26_00,processed/train/other/other_P_NONSKIN_PROD-26_00.jpg,other,5,train,P_NONSKIN_PROD-26,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-26_01,processed/train/other/other_P_NONSKIN_PROD-26_01.jpg,other,5,train,P_NONSKIN_PROD-26,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-28_00,processed/train/other/other_P_NONSKIN_PROD-28_00.jpg,other,5,train,P_NONSKIN_PROD-28,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-28_01,processed/train/other/other_P_NONSKIN_PROD-28_01.jpg,other,5,train,P_NONSKIN_PROD-28,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-3_00,processed/train/other/other_P_NONSKIN_PROD-3_00.jpg,other,5,train,P_NONSKIN_PROD-3,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-3_01,processed/train/other/other_P_NONSKIN_PROD-3_01.jpg,other,5,train,P_NONSKIN_PROD-3,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-30_00,processed/train/other/other_P_NONSKIN_PROD-30_00.jpg,other,5,train,P_NONSKIN_PROD-30,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-30_01,processed/train/other/other_P_NONSKIN_PROD-30_01.jpg,other,5,train,P_NONSKIN_PROD-30,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-30_02,processed/train/other/other_P_NONSKIN_PROD-30_02.jpg,other,5,train,P_NONSKIN_PROD-30,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-31_00,processed/train/other/other_P_NONSKIN_PROD-31_00.jpg,other,5,train,P_NONSKIN_PROD-31,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-31_01,processed/train/other/other_P_NONSKIN_PROD-31_01.jpg,other,5,train,P_NONSKIN_PROD-31,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-32_00,processed/train/other/other_P_NONSKIN_PROD-32_00.jpg,other,5,train,P_NONSKIN_PROD-32,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-32_01,processed/train/other/other_P_NONSKIN_PROD-32_01.jpg,other,5,train,P_NONSKIN_PROD-32,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-33_00,processed/train/other/other_P_NONSKIN_PROD-33_00.jpg,other,5,train,P_NONSKIN_PROD-33,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-33_01,processed/train/other/other_P_NONSKIN_PROD-33_01.jpg,other,5,train,P_NONSKIN_PROD-33,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-34_00,processed/train/other/other_P_NONSKIN_PROD-34_00.jpg,other,5,train,P_NONSKIN_PROD-34,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-34_01,processed/train/other/other_P_NONSKIN_PROD-34_01.jpg,other,5,train,P_NONSKIN_PROD-34,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-4_00,processed/train/other/other_P_NONSKIN_PROD-4_00.jpg,other,5,train,P_NONSKIN_PROD-4,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-4_01,processed/train/other/other_P_NONSKIN_PROD-4_01.jpg,other,5,train,P_NONSKIN_PROD-4,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-5_00,processed/train/other/other_P_NONSKIN_PROD-5_00.jpg,other,5,train,P_NONSKIN_PROD-5,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-5_01,processed/train/other/other_P_NONSKIN_PROD-5_01.jpg,other,5,train,P_NONSKIN_PROD-5,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-7_00,processed/train/other/other_P_NONSKIN_PROD-7_00.jpg,other,5,train,P_NONSKIN_PROD-7,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-7_01,processed/train/other/other_P_NONSKIN_PROD-7_01.jpg,other,5,train,P_NONSKIN_PROD-7,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-8_00,processed/train/other/other_P_NONSKIN_PROD-8_00.jpg,other,5,train,P_NONSKIN_PROD-8,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_NONSKIN_PROD-8_01,processed/train/other/other_P_NONSKIN_PROD-8_01.jpg,other,5,train,P_NONSKIN_PROD-8,Non-Skin Packaging Asset,SkinSense Catalogue,N/A

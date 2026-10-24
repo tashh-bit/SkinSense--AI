@@ -1,12 +1,23 @@
 """
-SkinSense AI - PyTorch Dataset Loader & Medically Realistic Augmentation Pipeline
+SkinSense AI - PyTorch Dataset Loader & Medically Realistic Smartphone Augmentation Pipeline
+Simulates authentic mobile camera conditions:
+- Random resized cropping, flips, and rotations
+- Color jitter (brightness, contrast, subtle hue drift)
+- Random Gaussian blur (simulating autofocus loss)
+- Random JPEG compression artifacts (simulating messaging app compression)
+- Random white-balance drift (simulating mixed indoor/outdoor lighting)
+- Additive Gaussian sensor noise (simulating low-light mobile sensors)
 """
+import io
 import csv
+import random
 from collections import Counter
 from pathlib import Path
-from typing import Tuple, Dict, Optional
-from PIL import Image
+from typing import Tuple, Dict, Optional, Any
+from PIL import Image, ImageEnhance
+import numpy as np
 import torch
+import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 import torchvision.transforms as T
 
@@ -16,23 +27,76 @@ from ml.config import (
 )
 
 
+class RandomJPEGCompression:
+    """Simulates mobile photo compression artifacts from camera sensors and messaging apps."""
+    def __init__(self, p: float = 0.35, quality_range: Tuple[int, int] = (45, 88)):
+        self.p = p
+        self.quality_range = quality_range
+
+    def __call__(self, img: Image.Image) -> Image.Image:
+        if random.random() < self.p and isinstance(img, Image.Image):
+            buffer = io.BytesIO()
+            quality = random.randint(*self.quality_range)
+            img.save(buffer, format="JPEG", quality=quality)
+            buffer.seek(0)
+            return Image.open(buffer).convert("RGB")
+        return img
+
+
+class RandomWhiteBalance:
+    """Simulates mobile camera white-balance drift under warm/cool ambient lighting."""
+    def __init__(self, p: float = 0.35, factor_range: Tuple[float, float] = (0.92, 1.08)):
+        self.p = p
+        self.factor_range = factor_range
+
+    def __call__(self, img: Image.Image) -> Image.Image:
+        if random.random() < self.p and isinstance(img, Image.Image):
+            arr = np.array(img, dtype=np.float32)
+            r_scale = random.uniform(*self.factor_range)
+            b_scale = random.uniform(*self.factor_range)
+            arr[:, :, 0] = np.clip(arr[:, :, 0] * r_scale, 0, 255)
+            arr[:, :, 2] = np.clip(arr[:, :, 2] * b_scale, 0, 255)
+            return Image.fromarray(arr.astype(np.uint8))
+        return img
+
+
+class RandomSensorNoise:
+    """Adds subtle Gaussian sensor noise to mimic high-ISO low-light phone captures."""
+    def __init__(self, p: float = 0.35, std_range: Tuple[float, float] = (0.01, 0.03)):
+        self.p = p
+        self.std_range = std_range
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        if random.random() < self.p and isinstance(tensor, torch.Tensor):
+            std = random.uniform(*self.std_range)
+            noise = torch.randn_like(tensor) * std
+            return torch.clamp(tensor + noise, 0.0, 1.0)
+        return tensor
+
+
 def get_transforms(split: str = "train") -> T.Compose:
     """
     Returns image transformation pipeline.
-    Applies medically sound augmentations to 'train' only.
-    Validation and test splits receive deterministic normalization.
+    Train split receives comprehensive smartphone optical and sensor augmentations.
+    Validation and test splits receive deterministic resizing and normalization.
     """
     if split == "train":
         return T.Compose([
-            T.Resize(IMAGE_SIZE, interpolation=T.InterpolationMode.BICUBIC),
-            # Realistic spatial variations
+            # 1. Realistic mobile framing & perspective variations
+            T.RandomResizedCrop(IMAGE_SIZE, scale=(0.80, 1.0), ratio=(0.9, 1.1), interpolation=T.InterpolationMode.BICUBIC),
             T.RandomHorizontalFlip(p=0.5),
             T.RandomVerticalFlip(p=0.5),
-            T.RandomRotation(degrees=15, interpolation=T.InterpolationMode.BILINEAR),
-            T.RandomAffine(degrees=0, scale=(0.95, 1.05)),
-            # Subtle physiological lighting variations (avoiding extreme hue shift)
-            T.ColorJitter(brightness=0.10, contrast=0.10, saturation=0.05, hue=0.02),
+            T.RandomRotation(degrees=20, interpolation=T.InterpolationMode.BILINEAR),
+            
+            # 2. Smartphone camera optical & lighting distortions
+            RandomWhiteBalance(p=0.40, factor_range=(0.90, 1.10)),
+            T.ColorJitter(brightness=0.18, contrast=0.18, saturation=0.12, hue=0.03),
+            RandomJPEGCompression(p=0.35, quality_range=(50, 88)),
+            T.RandomApply([T.GaussianBlur(kernel_size=(3, 3), sigma=(0.1, 1.5))], p=0.30),
+            
+            # 3. Conversion and sensor noise
             T.ToTensor(),
+            RandomSensorNoise(p=0.30, std_range=(0.01, 0.025)),
             T.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD)
         ])
     else:
@@ -45,7 +109,7 @@ def get_transforms(split: str = "train") -> T.Compose:
 
 class SkinDataset(Dataset):
     """
-    PyTorch Dataset loading standardized skin condition images from manifest CSV.
+    PyTorch Dataset loading verified clinical condition images from manifest CSV.
     """
     def __init__(self, manifest_csv: Path, transform: Optional[T.Compose] = None):
         self.manifest_csv = manifest_csv
@@ -57,13 +121,20 @@ class SkinDataset(Dataset):
             for row in reader:
                 img_path = DATA_DIR / row["file_path"]
                 label = int(row["label"])
-                self.samples.append((img_path, label, row["class_name"], row["patient_id"]))
+                self.samples.append((
+                    img_path,
+                    label,
+                    row["class_name"],
+                    row.get("patient_id", "P_UNKNOWN"),
+                    row.get("fitzpatrick_skin_type", "III"),
+                    row.get("source", "Clinical Archive")
+                ))
 
     def __len__(self) -> int:
         return len(self.samples)
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int, str]:
-        img_path, label, class_name, _ = self.samples[idx]
+        img_path, label, class_name, _, _, _ = self.samples[idx]
         with Image.open(img_path) as img:
             img = img.convert("RGB")
             if self.transform:
@@ -75,7 +146,7 @@ class SkinDataset(Dataset):
 
 def compute_class_weights(manifest_csv: Path) -> torch.Tensor:
     """
-    Computes inverse frequency class weights to balance Cross-Entropy loss.
+    Computes inverse frequency class weights to balance Cross-Entropy / Focal loss.
     """
     class_counts = Counter()
     total_samples = 0
@@ -89,7 +160,6 @@ def compute_class_weights(manifest_csv: Path) -> torch.Tensor:
     weights = []
     for c_idx in range(num_classes):
         count = class_counts.get(c_idx, 1)
-        # Inverse class frequency
         w = total_samples / (num_classes * count)
         weights.append(w)
 

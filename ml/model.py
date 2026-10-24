@@ -120,3 +120,50 @@ def get_model(
         num_classes=num_classes,
         pretrained=pretrained
     )
+
+
+class ModelWithTemperature(nn.Module):
+    """
+    Temperature Scaling wrapper for post-hoc confidence calibration.
+    Softens logits by scalar T > 0 learned on the validation partition to minimize ECE.
+    """
+    def __init__(self, model: nn.Module, temperature: float = 1.0):
+        super().__init__()
+        self.model = model
+        self.temperature = nn.Parameter(torch.ones(1) * float(temperature))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        logits = self.model(x)
+        return self.temperature_scale(logits)
+
+    def temperature_scale(self, logits: torch.Tensor) -> torch.Tensor:
+        temp = self.temperature.unsqueeze(1).expand(logits.size(0), logits.size(1))
+        return logits / temp
+
+    def set_temperature(self, val: float):
+        self.temperature.data.fill_(float(val))
+
+
+def compute_ece(probs: np.ndarray, labels: np.ndarray, n_bins: int = 10) -> float:
+    """
+    Computes Expected Calibration Error (ECE) across prediction probability bins.
+    """
+    bin_boundaries = np.linspace(0.0, 1.0, n_bins + 1)
+    confidences = np.max(probs, axis=1)
+    predictions = np.argmax(probs, axis=1)
+    accuracies = (predictions == labels)
+
+    ece = 0.0
+    total_samples = len(labels)
+    if total_samples == 0:
+        return 0.0
+
+    for bin_lower, bin_upper in zip(bin_boundaries[:-1], bin_boundaries[1:]):
+        in_bin = (confidences > bin_lower) & (confidences <= bin_upper)
+        prop_in_bin = np.sum(in_bin) / total_samples
+        if prop_in_bin > 0:
+            acc_in_bin = np.mean(accuracies[in_bin])
+            conf_in_bin = np.mean(confidences[in_bin])
+            ece += np.abs(conf_in_bin - acc_in_bin) * prop_in_bin
+
+    return float(ece)

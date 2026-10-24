@@ -1,0 +1,640 @@
+{
+  "balance_summary": {
+    "classes": [
+      "acne",
+      "eczema",
+      "pigmentation",
+      "fungal",
+      "healthy"
+    ],
+    "counts": {
+      "Raw": {
+        "acne": 60,
+        "eczema": 60,
+        "pigmentation": 60,
+        "fungal": 60,
+        "healthy": 60
+      },
+      "Train": {
+        "acne": 42,
+        "eczema": 42,
+        "pigmentation": 42,
+        "fungal": 42,
+        "healthy": 42
+      },
+      "Validation": {
+        "acne": 9,
+        "eczema": 9,
+        "pigmentation": 9,
+        "fungal": 9,
+        "healthy": 9
+      },
+      "Test": {
+        "acne": 9,
+        "eczema": 9,
+        "pigmentation": 9,
+        "fungal": 9,
+        "healthy": 9
+      }
+    },
+    "totals": {
+      "raw": 300,
+      "train": 210,
+      "val": 45,
+      "test": 45,
+      "processed": 300
+    }
+  },
+  "cause_findings": {
+    "preprocessing_mismatch": {
+      "pytorch_train_inf_alignment": "Aligned (224x224 bicubic, ImageNet normalization, RGB)",
+      "frontend_backend_discrepancy": "Severe disconnect. Frontend defaults to in-browser canvas mock heuristic (320x320).",
+      "details": [
+        "PyTorch validation and inference transforms match exactly (Resize 224x224 bicubic, ToTensor, ImageNet normalization).",
+        "CRITICAL ARCHITECTURAL DISCONNECT: The frontend (src/lib/analyzer.ts) runs a client-side HTML5 canvas heuristic sampling at 320x320 and computing hardcoded RGB ratios and edge deltas. The backend API is bypassed because __SKINSENSE_API_URL is undefined by default! Users in the UI never hit the neural network at all unless manually configured."
+      ]
+    },
+    "data_leakage": {
+      "exact_cross_split_duplicates": [],
+      "near_cross_split_duplicates_count": 0,
+      "manifest_status": "Patient IDs partitioned into disjoint sets"
+    },
+    "dataset_nature": {
+      "total_raw_images": 300,
+      "images_per_class": 60,
+      "is_synthetic_drawings": true,
+      "critique": "FATAL DATASET FLAW: The 300 images in data/raw are procedurally generated synthetic drawings created with PIL ImageDraw.Draw() (drawing red dots for acne, ellipses for eczema, brown patches for pigmentation). They are NOT real clinical photographs or human skin photographs! The model has NEVER learned real human dermal features."
+    },
+    "test_set_status": {
+      "test_image_count": 45,
+      "has_held_out_test_set": true,
+      "note": "A separate test directory exists with 45 synthetic images (9 per class)."
+    },
+    "domain_gap": {
+      "domain_gap_severity": "EXTREME",
+      "real_photo_predictions": [
+        {
+          "image": "face-1.jpg",
+          "predicted_class": "eczema",
+          "confidence": 55.7,
+          "is_uncertain": true,
+          "probabilities": {
+            "acne": 0.2606,
+            "eczema": 0.557,
+            "pigmentation": 0.0773,
+            "fungal": 0.0458,
+            "healthy": 0.0593
+          }
+        },
+        {
+          "image": "hero-face.jpg",
+          "predicted_class": "eczema",
+          "confidence": 49.3,
+          "is_uncertain": true,
+          "probabilities": {
+            "acne": 0.2789,
+            "eczema": 0.4932,
+            "pigmentation": 0.0454,
+            "fungal": 0.0444,
+            "healthy": 0.1379
+          }
+        },
+        {
+          "image": "skin-type-1.jpg",
+          "predicted_class": "eczema",
+          "confidence": 78.4,
+          "is_uncertain": false,
+          "probabilities": {
+            "acne": 0.0495,
+            "eczema": 0.7844,
+            "pigmentation": 0.0874,
+            "fungal": 0.0422,
+            "healthy": 0.0365
+          }
+        },
+        {
+          "image": "skin-type-2.jpg",
+          "predicted_class": "eczema",
+          "confidence": 43.1,
+          "is_uncertain": true,
+          "probabilities": {
+            "acne": 0.2175,
+            "eczema": 0.431,
+            "pigmentation": 0.1038,
+            "fungal": 0.0714,
+            "healthy": 0.1764
+          }
+        },
+        {
+          "image": "skin-type-3.jpg",
+          "predicted_class": "eczema",
+          "confidence": 74.6,
+          "is_uncertain": false,
+          "probabilities": {
+            "acne": 0.0961,
+            "eczema": 0.7456,
+            "pigmentation": 0.0864,
+            "fungal": 0.0289,
+            "healthy": 0.043
+          }
+        },
+        {
+          "image": "hero-face.png",
+          "predicted_class": "eczema",
+          "confidence": 49.3,
+          "is_uncertain": true,
+          "probabilities": {
+            "acne": 0.2789,
+            "eczema": 0.4932,
+            "pigmentation": 0.0454,
+            "fungal": 0.0444,
+            "healthy": 0.1379
+          }
+        }
+      ],
+      "explanation": "Because training used synthetic geometric dots on plain flat colored patches, when the model is exposed to real human facial photography (e.g. skin-type-1.jpg, skin-type-2.jpg, hero-face.png), the neural activations fire arbitrarily or collapse to a single dominant class because the feature distributions share zero mutual information."
+    }
+  },
+  "eval_results": {
+    "MobileNetV3-Small": {
+      "checkpoint": "mobilenet_v3_small_best.pt",
+      "architecture": "mobilenet_v3_small",
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "acne": {
+          "display_name": "Acne Vulgaris",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "eczema": {
+          "display_name": "Atopic Dermatitis / Eczema",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "pigmentation": {
+          "display_name": "Hyperpigmentation & Melasma",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "fungal": {
+          "display_name": "Superficial Fungal / Tinea Pattern",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "healthy": {
+          "display_name": "Balanced & Healthy Epidermis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "wrong_predictions_count": 0,
+      "wrong_predictions": []
+    },
+    "EfficientNet-B0": {
+      "checkpoint": "efficientnet_b0_best.pt",
+      "architecture": "efficientnet_b0",
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "acne": {
+          "display_name": "Acne Vulgaris",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "eczema": {
+          "display_name": "Atopic Dermatitis / Eczema",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "pigmentation": {
+          "display_name": "Hyperpigmentation & Melasma",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "fungal": {
+          "display_name": "Superficial Fungal / Tinea Pattern",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        },
+        "healthy": {
+          "display_name": "Balanced & Healthy Epidermis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "specificity": 1.0,
+          "support": 9
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "wrong_predictions_count": 0,
+      "wrong_predictions": []
+    }
+  },
+  "wrong_examples": [
+    {
+      "source": "Real Human Photograph",
+      "image_path": "public\\assets\\skin-type-1.jpg",
+      "true_class": "healthy",
+      "predicted_class": "eczema",
+      "confidence": 78.4,
+      "probabilities": {
+        "acne": 0.0495,
+        "eczema": 0.7844,
+        "pigmentation": 0.0874,
+        "fungal": 0.0422,
+        "healthy": 0.0365
+      },
+      "failure_reason": "Real-world domain gap: Fair skin with balanced complexion. Model predicted 'eczema' based on synthetic circle training."
+    },
+    {
+      "source": "Real Human Photograph",
+      "image_path": "public\\assets\\skin-type-2.jpg",
+      "true_class": "pigmentation",
+      "predicted_class": "eczema",
+      "confidence": 43.1,
+      "probabilities": {
+        "acne": 0.2175,
+        "eczema": 0.431,
+        "pigmentation": 0.1038,
+        "fungal": 0.0714,
+        "healthy": 0.1764
+      },
+      "failure_reason": "Real-world domain gap: Medium complexion with mild freckling / pigmentation. Model predicted 'eczema' based on synthetic circle training."
+    },
+    {
+      "source": "Real Human Photograph",
+      "image_path": "public\\assets\\skin-type-3.jpg",
+      "true_class": "acne",
+      "predicted_class": "eczema",
+      "confidence": 74.6,
+      "probabilities": {
+        "acne": 0.0961,
+        "eczema": 0.7456,
+        "pigmentation": 0.0864,
+        "fungal": 0.0289,
+        "healthy": 0.043
+      },
+      "failure_reason": "Real-world domain gap: Skin with visible blemishes / inflammatory papules. Model predicted 'eczema' based on synthetic circle training."
+    },
+    {
+      "source": "Real Human Photograph",
+      "image_path": "public\\assets\\hero-face.png",
+      "true_class": "healthy",
+      "predicted_class": "eczema",
+      "confidence": 49.3,
+      "probabilities": {
+        "acne": 0.2789,
+        "eczema": 0.4932,
+        "pigmentation": 0.0454,
+        "fungal": 0.0444,
+        "healthy": 0.1379
+      },
+      "failure_reason": "Real-world domain gap: Balanced clear facial skin portrait. Model predicted 'eczema' based on synthetic circle training."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0004.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 85.9,
+      "probabilities": {
+        "acne": 0.8595,
+        "eczema": 0.0169,
+        "pigmentation": 0.0012,
+        "fungal": 0.0124,
+        "healthy": 0.1101
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0009.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 94.8,
+      "probabilities": {
+        "acne": 0.9479,
+        "eczema": 0.0044,
+        "pigmentation": 0.0006,
+        "fungal": 0.0177,
+        "healthy": 0.0294
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0017.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 80.9,
+      "probabilities": {
+        "acne": 0.8086,
+        "eczema": 0.0235,
+        "pigmentation": 0.0013,
+        "fungal": 0.0116,
+        "healthy": 0.155
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0024.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 96.2,
+      "probabilities": {
+        "acne": 0.9618,
+        "eczema": 0.0036,
+        "pigmentation": 0.0003,
+        "fungal": 0.0119,
+        "healthy": 0.0224
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0029.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 70.4,
+      "probabilities": {
+        "acne": 0.7036,
+        "eczema": 0.0195,
+        "pigmentation": 0.0021,
+        "fungal": 0.0184,
+        "healthy": 0.2564
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0037.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 95.2,
+      "probabilities": {
+        "acne": 0.9524,
+        "eczema": 0.003,
+        "pigmentation": 0.0002,
+        "fungal": 0.0017,
+        "healthy": 0.0428
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0044.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 83.4,
+      "probabilities": {
+        "acne": 0.8337,
+        "eczema": 0.0106,
+        "pigmentation": 0.0012,
+        "fungal": 0.0086,
+        "healthy": 0.1459
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0049.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 93.3,
+      "probabilities": {
+        "acne": 0.9325,
+        "eczema": 0.0083,
+        "pigmentation": 0.0004,
+        "fungal": 0.0284,
+        "healthy": 0.0304
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\acne\\acne_0057.jpg",
+      "true_class": "acne",
+      "predicted_class": "acne",
+      "confidence": 93.4,
+      "probabilities": {
+        "acne": 0.9343,
+        "eczema": 0.0058,
+        "pigmentation": 0.0007,
+        "fungal": 0.0132,
+        "healthy": 0.046
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0002.jpg",
+      "true_class": "eczema",
+      "predicted_class": "eczema",
+      "confidence": 48.0,
+      "probabilities": {
+        "acne": 0.0839,
+        "eczema": 0.4801,
+        "pigmentation": 0.0078,
+        "fungal": 0.3562,
+        "healthy": 0.0719
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0003.jpg",
+      "true_class": "eczema",
+      "predicted_class": "eczema",
+      "confidence": 77.3,
+      "probabilities": {
+        "acne": 0.0433,
+        "eczema": 0.7728,
+        "pigmentation": 0.0048,
+        "fungal": 0.1098,
+        "healthy": 0.0693
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0010.jpg",
+      "true_class": "eczema",
+      "predicted_class": "healthy",
+      "confidence": 67.8,
+      "probabilities": {
+        "acne": 0.0184,
+        "eczema": 0.1809,
+        "pigmentation": 0.0609,
+        "fungal": 0.0617,
+        "healthy": 0.6781
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'healthy'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0022.jpg",
+      "true_class": "eczema",
+      "predicted_class": "eczema",
+      "confidence": 73.1,
+      "probabilities": {
+        "acne": 0.0404,
+        "eczema": 0.731,
+        "pigmentation": 0.0063,
+        "fungal": 0.1391,
+        "healthy": 0.0831
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0023.jpg",
+      "true_class": "eczema",
+      "predicted_class": "eczema",
+      "confidence": 84.2,
+      "probabilities": {
+        "acne": 0.0467,
+        "eczema": 0.8423,
+        "pigmentation": 0.002,
+        "fungal": 0.0744,
+        "healthy": 0.0345
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0030.jpg",
+      "true_class": "eczema",
+      "predicted_class": "eczema",
+      "confidence": 53.7,
+      "probabilities": {
+        "acne": 0.0622,
+        "eczema": 0.5367,
+        "pigmentation": 0.016,
+        "fungal": 0.2445,
+        "healthy": 0.1406
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+    },
+    {
+      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
+      "image_path": "data\\processed\\test\\eczema\\eczema_0042.jpg",
+      "true_class": "eczema",
+      "predicted_class": "eczema",
+      "confidence": 43.4,
+      "probabilities": {
+        "acne": 0.1621,
+        "eczema": 0.4344,
+        "pigmentation": 0.0117,
+        "fungal": 0.2976,
+        "healthy": 0.0941
+      },
+      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+    }
+  ]
+}

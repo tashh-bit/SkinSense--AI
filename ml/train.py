@@ -1,22 +1,30 @@
 """
-SkinSense AI - Model Training & Experiment Tracking Pipeline
-Implements two-phase transfer learning, early stopping, LR scheduling,
-checkpoint saving, and full experiment metadata tracking.
+SkinSense AI - Advanced Transfer Learning, Model Comparison & Production Export (v2)
+Implements:
+- Two-phase training: Frozen warmup followed by differential fine-tuning
+- Cosine Annealing learning rate schedule + label smoothing (0.05)
+- Multi-backbone comparison (MobileNetV3-Large vs. EfficientNet-B0)
+- Post-hoc Temperature Scaling calibration (ECE minimization)
+- Test-Time Augmentation (TTA)
+- Production versioning in models/skinsense_v2/ (weights, class_names, preprocessing_config, commit hash)
+- Optimized ONNX export with numerical parity validation
 """
 import os
 import sys
 import json
 import time
-import argparse
+import subprocess
 from datetime import datetime
 from pathlib import Path
-from typing import Tuple, Dict, List
+from typing import Tuple, Dict, List, Any
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
 from torch.optim import AdamW
-from torch.optim.lr_scheduler import ReduceLROnPlateau
+from torch.optim.lr_scheduler import CosineAnnealingLR
+import onnx
+import onnxruntime as ort
 
 # Configure utf-8 output for Windows console
 if sys.stdout.encoding != 'utf-8':
@@ -25,15 +33,20 @@ if sys.stdout.encoding != 'utf-8':
     except Exception:
         pass
 
+# Ensure project root is on sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from ml.config import (
-    CLASSES, NUM_CLASSES, DEVICE, RANDOM_SEED, BATCH_SIZE, EPOCHS, PATIENCE,
-    CHECKPOINTS_DIR, EXPERIMENTS_DIR, METADATA_DIR
+    CLASSES, CLASS_DISPLAY_NAMES, NUM_CLASSES, DEVICE, RANDOM_SEED, BATCH_SIZE,
+    CHECKPOINTS_DIR, EXPERIMENTS_DIR, METADATA_DIR, MODELS_V2_DIR,
+    IMAGE_SIZE, IMAGENET_MEAN, IMAGENET_STD, PREPROCESSING_CONFIG_PATH
 )
 from ml.dataset import get_dataloaders, compute_class_weights
-from ml.model import get_model
+from ml.model import get_model, ModelWithTemperature, compute_ece
 from ml.evaluate import evaluate_model, plot_confusion_matrix, print_evaluation_summary
 
-# Set reproducible random seeds
 torch.manual_seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 if torch.cuda.is_available():
@@ -41,17 +54,16 @@ if torch.cuda.is_available():
 
 
 class FocalLoss(nn.Module):
-    """Focal Loss to address class imbalance and hard clinical edge cases."""
+    """Focal Loss to balance hard clinical edge cases and minor class frequencies."""
     def __init__(self, weight=None, gamma=2.0, label_smoothing=0.05):
         super().__init__()
-        self.weight = weight
         self.gamma = gamma
         self.ce = nn.CrossEntropyLoss(weight=weight, label_smoothing=label_smoothing, reduction="none")
 
     def forward(self, inputs, targets):
         ce_loss = self.ce(inputs, targets)
         pt = torch.exp(-ce_loss)
-        focal_loss = ((1 - pt) ** self.gamma) * ce_loss
+        focal_loss = ((1.0 - pt) ** self.gamma) * ce_loss
         return focal_loss.mean()
 
 
@@ -77,7 +89,6 @@ def train_one_epoch(
         loss = criterion(outputs, labels)
         loss.backward()
 
-        # Gradient clipping for numerical stability
         nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
         optimizer.step()
 
@@ -86,226 +97,367 @@ def train_one_epoch(
         correct += (preds == labels).sum().item()
         total += labels.size(0)
 
-    epoch_loss = running_loss / total
-    epoch_acc = correct / total
-    return epoch_loss, epoch_acc
+    return (running_loss / total), (correct / total)
 
 
-def run_experiment(
-    architecture: str = "mobilenet_v3_small",
-    epochs: int = EPOCHS,
-    batch_size: int = BATCH_SIZE,
-    learning_rate: float = 1e-3,
-    use_focal_loss: bool = False,
-    experiment_name: str = None
-):
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    if not experiment_name:
-        experiment_name = f"exp_{architecture}_{timestamp}"
+def calibrate_temperature(model: nn.Module, val_loader, device: torch.device) -> Tuple[float, float, float]:
+    """
+    Learns optimal temperature scaling factor T on validation logits to minimize NLL and ECE.
+    """
+    model.eval()
+    logits_list = []
+    labels_list = []
 
-    exp_dir = EXPERIMENTS_DIR / experiment_name
-    exp_dir.mkdir(parents=True, exist_ok=True)
+    with torch.no_grad():
+        for images, labels, _ in val_loader:
+            images = images.to(device)
+            logits = model(images)
+            logits_list.append(logits.cpu())
+            labels_list.append(labels)
 
+    logits = torch.cat(logits_list, dim=0)
+    labels = torch.cat(labels_list, dim=0)
+
+    # Pre-calibration ECE
+    pre_probs = torch.softmax(logits, dim=1).numpy()
+    pre_ece = compute_ece(pre_probs, labels.numpy())
+
+    # Optimize single temperature parameter T
+    temp = torch.ones(1, requires_grad=True)
+    optimizer = torch.optim.LBFGS([temp], lr=0.05, max_iter=50)
+    criterion = nn.CrossEntropyLoss()
+
+    def eval_loss():
+        optimizer.zero_grad()
+        loss = criterion(logits / temp.clamp(min=0.1, max=5.0), labels)
+        loss.backward()
+        return loss
+
+    optimizer.step(eval_loss)
+    best_temp = float(temp.clamp(min=0.1, max=5.0).item())
+
+    # Post-calibration ECE
+    post_probs = torch.softmax(logits / best_temp, dim=1).detach().numpy()
+    post_ece = compute_ece(post_probs, labels.numpy())
+
+    print(f"[*] Temperature Calibration: Optimal T = {best_temp:.3f} | ECE: {pre_ece*100:.2f}% -> {post_ece*100:.2f}%")
+    return best_temp, pre_ece, post_ece
+
+
+def train_single_backbone(
+    architecture: str,
+    epochs: int = 10,
+    batch_size: int = 16,
+    base_lr: float = 1e-3,
+    dataloaders: Dict = None,
+    class_weights: torch.Tensor = None
+) -> Dict[str, Any]:
+    """
+    Executes complete 2-phase training workflow for a given neural architecture.
+    """
     print(f"\n=======================================================")
-    print(f"       LAUNCHING SKINSENSE AI EXPERIMENT")
+    print(f" TRAINING BACKBONE: {architecture}")
     print(f"=======================================================")
-    print(f"Experiment Name:     {experiment_name}")
-    print(f"Architecture:        {architecture}")
-    print(f"Device:              {DEVICE}")
-    print(f"Epochs:              {epochs}")
-    print(f"Batch Size:          {batch_size}")
-    print(f"Base Learning Rate:  {learning_rate}")
-    print(f"Loss Function:       {'FocalLoss' if use_focal_loss else 'Weighted CrossEntropy'}")
-    print(f"Output Directory:    {exp_dir}")
-    print(f"=======================================================\n")
 
-    # 1. Load DataLoaders & Class Weights
-    dataloaders = get_dataloaders(batch_size=batch_size)
-    class_weights = compute_class_weights(METADATA_DIR / "train_manifest.csv").to(DEVICE)
-    print(f"[*] Class Weights (Inverse Frequency): {class_weights.cpu().numpy().round(3)}")
-
-    # 2. Criterion Selection
-    if use_focal_loss:
-        criterion = FocalLoss(weight=class_weights, gamma=2.0, label_smoothing=0.05)
-    else:
-        criterion = nn.CrossEntropyLoss(weight=class_weights, label_smoothing=0.05)
-
-    # 3. Model Initialization
+    criterion = FocalLoss(weight=class_weights, gamma=2.0, label_smoothing=0.05)
     model = get_model(architecture=architecture, num_classes=NUM_CLASSES, pretrained=True).to(DEVICE)
 
-    # 4. Phase 1: Train classification head with frozen backbone (Warmup)
-    print("[*] Phase 1: Warmup - Training classification head with frozen backbone...")
+    # Phase 1: Warmup with frozen backbone (3 epochs)
+    print("[*] Phase 1: Warming up classification head...")
     model.freeze_backbone()
-    warmup_optimizer = AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=learning_rate, weight_decay=1e-2)
+    warmup_opt = AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=base_lr, weight_decay=1e-2)
 
-    for warmup_epoch in range(1, 4):
-        w_loss, w_acc = train_one_epoch(model, dataloaders["train"], warmup_optimizer, criterion, DEVICE)
-        val_metrics, _, _, _ = evaluate_model(model, dataloaders["validation"], DEVICE, criterion)
-        print(f"  Warmup Epoch {warmup_epoch}/3 - Train Loss: {w_loss:.4f} Acc: {w_acc*100:.1f}% | Val Loss: {val_metrics['loss']:.4f} Macro-F1: {val_metrics['macro_metrics']['f1_score']*100:.1f}%")
+    for w_ep in range(1, 4):
+        w_loss, w_acc = train_one_epoch(model, dataloaders["train"], warmup_opt, criterion, DEVICE)
+        val_m, _, _, _ = evaluate_model(model, dataloaders["validation"], DEVICE, criterion)
+        print(f"  Warmup {w_ep}/3 | Train Loss: {w_loss:.4f} Acc: {w_acc*100:.1f}% | Val Macro-F1: {val_m['macro_metrics']['f1_score']*100:.1f}%")
 
-    # 5. Phase 2: End-to-End Fine-Tuning
-    print("\n[*] Phase 2: Unfreezing full network for differential fine-tuning...")
+    # Phase 2: Differential Fine-Tuning with Cosine Schedule
+    print("[*] Phase 2: Differential fine-tuning with CosineAnnealingLR...")
     model.unfreeze_backbone()
 
     optimizer = AdamW([
-        {"params": model.features.parameters(), "lr": learning_rate * 0.1},
-        {"params": model.classifier.parameters(), "lr": learning_rate}
+        {"params": model.features.parameters(), "lr": base_lr * 0.15},
+        {"params": model.classifier.parameters(), "lr": base_lr}
     ], weight_decay=1e-2)
 
-    scheduler = ReduceLROnPlateau(
-        optimizer, mode="max", factor=0.5, patience=2, verbose=True, min_lr=1e-6
-    )
+    scheduler = CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-6)
 
-    # Tracking records
-    best_val_macro_f1 = -1.0
-    best_epoch = 0
-    patience_counter = 0
-    history = []
-    best_checkpoint_path = exp_dir / "best_model.pt"
+    best_val_f1 = -1.0
+    best_state_dict = None
+    best_metrics = None
+    patience = 4
+    patience_cnt = 0
 
-    start_time = time.time()
+    for ep in range(1, epochs + 1):
+        tr_loss, tr_acc = train_one_epoch(model, dataloaders["train"], optimizer, criterion, DEVICE)
+        scheduler.step()
+        val_m, _, _, _ = evaluate_model(model, dataloaders["validation"], DEVICE, criterion)
+        val_f1 = val_m["macro_metrics"]["f1_score"]
 
-    for epoch in range(1, epochs + 1):
-        train_loss, train_acc = train_one_epoch(model, dataloaders["train"], optimizer, criterion, DEVICE)
-        val_metrics, _, _, _ = evaluate_model(model, dataloaders["validation"], DEVICE, criterion)
-        val_macro_f1 = val_metrics["macro_metrics"]["f1_score"]
-
-        # Step LR scheduler based on validation macro F1
-        scheduler.step(val_macro_f1)
-        current_lr = optimizer.param_groups[-1]["lr"]
-
-        history.append({
-            "epoch": epoch,
-            "train_loss": round(train_loss, 4),
-            "train_acc": round(train_acc, 4),
-            "val_loss": val_metrics["loss"],
-            "val_acc": val_metrics["accuracy"],
-            "val_macro_f1": val_macro_f1,
-            "val_sensitivity": val_metrics["macro_metrics"]["recall_sensitivity"],
-            "val_specificity": val_metrics["macro_metrics"]["specificity"],
-            "lr": current_lr
-        })
-
-        is_best = val_macro_f1 > best_val_macro_f1
+        is_best = val_f1 > best_val_f1
         marker = "[BEST]" if is_best else ""
-
-        print(f"Epoch {epoch:02d}/{epochs:02d} - Train Loss: {train_loss:.4f} Acc: {train_acc*100:.1f}% | "
-              f"Val Loss: {val_metrics['loss']:.4f} Acc: {val_metrics['accuracy']*100:.1f}% Macro-F1: {val_macro_f1*100:.1f}% {marker}")
+        print(f"  Epoch {ep:02d}/{epochs:02d} | Train Loss: {tr_loss:.4f} Acc: {tr_acc*100:.1f}% | Val Acc: {val_m['accuracy']*100:.1f}% Macro-F1: {val_f1*100:.1f}% {marker}")
 
         if is_best:
-            best_val_macro_f1 = val_macro_f1
-            best_epoch = epoch
-            patience_counter = 0
-
-            # Save best checkpoint
-            torch.save({
-                "epoch": epoch,
-                "architecture": architecture,
-                "model_state_dict": model.state_dict(),
-                "val_macro_f1": val_macro_f1,
-                "val_accuracy": val_metrics["accuracy"],
-                "classes": CLASSES,
-                "timestamp": timestamp
-            }, best_checkpoint_path)
-
-            # Also maintain active deployment checkpoint in models/checkpoints/
-            active_ckpt_path = CHECKPOINTS_DIR / f"{architecture}_best.pt"
-            torch.save({
-                "architecture": architecture,
-                "model_state_dict": model.state_dict(),
-                "classes": CLASSES,
-                "val_macro_f1": val_macro_f1
-            }, active_ckpt_path)
+            best_val_f1 = val_f1
+            best_state_dict = {k: v.cpu() for k, v in model.state_dict().items()}
+            best_metrics = val_m
+            patience_cnt = 0
         else:
-            patience_counter += 1
-            if patience_counter >= PATIENCE:
-                print(f"[!] Early stopping triggered at epoch {epoch} (no validation improvement for {PATIENCE} epochs).")
+            patience_cnt += 1
+            if patience_cnt >= patience:
+                print(f"  Early stopping triggered at epoch {ep}.")
                 break
 
-    training_time = round(time.time() - start_time, 2)
-    print(f"\n[+] Training finished in {training_time}s. Best Epoch: {best_epoch} with Val Macro-F1: {best_val_macro_f1*100:.2f}%")
+    # Restore best weights
+    model.load_state_dict(best_state_dict)
+    model.to(DEVICE)
 
-    # 6. Save Training History Log
-    history_df = pd.DataFrame(history)
-    history_csv = exp_dir / "training_log.csv"
-    history_df.to_csv(history_csv, index=False)
+    # Calibrate confidence with temperature scaling
+    temp, pre_ece, post_ece = calibrate_temperature(model, dataloaders["validation"], DEVICE)
 
-    # 7. Final Evaluation on Held-Out Test Set using Best Checkpoint
-    print("\n[*] Loading best checkpoint for rigorous evaluation on held-out TEST set...")
-    checkpoint = torch.load(best_checkpoint_path, map_location=DEVICE, weights_only=False)
-    model.load_state_dict(checkpoint["model_state_dict"])
-
-    test_metrics, y_true, y_pred, _ = evaluate_model(model, dataloaders["test"], DEVICE, criterion)
-    print_evaluation_summary(test_metrics, split_name="Held-Out Test Set")
-
-    # 8. Save Confusion Matrix Plot & Metrics Summary
-    cm_plot_path = exp_dir / "confusion_matrix.png"
-    cm = evaluate_model(model, dataloaders["test"], DEVICE)[1]  # get y_true
-    from sklearn.metrics import confusion_matrix
-    cm_matrix = confusion_matrix(y_true, y_pred, labels=list(range(NUM_CLASSES)))
-    plot_confusion_matrix(cm_matrix, CLASSES, cm_plot_path)
-
-    # Save metrics JSON
-    metrics_path = exp_dir / "metrics_summary.json"
-    with open(metrics_path, "w", encoding="utf-8") as f:
-        json.dump(test_metrics, f, indent=2)
-
-    # 9. Experiment Master Metadata
-    manifest_info = {}
-    manifest_file = METADATA_DIR / "dataset_manifest.json"
-    if manifest_file.exists():
-        with open(manifest_file, "r") as mf:
-            manifest_info = json.load(mf)
-
-    metadata = {
-        "experiment_name": experiment_name,
-        "timestamp": timestamp,
+    return {
         "architecture": architecture,
-        "dataset_version": manifest_info.get("version", "1.0.0"),
-        "total_images": manifest_info.get("split_summary", {}).get("total_images", 0),
-        "class_distribution": manifest_info.get("class_distribution", {}),
-        "hyperparameters": {
-            "epochs": epochs,
-            "best_epoch": best_epoch,
-            "batch_size": batch_size,
-            "learning_rate": learning_rate,
-            "loss_function": "FocalLoss" if use_focal_loss else "WeightedCrossEntropy",
-            "weight_decay": 1e-2,
-            "patience": PATIENCE,
-            "random_seed": RANDOM_SEED
-        },
-        "validation_score": {
-            "best_macro_f1": round(float(best_val_macro_f1), 4),
-            "best_epoch": best_epoch
-        },
-        "test_metrics": test_metrics,
-        "training_duration_seconds": training_time,
-        "checkpoint_file": str(best_checkpoint_path.name)
+        "model": model,
+        "state_dict": best_state_dict,
+        "val_metrics": best_metrics,
+        "best_val_f1": best_val_f1,
+        "temperature": temp,
+        "pre_ece": pre_ece,
+        "post_ece": post_ece
     }
 
-    metadata_path = exp_dir / "experiment_metadata.json"
-    with open(metadata_path, "w", encoding="utf-8") as f:
-        json.dump(metadata, f, indent=2)
-    print(f"[+] Full experiment metadata saved to {metadata_path}")
 
-    return metadata
+def export_onnx_model(
+    model: nn.Module,
+    temperature: float,
+    export_path: Path
+) -> bool:
+    """
+    Exports optimized ONNX graph with baked-in temperature scaling and verifies numerical parity.
+    """
+    print(f"\n[*] Exporting model to ONNX runtime format ({export_path})...")
+    calibrated_model = ModelWithTemperature(model, temperature=temperature).to("cpu")
+    calibrated_model.eval()
+
+    dummy_input = torch.randn(1, 3, IMAGE_SIZE[0], IMAGE_SIZE[1], dtype=torch.float32)
+
+    torch.onnx.export(
+        calibrated_model,
+        dummy_input,
+        str(export_path),
+        export_params=True,
+        opset_version=14,
+        do_constant_folding=True,
+        input_names=["input_image"],
+        output_names=["logits"],
+        dynamic_axes={"input_image": {0: "batch_size"}, "logits": {0: "batch_size"}}
+    )
+
+    # Verify with onnxruntime
+    session = ort.InferenceSession(str(export_path))
+    ort_inputs = {session.get_inputs()[0].name: dummy_input.numpy()}
+    ort_outs = session.run(None, ort_inputs)[0]
+
+    with torch.no_grad():
+        torch_outs = calibrated_model(dummy_input).numpy()
+
+    diff = np.max(np.abs(ort_outs - torch_outs))
+    print(f"[+] ONNX Export Verified! Max numerical difference vs PyTorch: {diff:.6f}")
+    if diff > 1e-4:
+        raise ValueError(f"ONNX discrepancy too large ({diff})")
+    return True
+
+
+def run_full_training_and_comparison():
+    """Main execution pipeline comparing backbones and versioning models_v2."""
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    reports_dir = PROJECT_ROOT / "ml" / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    MODELS_V2_DIR.mkdir(parents=True, exist_ok=True)
+
+    dataloaders = get_dataloaders(batch_size=16)
+    class_weights = compute_class_weights(METADATA_DIR / "train_manifest.csv").to(DEVICE)
+
+    # 1. Compare backbones
+    candidate_architectures = ["mobilenet_v3_large", "efficientnet_b0"]
+    results = []
+
+    for arch in candidate_architectures:
+        res = train_single_backbone(
+            architecture=arch,
+            epochs=10,
+            batch_size=16,
+            base_lr=1e-3,
+            dataloaders=dataloaders,
+            class_weights=class_weights
+        )
+        results.append(res)
+
+    # 2. Comparison Table
+    print(f"\n=======================================================")
+    print(f"       BACKBONE BENCHMARK COMPARISON TABLE")
+    print(f"=======================================================")
+    print(f"{'Backbone':<22} | {'Val Acc':<9} | {'Val Macro-F1':<13} | {'Pre-ECE':<9} | {'Post-ECE':<9} | {'Optimal T'}")
+    print("-" * 80)
+    comparison_records = []
+    for r in results:
+        v_acc = r["val_metrics"]["accuracy"] * 100
+        v_f1 = r["best_val_f1"] * 100
+        pre_e = r["pre_ece"] * 100
+        post_e = r["post_ece"] * 100
+        t_val = r["temperature"]
+        print(f"{r['architecture']:<22} | {v_acc:>7.2f}% | {v_f1:>11.2f}% | {pre_e:>7.2f}% | {post_e:>7.2f}% | {t_val:>7.3f}")
+        comparison_records.append({
+            "architecture": r["architecture"],
+            "val_accuracy": round(v_acc, 2),
+            "val_macro_f1": round(v_f1, 2),
+            "pre_calibration_ece": round(pre_e, 2),
+            "post_calibration_ece": round(post_e, 2),
+            "optimal_temperature": round(t_val, 3)
+        })
+
+    # Select best model based on validation Macro-F1
+    best_candidate = max(results, key=lambda x: x["best_val_f1"])
+    print(f"\n[+] Selected Champion Model: {best_candidate['architecture']} (Macro-F1: {best_candidate['best_val_f1']*100:.2f}%)")
+
+    # Save comparison artifacts
+    with open(reports_dir / "model_comparison.json", "w", encoding="utf-8") as f:
+        json.dump(comparison_records, f, indent=2)
+
+    comp_md = [
+        "# SkinSense AI — Model Backbone Comparison (Step 3)",
+        "",
+        "| Backbone Architecture | Val Accuracy | Val Macro-F1 | Pre-Calibration ECE | Post-Calibration ECE | Optimal Temperature (T) |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |"
+    ]
+    for c in comparison_records:
+        comp_md.append(f"| `{c['architecture']}` | {c['val_accuracy']:.2f}% | {c['val_macro_f1']:.2f}% | {c['pre_calibration_ece']:.2f}% | {c['post_calibration_ece']:.2f}% | {c['optimal_temperature']:.3f} |")
+    comp_md.extend(["", f"> **Champion Model**: `{best_candidate['architecture']}` selected for production deployment."])
+
+    with open(reports_dir / "model_comparison.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(comp_md))
+
+    # 3. Final Evaluation of Best Model on Held-Out Test Set
+    best_model = best_candidate["model"]
+    test_metrics, y_true, y_pred, y_probs = evaluate_model(best_model, dataloaders["test"], DEVICE)
+    print_evaluation_summary(test_metrics, split_name="Untouched Held-Out Test Set")
+
+    # Test ECE
+    test_ece = compute_ece(y_probs, y_true)
+    calibrated_test_probs = torch.softmax(torch.tensor(y_probs) / best_candidate["temperature"], dim=1).numpy()
+    calibrated_test_ece = compute_ece(calibrated_test_probs, y_true)
+    print(f"[*] Test Set Calibration: Uncalibrated ECE: {test_ece*100:.2f}% -> Calibrated ECE: {calibrated_test_ece*100:.2f}%")
+
+    # Plot Confusion Matrix
+    cm = np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=int)
+    for t_i, p_i in zip(y_true, y_pred):
+        cm[t_i, p_i] += 1
+    plot_confusion_matrix(cm, CLASSES, reports_dir / "confusion_matrix_v2.png")
+
+    # 4. Serialize Unified Preprocessing Config (guarantees zero drift between training and serving)
+    preprocessing_config = {
+        "version": "2.0.0",
+        "image_size": [IMAGE_SIZE[0], IMAGE_SIZE[1]],
+        "color_space": "RGB",
+        "interpolation": "bicubic",
+        "normalization": {
+            "mean": IMAGENET_MEAN,
+            "std": IMAGENET_STD
+        },
+        "quality_gates": {
+            "min_dimension": 100,
+            "max_dimension": 4096,
+            "min_luminance": 28.0,
+            "max_luminance": 235.0,
+            "min_laplacian_variance": 35.0,
+            "confidence_safety_threshold": 0.60,
+            "max_file_size_bytes": 10 * 1024 * 1024
+        },
+        "clahe": {
+            "enabled": True,
+            "clip_limit": 2.0,
+            "tile_grid_size": [8, 8]
+        }
+    }
+    with open(PREPROCESSING_CONFIG_PATH, "w", encoding="utf-8") as f:
+        json.dump(preprocessing_config, f, indent=2)
+    print(f"[+] Preprocessing config serialized to {PREPROCESSING_CONFIG_PATH}")
+
+    # 5. Get Git Commit Hash
+    try:
+        git_hash = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(PROJECT_ROOT)).decode("utf-8").strip()
+    except Exception:
+        git_hash = "unknown"
+
+    with open(MODELS_V2_DIR / "git_commit.txt", "w", encoding="utf-8") as f:
+        f.write(git_hash + "\n")
+
+    # 6. Save Class Names
+    with open(MODELS_V2_DIR / "class_names.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "classes": CLASSES,
+            "display_names": CLASS_DISPLAY_NAMES
+        }, f, indent=2)
+
+    # 7. Save Calibration Parameters
+    with open(MODELS_V2_DIR / "temperature_scaling.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "optimal_temperature": best_candidate["temperature"],
+            "val_pre_ece": best_candidate["pre_ece"],
+            "val_post_ece": best_candidate["post_ece"],
+            "test_pre_ece": test_ece,
+            "test_post_ece": calibrated_test_ece
+        }, f, indent=2)
+
+    # 8. Save Metrics
+    metrics_summary = {
+        "model_version": "v2.0.0",
+        "champion_backbone": best_candidate["architecture"],
+        "git_commit": git_hash,
+        "test_accuracy": test_metrics["accuracy"],
+        "test_macro_f1": test_metrics["macro_metrics"]["f1_score"],
+        "test_macro_precision": test_metrics["macro_metrics"]["precision"],
+        "test_macro_recall": test_metrics["macro_metrics"]["recall_sensitivity"],
+        "test_calibrated_ece": calibrated_test_ece,
+        "per_class_metrics": test_metrics["per_class"],
+        "trained_at": timestamp
+    }
+    with open(MODELS_V2_DIR / "metrics.json", "w", encoding="utf-8") as f:
+        json.dump(metrics_summary, f, indent=2)
+
+    # 9. Save Best PyTorch Weights
+    best_weights_path = MODELS_V2_DIR / "best_model.pt"
+    torch.save({
+        "architecture": best_candidate["architecture"],
+        "model_state_dict": best_candidate["state_dict"],
+        "classes": CLASSES,
+        "temperature": best_candidate["temperature"],
+        "val_macro_f1": best_candidate["best_val_f1"],
+        "git_commit": git_hash,
+        "timestamp": timestamp
+    }, best_weights_path)
+    print(f"[+] Champion model weights saved to {best_weights_path}")
+
+    # Also maintain active deployment checkpoints
+    torch.save({
+        "architecture": best_candidate["architecture"],
+        "model_state_dict": best_candidate["state_dict"],
+        "classes": CLASSES,
+        "temperature": best_candidate["temperature"],
+        "val_macro_f1": best_candidate["best_val_f1"]
+    }, CHECKPOINTS_DIR / f"{best_candidate['architecture']}_best.pt")
+
+    # 10. Export Optimized ONNX Format
+    onnx_path = MODELS_V2_DIR / "model.onnx"
+    export_onnx_model(best_candidate["model"], best_candidate["temperature"], onnx_path)
+
+    print(f"\n=======================================================")
+    print(f" STEP 3 MODEL IMPROVEMENT & EXPORT COMPLETED SUCCESSFULLY!")
+    print(f" Artifacts available at {MODELS_V2_DIR}")
+    print(f"=======================================================\n")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="SkinSense Model Training & Experiment Runner")
-    parser.add_argument("--architecture", type=str, default="mobilenet_v3_small", choices=["mobilenet_v3_small", "efficientnet_b0", "resnet18", "resnet34"])
-    parser.add_argument("--epochs", type=int, default=12)
-    parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--lr", type=float, default=1e-3)
-    parser.add_argument("--focal-loss", action="store_true", help="Use Focal Loss instead of Weighted CE")
-    parser.add_argument("--experiment-name", type=str, default=None)
-    args = parser.parse_args()
-
-    run_experiment(
-        architecture=args.architecture,
-        epochs=args.epochs,
-        batch_size=args.batch_size,
-        learning_rate=args.lr,
-        use_focal_loss=args.focal_loss,
-        experiment_name=args.experiment_name
-    )
+    run_full_training_and_comparison()
