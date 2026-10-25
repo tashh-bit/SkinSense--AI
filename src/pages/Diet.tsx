@@ -166,20 +166,19 @@ export const Diet: React.FC = () => {
               const isSelected = selectedCondition === cond.id;
               const isDetected = initialCondition === cond.id;
               return (
+
                 <button
                   key={cond.id}
                   onClick={() => setSelectedCondition(cond.id)}
-                  className={`text-xs font-sans px-3.5 py-1.5 rounded-full transition-all duration-300 flex items-center gap-1.5 focus:outline-none ${
-                    isSelected
+                  className={`text-xs font-sans px-3.5 py-1.5 rounded-full transition-all duration-300 flex items-center gap-1.5 focus:outline-none ${isSelected
                       ? 'bg-[#2A2420] text-white shadow-soft scale-105'
                       : 'glass-chip hover:bg-white/50 text-[#554A42]'
-                  }`}
+                    }`}
                 >
                   {isDetected && (
                     <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        isSelected ? 'bg-[#E5CA8F]' : 'bg-[#3D5440]'
-                      }`}
+                      className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#E5CA8F]' : 'bg-[#3D5440]'
+                        }`}
                     />
                   )}
                   <span>{cond.label}</span>
@@ -192,7 +191,7 @@ export const Diet: React.FC = () => {
         {/* ================= USER CUSTOMIZATION BAR ================= */}
         <GlassCard variant="glass" className="p-6 rounded-[2rem] space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            
+
             {/* Diet Preference: Veg / Non-Veg / Vegan */}
             <div className="md:col-span-5 space-y-2">
               <span className="font-mono text-xs text-[#554A42] uppercase tracking-wider block">
@@ -203,11 +202,10 @@ export const Diet: React.FC = () => {
                   <button
                     key={type}
                     onClick={() => setDietType(type)}
-                    className={`text-xs font-medium px-3.5 py-1.5 rounded-full capitalize transition-all ${
-                      dietType === type
+                    className={`text-xs font-medium px-3.5 py-1.5 rounded-full capitalize transition-all ${dietType === type
                         ? 'bg-[#2A2420] text-white shadow-sm'
                         : 'glass-sub text-[#554A42] hover:text-[#2A2420]'
-                    }`}
+                      }`}
                   >
                     {type === 'non-veg' ? 'Non-Vegetarian' : type === 'veg' ? 'Vegetarian' : '100% Vegan'}
                   </button>
@@ -227,11 +225,10 @@ export const Diet: React.FC = () => {
                     <button
                       key={allergy}
                       onClick={() => toggleAllergy(allergy)}
-                      className={`text-[11px] font-sans px-2.5 py-1 rounded-full transition-all flex items-center gap-1 ${
-                        active
+                      className={`text-[11px] font-sans px-2.5 py-1 rounded-full transition-all flex items-center gap-1 ${active
                           ? 'bg-[#85341E] text-white'
                           : 'glass-sub text-[#554A42] hover:text-[#2A2420]'
-                      }`}
+                        }`}
                     >
                       {active && <Check className="w-3 h-3" />}
                       <span>{allergy} Free</span>
@@ -287,24 +284,21 @@ export const Diet: React.FC = () => {
                 <button
                   key={index}
                   onClick={() => setWaterGlasses(index)}
-                  className={`group relative p-3 rounded-2xl flex flex-col items-center gap-2 transition-all duration-300 focus:outline-none ${
-                    isFilled
+                  className={`group relative p-3 rounded-2xl flex flex-col items-center gap-2 transition-all duration-300 focus:outline-none ${isFilled
                       ? 'glass-chip bg-[#3D7C98]/15 border-[#3D7C98]/40 shadow-sm scale-105'
                       : 'glass-sub opacity-50 hover:opacity-80'
-                  }`}
+                    }`}
                   title={`Tap to log ${index * 250}ml`}
                 >
                   <div
-                    className={`w-7 h-9 rounded-b-xl border-2 transition-all flex items-end justify-center overflow-hidden p-0.5 ${
-                      isFilled
+                    className={`w-7 h-9 rounded-b-xl border-2 transition-all flex items-end justify-center overflow-hidden p-0.5 ${isFilled
                         ? 'border-[#3D7C98] bg-[#3D7C98]/20'
                         : 'border-[#554A42]/40 bg-white/30'
-                    }`}
+                      }`}
                   >
                     <div
-                      className={`w-full transition-all duration-500 rounded-b-lg ${
-                        isFilled ? 'bg-[#3D7C98] h-full' : 'bg-transparent h-0'
-                      }`}
+                      className={`w-full transition-all duration-500 rounded-b-lg ${isFilled ? 'bg-[#3D7C98] h-full' : 'bg-transparent h-0'
+                        }`}
                     />
                   </div>
                   <span className="font-mono text-[10px] text-[#554A42]">
@@ -327,11 +321,10 @@ export const Diet: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`text-xs sm:text-sm font-sans font-medium px-4 py-2 rounded-full transition-all duration-300 focus:outline-none ${
-                activeTab === tab.id
+              className={`text-xs sm:text-sm font-sans font-medium px-4 py-2 rounded-full transition-all duration-300 focus:outline-none ${activeTab === tab.id
                   ? 'bg-[#2A2420] text-white shadow-soft'
                   : 'glass-chip text-[#554A42] hover:text-[#2A2420]'
-              }`}
+                }`}
             >
               {tab.label}
             </button>

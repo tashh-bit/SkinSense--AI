@@ -1,66 +1,72 @@
 image_id,file_path,class_name,label,split,patient_id,source,license,fitzpatrick_skin_type
-acne_P_ACN_003_00,processed/validation/acne/acne_P_ACN_003_00.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_01,processed/validation/acne/acne_P_ACN_003_01.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_02,processed/validation/acne/acne_P_ACN_003_02.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_03,processed/validation/acne/acne_P_ACN_003_03.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_04,processed/validation/acne/acne_P_ACN_003_04.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_05,processed/validation/acne/acne_P_ACN_003_05.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_06,processed/validation/acne/acne_P_ACN_003_06.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-acne_P_ACN_003_07,processed/validation/acne/acne_P_ACN_003_07.jpg,acne,0,validation,P_ACN_003,Wikimedia Commons (Category:Acne_vulgaris),CC BY 4.0,IV
-eczema_P_ECZ_004_00,processed/validation/eczema/eczema_P_ECZ_004_00.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_01,processed/validation/eczema/eczema_P_ECZ_004_01.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_02,processed/validation/eczema/eczema_P_ECZ_004_02.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_03,processed/validation/eczema/eczema_P_ECZ_004_03.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_04,processed/validation/eczema/eczema_P_ECZ_004_04.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_05,processed/validation/eczema/eczema_P_ECZ_004_05.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_06,processed/validation/eczema/eczema_P_ECZ_004_06.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_07,processed/validation/eczema/eczema_P_ECZ_004_07.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-eczema_P_ECZ_004_08,processed/validation/eczema/eczema_P_ECZ_004_08.jpg,eczema,1,validation,P_ECZ_004,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,III
-pigmentation_P_PIG_009_00,processed/validation/pigmentation/pigmentation_P_PIG_009_00.jpg,pigmentation,2,validation,P_PIG_009,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,I
-pigmentation_P_PIG_015_00,processed/validation/pigmentation/pigmentation_P_PIG_015_00.jpg,pigmentation,2,validation,P_PIG_015,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,VI
-pigmentation_P_PIG_023_00,processed/validation/pigmentation/pigmentation_P_PIG_023_00.jpg,pigmentation,2,validation,P_PIG_023,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,VI
-fungal_P_FUN_006_00,processed/validation/fungal/fungal_P_FUN_006_00.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_01,processed/validation/fungal/fungal_P_FUN_006_01.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_02,processed/validation/fungal/fungal_P_FUN_006_02.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_03,processed/validation/fungal/fungal_P_FUN_006_03.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_04,processed/validation/fungal/fungal_P_FUN_006_04.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_05,processed/validation/fungal/fungal_P_FUN_006_05.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_06,processed/validation/fungal/fungal_P_FUN_006_06.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-fungal_P_FUN_006_07,processed/validation/fungal/fungal_P_FUN_006_07.jpg,fungal,3,validation,P_FUN_006,Wikimedia Commons (Category:Tinea_corporis),Licence Ouverte,IV
-healthy_P_FACE_SKIN-T_00,processed/validation/healthy/healthy_P_FACE_SKIN-T_00.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_01,processed/validation/healthy/healthy_P_FACE_SKIN-T_01.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_02,processed/validation/healthy/healthy_P_FACE_SKIN-T_02.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_03,processed/validation/healthy/healthy_P_FACE_SKIN-T_03.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_04,processed/validation/healthy/healthy_P_FACE_SKIN-T_04.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_05,processed/validation/healthy/healthy_P_FACE_SKIN-T_05.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_06,processed/validation/healthy/healthy_P_FACE_SKIN-T_06.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_07,processed/validation/healthy/healthy_P_FACE_SKIN-T_07.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_08,processed/validation/healthy/healthy_P_FACE_SKIN-T_08.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_09,processed/validation/healthy/healthy_P_FACE_SKIN-T_09.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_10,processed/validation/healthy/healthy_P_FACE_SKIN-T_10.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_11,processed/validation/healthy/healthy_P_FACE_SKIN-T_11.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_12,processed/validation/healthy/healthy_P_FACE_SKIN-T_12.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_13,processed/validation/healthy/healthy_P_FACE_SKIN-T_13.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_14,processed/validation/healthy/healthy_P_FACE_SKIN-T_14.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_15,processed/validation/healthy/healthy_P_FACE_SKIN-T_15.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_16,processed/validation/healthy/healthy_P_FACE_SKIN-T_16.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_17,processed/validation/healthy/healthy_P_FACE_SKIN-T_17.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_18,processed/validation/healthy/healthy_P_FACE_SKIN-T_18.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_19,processed/validation/healthy/healthy_P_FACE_SKIN-T_19.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_20,processed/validation/healthy/healthy_P_FACE_SKIN-T_20.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_21,processed/validation/healthy/healthy_P_FACE_SKIN-T_21.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_22,processed/validation/healthy/healthy_P_FACE_SKIN-T_22.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_23,processed/validation/healthy/healthy_P_FACE_SKIN-T_23.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_24,processed/validation/healthy/healthy_P_FACE_SKIN-T_24.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_25,processed/validation/healthy/healthy_P_FACE_SKIN-T_25.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_26,processed/validation/healthy/healthy_P_FACE_SKIN-T_26.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_27,processed/validation/healthy/healthy_P_FACE_SKIN-T_27.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-healthy_P_FACE_SKIN-T_28,processed/validation/healthy/healthy_P_FACE_SKIN-T_28.jpg,healthy,4,validation,P_FACE_SKIN-T,Local Human Dermal Benchmark,Educational Open Benchmark,III
-other_P_NONSKIN_PROD-21_00,processed/validation/other/other_P_NONSKIN_PROD-21_00.jpg,other,5,validation,P_NONSKIN_PROD-21,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-21_01,processed/validation/other/other_P_NONSKIN_PROD-21_01.jpg,other,5,validation,P_NONSKIN_PROD-21,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-23_00,processed/validation/other/other_P_NONSKIN_PROD-23_00.jpg,other,5,validation,P_NONSKIN_PROD-23,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-23_01,processed/validation/other/other_P_NONSKIN_PROD-23_01.jpg,other,5,validation,P_NONSKIN_PROD-23,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-27_00,processed/validation/other/other_P_NONSKIN_PROD-27_00.jpg,other,5,validation,P_NONSKIN_PROD-27,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-27_01,processed/validation/other/other_P_NONSKIN_PROD-27_01.jpg,other,5,validation,P_NONSKIN_PROD-27,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-6_00,processed/validation/other/other_P_NONSKIN_PROD-6_00.jpg,other,5,validation,P_NONSKIN_PROD-6,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
-other_P_NONSKIN_PROD-6_01,processed/validation/other/other_P_NONSKIN_PROD-6_01.jpg,other,5,validation,P_NONSKIN_PROD-6,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+acne_P_ACN_006_00,processed/validation/acne/acne_P_ACN_006_00.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_01,processed/validation/acne/acne_P_ACN_006_01.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_02,processed/validation/acne/acne_P_ACN_006_02.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_03,processed/validation/acne/acne_P_ACN_006_03.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_04,processed/validation/acne/acne_P_ACN_006_04.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_05,processed/validation/acne/acne_P_ACN_006_05.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_006_06,processed/validation/acne/acne_P_ACN_006_06.jpg,acne,0,validation,P_ACN_006,Wikimedia Commons (Category:Acne_vulgaris),FAL,III
+acne_P_ACN_007_00,processed/validation/acne/acne_P_ACN_007_00.jpg,acne,0,validation,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_01,processed/validation/acne/acne_P_ACN_007_01.jpg,acne,0,validation,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_02,processed/validation/acne/acne_P_ACN_007_02.jpg,acne,0,validation,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_03,processed/validation/acne/acne_P_ACN_007_03.jpg,acne,0,validation,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_04,processed/validation/acne/acne_P_ACN_007_04.jpg,acne,0,validation,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+acne_P_ACN_007_05,processed/validation/acne/acne_P_ACN_007_05.jpg,acne,0,validation,P_ACN_007,Wikimedia Commons (Category:Acne_vulgaris),CC BY-SA 4.0,II
+eczema_P_ECZ_007_00,processed/validation/eczema/eczema_P_ECZ_007_00.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_01,processed/validation/eczema/eczema_P_ECZ_007_01.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_02,processed/validation/eczema/eczema_P_ECZ_007_02.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_03,processed/validation/eczema/eczema_P_ECZ_007_03.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_04,processed/validation/eczema/eczema_P_ECZ_007_04.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_05,processed/validation/eczema/eczema_P_ECZ_007_05.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_06,processed/validation/eczema/eczema_P_ECZ_007_06.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_007_07,processed/validation/eczema/eczema_P_ECZ_007_07.jpg,eczema,1,validation,P_ECZ_007,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 3.0,V
+eczema_P_ECZ_008_00,processed/validation/eczema/eczema_P_ECZ_008_00.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_01,processed/validation/eczema/eczema_P_ECZ_008_01.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_02,processed/validation/eczema/eczema_P_ECZ_008_02.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_03,processed/validation/eczema/eczema_P_ECZ_008_03.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_04,processed/validation/eczema/eczema_P_ECZ_008_04.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_05,processed/validation/eczema/eczema_P_ECZ_008_05.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_06,processed/validation/eczema/eczema_P_ECZ_008_06.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+eczema_P_ECZ_008_07,processed/validation/eczema/eczema_P_ECZ_008_07.jpg,eczema,1,validation,P_ECZ_008,Wikimedia Commons (Category:Atopic_dermatitis),CC BY-SA 4.0,IV
+pigmentation_P_PIG_004_00,processed/validation/pigmentation/pigmentation_P_PIG_004_00.jpg,pigmentation,2,validation,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_01,processed/validation/pigmentation/pigmentation_P_PIG_004_01.jpg,pigmentation,2,validation,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_02,processed/validation/pigmentation/pigmentation_P_PIG_004_02.jpg,pigmentation,2,validation,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_03,processed/validation/pigmentation/pigmentation_P_PIG_004_03.jpg,pigmentation,2,validation,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_004_04,processed/validation/pigmentation/pigmentation_P_PIG_004_04.jpg,pigmentation,2,validation,P_PIG_004,Wikimedia Commons (Category:Melasma),CC BY-SA 4.0,III
+pigmentation_P_PIG_006_00,processed/validation/pigmentation/pigmentation_P_PIG_006_00.jpg,pigmentation,2,validation,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_01,processed/validation/pigmentation/pigmentation_P_PIG_006_01.jpg,pigmentation,2,validation,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_02,processed/validation/pigmentation/pigmentation_P_PIG_006_02.jpg,pigmentation,2,validation,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_03,processed/validation/pigmentation/pigmentation_P_PIG_006_03.jpg,pigmentation,2,validation,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_006_04,processed/validation/pigmentation/pigmentation_P_PIG_006_04.jpg,pigmentation,2,validation,P_PIG_006,Wikimedia Commons (Category:Melasma),CC BY-SA 3.0,II
+pigmentation_P_PIG_020_00,processed/validation/pigmentation/pigmentation_P_PIG_020_00.jpg,pigmentation,2,validation,P_PIG_020,ISIC Archive (Benign melanocytic proliferations),CC-0 / CC-BY,I
+fungal_P_FUN_001_00,processed/validation/fungal/fungal_P_FUN_001_00.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_001_01,processed/validation/fungal/fungal_P_FUN_001_01.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_001_02,processed/validation/fungal/fungal_P_FUN_001_02.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_001_03,processed/validation/fungal/fungal_P_FUN_001_03.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_001_04,processed/validation/fungal/fungal_P_FUN_001_04.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_001_05,processed/validation/fungal/fungal_P_FUN_001_05.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_001_06,processed/validation/fungal/fungal_P_FUN_001_06.jpg,fungal,3,validation,P_FUN_001,Wikimedia Commons (Category:Tinea_corporis),Public domain,IV
+fungal_P_FUN_005_00,processed/validation/fungal/fungal_P_FUN_005_00.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_01,processed/validation/fungal/fungal_P_FUN_005_01.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_02,processed/validation/fungal/fungal_P_FUN_005_02.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_03,processed/validation/fungal/fungal_P_FUN_005_03.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_04,processed/validation/fungal/fungal_P_FUN_005_04.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_05,processed/validation/fungal/fungal_P_FUN_005_05.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+fungal_P_FUN_005_06,processed/validation/fungal/fungal_P_FUN_005_06.jpg,fungal,3,validation,P_FUN_005,Wikimedia Commons (Category:Tinea_corporis),CC BY-SA 3.0,III
+healthy_P_FACE_01_00,processed/validation/healthy/healthy_P_FACE_01_00.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark,Educational Open Benchmark,II
+healthy_P_FACE_01_01,processed/validation/healthy/healthy_P_FACE_01_01.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark,Educational Open Benchmark,II
+healthy_P_FACE_01_02,processed/validation/healthy/healthy_P_FACE_01_02.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark,Educational Open Benchmark,II
+healthy_P_FACE_01_03,processed/validation/healthy/healthy_P_FACE_01_03.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,II
+healthy_P_FACE_01_04,processed/validation/healthy/healthy_P_FACE_01_04.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,II
+healthy_P_FACE_01_05,processed/validation/healthy/healthy_P_FACE_01_05.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark (Rotated),Educational Open Benchmark,II
+healthy_P_FACE_01_06,processed/validation/healthy/healthy_P_FACE_01_06.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark (Rotated) (Rotated),Educational Open Benchmark,II
+healthy_P_FACE_01_07,processed/validation/healthy/healthy_P_FACE_01_07.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark (Rotated) (Rotated),Educational Open Benchmark,II
+healthy_P_FACE_01_08,processed/validation/healthy/healthy_P_FACE_01_08.jpg,healthy,4,validation,P_FACE_01,Local Human Dermal Benchmark (Rotated) (Rotated),Educational Open Benchmark,II
+other_P_PROD_02_00,processed/validation/other/other_P_PROD_02_00.jpg,other,5,validation,P_PROD_02,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_02_01,processed/validation/other/other_P_PROD_02_01.jpg,other,5,validation,P_PROD_02,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_03_00,processed/validation/other/other_P_PROD_03_00.jpg,other,5,validation,P_PROD_03,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_08_00,processed/validation/other/other_P_PROD_08_00.jpg,other,5,validation,P_PROD_08,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_08_01,processed/validation/other/other_P_PROD_08_01.jpg,other,5,validation,P_PROD_08,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_14_00,processed/validation/other/other_P_PROD_14_00.jpg,other,5,validation,P_PROD_14,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_14_01,processed/validation/other/other_P_PROD_14_01.jpg,other,5,validation,P_PROD_14,Non-Skin Packaging Asset,SkinSense Catalogue,N/A
+other_P_PROD_33_00,processed/validation/other/other_P_PROD_33_00.jpg,other,5,validation,P_PROD_33,Non-Skin Packaging Asset,SkinSense Catalogue,N/A

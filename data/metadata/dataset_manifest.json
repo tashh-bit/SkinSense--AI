@@ -18,42 +18,43 @@
     "other": 5
   },
   "split_counts": {
-    "train": 295,
-    "validation": 65,
-    "test": 60
+    "train": 293,
+    "validation": 71,
+    "test": 56
   },
   "distribution": {
     "train": {
-      "pigmentation": 63,
-      "other": 52,
-      "fungal": 49,
-      "acne": 47,
-      "eczema": 43,
-      "healthy": 41
+      "pigmentation": 56,
+      "healthy": 52,
+      "other": 50,
+      "fungal": 47,
+      "eczema": 45,
+      "acne": 43
     },
     "validation": {
-      "healthy": 29,
-      "eczema": 9,
-      "acne": 8,
-      "fungal": 8,
-      "other": 8,
-      "pigmentation": 3
+      "eczema": 16,
+      "fungal": 14,
+      "acne": 13,
+      "pigmentation": 11,
+      "healthy": 9,
+      "other": 8
     },
     "test": {
-      "eczema": 18,
-      "acne": 15,
-      "fungal": 13,
-      "other": 10,
-      "pigmentation": 4
+      "acne": 14,
+      "other": 12,
+      "eczema": 9,
+      "fungal": 9,
+      "healthy": 9,
+      "pigmentation": 3
     }
   },
   "fitzpatrick_representation": {
-    "III": 167,
-    "II": 82,
+    "II": 106,
+    "III": 103,
+    "IV": 70,
     "N/A": 70,
-    "IV": 58,
     "V": 37,
-    "I": 4,
+    "I": 32,
     "VI": 2
   },
   "sources": {
@@ -61,24 +62,26 @@
     "Wikimedia Commons (Category:Atopic_dermatitis)": 70,
     "Wikimedia Commons (Category:Tinea_corporis)": 70,
     "Non-Skin Packaging Asset": 70,
-    "Local Human Dermal Benchmark": 57,
-    "Wikimedia Commons (Category:Melasma)": 48,
-    "Local Human Dermal Benchmark (Rotated)": 13,
+    "Wikimedia Commons (Category:Melasma)": 40,
+    "Local Human Dermal Benchmark": 22,
+    "Local Human Dermal Benchmark (Rotated)": 22,
+    "Local Human Dermal Benchmark (Rotated) (Rotated)": 22,
+    "Wikimedia Commons (Category:Melasma) (Rotated)": 15,
     "ISIC Archive (Benign melanocytic proliferations)": 12,
-    "Wikimedia Commons (Category:Melasma) (Rotated)": 7,
+    "Local Human Dermal Benchmark (Rotated) (Rotated) (Rotated)": 4,
     "ISIC Archive (Malignant melanocytic proliferations (Melanoma))": 3
   },
   "licenses": {
-    "CC BY-SA 4.0": 87,
+    "CC BY-SA 4.0": 96,
     "Educational Open Benchmark": 70,
     "SkinSense Catalogue": 70,
-    "CC BY-SA 3.0": 51,
-    "CC BY 4.0": 50,
-    "Licence Ouverte": 32,
-    "Public domain": 24,
+    "CC BY-SA 3.0": 46,
+    "CC BY 4.0": 43,
+    "Public domain": 30,
+    "Licence Ouverte": 28,
+    "No restrictions": 15,
     "CC-0 / CC-BY": 15,
-    "No restrictions": 13,
-    "FAL": 8
+    "FAL": 7
   },
-  "created_at": "2026-10-19 12:46:26"
+  "created_at": "2026-10-24 15:31:25"
 }
