@@ -5,44 +5,49 @@
       "eczema",
       "pigmentation",
       "fungal",
-      "healthy"
+      "healthy",
+      "other"
     ],
     "counts": {
       "Raw": {
-        "acne": 60,
-        "eczema": 60,
-        "pigmentation": 60,
-        "fungal": 60,
-        "healthy": 60
+        "acne": 72,
+        "eczema": 71,
+        "pigmentation": 83,
+        "fungal": 72,
+        "healthy": 75,
+        "other": 0
       },
       "Train": {
-        "acne": 42,
-        "eczema": 42,
-        "pigmentation": 42,
-        "fungal": 42,
-        "healthy": 42
+        "acne": 47,
+        "eczema": 43,
+        "pigmentation": 63,
+        "fungal": 49,
+        "healthy": 41,
+        "other": 52
       },
       "Validation": {
-        "acne": 9,
+        "acne": 8,
         "eczema": 9,
-        "pigmentation": 9,
-        "fungal": 9,
-        "healthy": 9
+        "pigmentation": 3,
+        "fungal": 8,
+        "healthy": 29,
+        "other": 8
       },
       "Test": {
-        "acne": 9,
-        "eczema": 9,
-        "pigmentation": 9,
-        "fungal": 9,
-        "healthy": 9
+        "acne": 15,
+        "eczema": 18,
+        "pigmentation": 4,
+        "fungal": 13,
+        "healthy": 0,
+        "other": 10
       }
     },
     "totals": {
-      "raw": 300,
-      "train": 210,
-      "val": 45,
-      "test": 45,
-      "processed": 300
+      "raw": 373,
+      "train": 295,
+      "val": 65,
+      "test": 60,
+      "processed": 420
     }
   },
   "cause_findings": {
@@ -60,13 +65,13 @@
       "manifest_status": "Patient IDs partitioned into disjoint sets"
     },
     "dataset_nature": {
-      "total_raw_images": 300,
-      "images_per_class": 60,
+      "total_raw_images": 373,
+      "images_per_class": 62,
       "is_synthetic_drawings": true,
       "critique": "FATAL DATASET FLAW: The 300 images in data/raw are procedurally generated synthetic drawings created with PIL ImageDraw.Draw() (drawing red dots for acne, ellipses for eczema, brown patches for pigmentation). They are NOT real clinical photographs or human skin photographs! The model has NEVER learned real human dermal features."
     },
     "test_set_status": {
-      "test_image_count": 45,
+      "test_image_count": 60,
       "has_held_out_test_set": true,
       "note": "A separate test directory exists with 45 synthetic images (9 per class)."
     },
@@ -159,482 +164,2084 @@
     "MobileNetV3-Small": {
       "checkpoint": "mobilenet_v3_small_best.pt",
       "architecture": "mobilenet_v3_small",
-      "accuracy": 1.0,
-      "macro_precision": 1.0,
-      "macro_recall": 1.0,
-      "macro_f1": 1.0,
+      "accuracy": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0,
       "per_class": {
         "acne": {
           "display_name": "Acne Vulgaris",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 15
         },
         "eczema": {
           "display_name": "Atopic Dermatitis / Eczema",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 18
         },
         "pigmentation": {
           "display_name": "Hyperpigmentation & Melasma",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 4
         },
         "fungal": {
           "display_name": "Superficial Fungal / Tinea Pattern",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 13
         },
         "healthy": {
           "display_name": "Balanced & Healthy Epidermis",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
-          "specificity": 1.0,
-          "support": 9
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "specificity": 0.0,
+          "support": 0
         }
       },
       "confusion_matrix": [
         [
-          9,
           0,
           0,
           0,
-          0
-        ],
-        [
           0,
-          9,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          9,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          9,
-          0
+          15
         ],
         [
           0,
           0,
           0,
           0,
-          9
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          13
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       ],
-      "wrong_predictions_count": 0,
-      "wrong_predictions": []
+      "wrong_predictions_count": 50,
+      "wrong_predictions": [
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_00.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8818731904029846,
+          "probs": {
+            "acne": 0.0465,
+            "eczema": 0.0179,
+            "pigmentation": 0.0129,
+            "fungal": 0.0408,
+            "healthy": 0.8819
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_01.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9830209016799927,
+          "probs": {
+            "acne": 0.0027,
+            "eczema": 0.0068,
+            "pigmentation": 0.0014,
+            "fungal": 0.0061,
+            "healthy": 0.983
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_02.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9402499198913574,
+          "probs": {
+            "acne": 0.0067,
+            "eczema": 0.0334,
+            "pigmentation": 0.0073,
+            "fungal": 0.0124,
+            "healthy": 0.9402
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_03.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9727073907852173,
+          "probs": {
+            "acne": 0.0061,
+            "eczema": 0.0064,
+            "pigmentation": 0.0029,
+            "fungal": 0.0119,
+            "healthy": 0.9727
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_04.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.967433512210846,
+          "probs": {
+            "acne": 0.0047,
+            "eczema": 0.0086,
+            "pigmentation": 0.0027,
+            "fungal": 0.0166,
+            "healthy": 0.9674
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_05.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9647336602210999,
+          "probs": {
+            "acne": 0.0074,
+            "eczema": 0.0104,
+            "pigmentation": 0.003,
+            "fungal": 0.0144,
+            "healthy": 0.9647
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_06.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8899564146995544,
+          "probs": {
+            "acne": 0.0111,
+            "eczema": 0.0285,
+            "pigmentation": 0.0252,
+            "fungal": 0.0452,
+            "healthy": 0.89
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_07.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9764522910118103,
+          "probs": {
+            "acne": 0.004,
+            "eczema": 0.007,
+            "pigmentation": 0.002,
+            "fungal": 0.0105,
+            "healthy": 0.9765
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_00.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9584486484527588,
+          "probs": {
+            "acne": 0.019,
+            "eczema": 0.0091,
+            "pigmentation": 0.0059,
+            "fungal": 0.0075,
+            "healthy": 0.9584
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_01.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9827979207038879,
+          "probs": {
+            "acne": 0.0029,
+            "eczema": 0.0063,
+            "pigmentation": 0.0024,
+            "fungal": 0.0057,
+            "healthy": 0.9828
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_02.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9410811066627502,
+          "probs": {
+            "acne": 0.015,
+            "eczema": 0.0238,
+            "pigmentation": 0.0039,
+            "fungal": 0.0163,
+            "healthy": 0.9411
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_03.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9659796953201294,
+          "probs": {
+            "acne": 0.0098,
+            "eczema": 0.0079,
+            "pigmentation": 0.006,
+            "fungal": 0.0103,
+            "healthy": 0.966
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_04.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.986829936504364,
+          "probs": {
+            "acne": 0.0027,
+            "eczema": 0.005,
+            "pigmentation": 0.0012,
+            "fungal": 0.0042,
+            "healthy": 0.9868
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_05.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9890598058700562,
+          "probs": {
+            "acne": 0.0027,
+            "eczema": 0.0044,
+            "pigmentation": 0.0011,
+            "fungal": 0.0027,
+            "healthy": 0.9891
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_06.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.972497284412384,
+          "probs": {
+            "acne": 0.007,
+            "eczema": 0.0131,
+            "pigmentation": 0.0026,
+            "fungal": 0.0049,
+            "healthy": 0.9725
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_00.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9400138258934021,
+          "probs": {
+            "acne": 0.0072,
+            "eczema": 0.0194,
+            "pigmentation": 0.0049,
+            "fungal": 0.0285,
+            "healthy": 0.94
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_01.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9718101620674133,
+          "probs": {
+            "acne": 0.0042,
+            "eczema": 0.0077,
+            "pigmentation": 0.0034,
+            "fungal": 0.0129,
+            "healthy": 0.9718
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_02.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9530377984046936,
+          "probs": {
+            "acne": 0.0052,
+            "eczema": 0.0268,
+            "pigmentation": 0.0055,
+            "fungal": 0.0094,
+            "healthy": 0.953
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_03.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8402931690216064,
+          "probs": {
+            "acne": 0.017,
+            "eczema": 0.0356,
+            "pigmentation": 0.0719,
+            "fungal": 0.0353,
+            "healthy": 0.8403
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_04.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9373499155044556,
+          "probs": {
+            "acne": 0.011,
+            "eczema": 0.015,
+            "pigmentation": 0.0108,
+            "fungal": 0.0258,
+            "healthy": 0.9373
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_05.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9441889524459839,
+          "probs": {
+            "acne": 0.0042,
+            "eczema": 0.0203,
+            "pigmentation": 0.0065,
+            "fungal": 0.0247,
+            "healthy": 0.9442
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_06.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9681117534637451,
+          "probs": {
+            "acne": 0.0026,
+            "eczema": 0.0156,
+            "pigmentation": 0.0031,
+            "fungal": 0.0105,
+            "healthy": 0.9681
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_07.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8941119909286499,
+          "probs": {
+            "acne": 0.0062,
+            "eczema": 0.0162,
+            "pigmentation": 0.0253,
+            "fungal": 0.0582,
+            "healthy": 0.8941
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_08.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9373366236686707,
+          "probs": {
+            "acne": 0.0104,
+            "eczema": 0.0264,
+            "pigmentation": 0.0105,
+            "fungal": 0.0153,
+            "healthy": 0.9373
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_00.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9685163497924805,
+          "probs": {
+            "acne": 0.0053,
+            "eczema": 0.0137,
+            "pigmentation": 0.0021,
+            "fungal": 0.0104,
+            "healthy": 0.9685
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_01.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9659296274185181,
+          "probs": {
+            "acne": 0.0041,
+            "eczema": 0.0169,
+            "pigmentation": 0.004,
+            "fungal": 0.0091,
+            "healthy": 0.9659
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_02.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9660640954971313,
+          "probs": {
+            "acne": 0.0047,
+            "eczema": 0.0081,
+            "pigmentation": 0.003,
+            "fungal": 0.0182,
+            "healthy": 0.9661
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_03.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9614951610565186,
+          "probs": {
+            "acne": 0.0048,
+            "eczema": 0.0182,
+            "pigmentation": 0.0048,
+            "fungal": 0.0106,
+            "healthy": 0.9615
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_04.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9545847177505493,
+          "probs": {
+            "acne": 0.0053,
+            "eczema": 0.0251,
+            "pigmentation": 0.0061,
+            "fungal": 0.0089,
+            "healthy": 0.9546
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_05.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9749158620834351,
+          "probs": {
+            "acne": 0.0042,
+            "eczema": 0.0117,
+            "pigmentation": 0.0026,
+            "fungal": 0.0065,
+            "healthy": 0.9749
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_06.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9727046489715576,
+          "probs": {
+            "acne": 0.0051,
+            "eczema": 0.0085,
+            "pigmentation": 0.0018,
+            "fungal": 0.0118,
+            "healthy": 0.9727
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_07.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8874399065971375,
+          "probs": {
+            "acne": 0.0092,
+            "eczema": 0.0574,
+            "pigmentation": 0.0093,
+            "fungal": 0.0367,
+            "healthy": 0.8874
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_08.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9088926315307617,
+          "probs": {
+            "acne": 0.0066,
+            "eczema": 0.065,
+            "pigmentation": 0.0068,
+            "fungal": 0.0127,
+            "healthy": 0.9089
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_011_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8246923089027405,
+          "probs": {
+            "acne": 0.0753,
+            "eczema": 0.0565,
+            "pigmentation": 0.0018,
+            "fungal": 0.0417,
+            "healthy": 0.8247
+          },
+          "patient_id": "P_PIG_011"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_012_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.36990517377853394,
+          "probs": {
+            "acne": 0.0675,
+            "eczema": 0.169,
+            "pigmentation": 0.0337,
+            "fungal": 0.3599,
+            "healthy": 0.3699
+          },
+          "patient_id": "P_PIG_012"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_014_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.4154663383960724,
+          "probs": {
+            "acne": 0.0607,
+            "eczema": 0.3759,
+            "pigmentation": 0.0064,
+            "fungal": 0.1416,
+            "healthy": 0.4155
+          },
+          "patient_id": "P_PIG_014"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_018_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9443873167037964,
+          "probs": {
+            "acne": 0.012,
+            "eczema": 0.0233,
+            "pigmentation": 0.0018,
+            "fungal": 0.0184,
+            "healthy": 0.9444
+          },
+          "patient_id": "P_PIG_018"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_00.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7147727012634277,
+          "probs": {
+            "acne": 0.0363,
+            "eczema": 0.094,
+            "pigmentation": 0.0542,
+            "fungal": 0.1007,
+            "healthy": 0.7148
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_01.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9337364435195923,
+          "probs": {
+            "acne": 0.0105,
+            "eczema": 0.0081,
+            "pigmentation": 0.0123,
+            "fungal": 0.0354,
+            "healthy": 0.9337
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_02.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9573317766189575,
+          "probs": {
+            "acne": 0.0056,
+            "eczema": 0.008,
+            "pigmentation": 0.0057,
+            "fungal": 0.0234,
+            "healthy": 0.9573
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_03.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9889843463897705,
+          "probs": {
+            "acne": 0.0013,
+            "eczema": 0.003,
+            "pigmentation": 0.0013,
+            "fungal": 0.0054,
+            "healthy": 0.989
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_04.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9435383677482605,
+          "probs": {
+            "acne": 0.0098,
+            "eczema": 0.0225,
+            "pigmentation": 0.0088,
+            "fungal": 0.0154,
+            "healthy": 0.9435
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_05.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8410981893539429,
+          "probs": {
+            "acne": 0.0156,
+            "eczema": 0.034,
+            "pigmentation": 0.0278,
+            "fungal": 0.0815,
+            "healthy": 0.8411
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_06.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9445319175720215,
+          "probs": {
+            "acne": 0.0071,
+            "eczema": 0.015,
+            "pigmentation": 0.0116,
+            "fungal": 0.0218,
+            "healthy": 0.9445
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_07.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.5939592123031616,
+          "probs": {
+            "acne": 0.0359,
+            "eczema": 0.1181,
+            "pigmentation": 0.1547,
+            "fungal": 0.0974,
+            "healthy": 0.594
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_00.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9681628346443176,
+          "probs": {
+            "acne": 0.0088,
+            "eczema": 0.0064,
+            "pigmentation": 0.0027,
+            "fungal": 0.014,
+            "healthy": 0.9682
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_01.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9535890221595764,
+          "probs": {
+            "acne": 0.0066,
+            "eczema": 0.0256,
+            "pigmentation": 0.0061,
+            "fungal": 0.0081,
+            "healthy": 0.9536
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_02.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9667815566062927,
+          "probs": {
+            "acne": 0.006,
+            "eczema": 0.0103,
+            "pigmentation": 0.0057,
+            "fungal": 0.0111,
+            "healthy": 0.9668
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_03.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9694333076477051,
+          "probs": {
+            "acne": 0.0051,
+            "eczema": 0.0104,
+            "pigmentation": 0.0041,
+            "fungal": 0.0109,
+            "healthy": 0.9694
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_04.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.944445788860321,
+          "probs": {
+            "acne": 0.0052,
+            "eczema": 0.0191,
+            "pigmentation": 0.0108,
+            "fungal": 0.0205,
+            "healthy": 0.9444
+          },
+          "patient_id": "P_FUN_003"
+        }
+      ]
     },
     "EfficientNet-B0": {
       "checkpoint": "efficientnet_b0_best.pt",
       "architecture": "efficientnet_b0",
-      "accuracy": 1.0,
-      "macro_precision": 1.0,
-      "macro_recall": 1.0,
-      "macro_f1": 1.0,
+      "accuracy": 0.0,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0,
       "per_class": {
         "acne": {
           "display_name": "Acne Vulgaris",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 15
         },
         "eczema": {
           "display_name": "Atopic Dermatitis / Eczema",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 18
         },
         "pigmentation": {
           "display_name": "Hyperpigmentation & Melasma",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 4
         },
         "fungal": {
           "display_name": "Superficial Fungal / Tinea Pattern",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
           "specificity": 1.0,
-          "support": 9
+          "support": 13
         },
         "healthy": {
           "display_name": "Balanced & Healthy Epidermis",
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1_score": 1.0,
-          "specificity": 1.0,
-          "support": 9
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "specificity": 0.0,
+          "support": 0
         }
       },
       "confusion_matrix": [
         [
-          9,
           0,
           0,
           0,
-          0
-        ],
-        [
           0,
-          9,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          9,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
-          0,
-          9,
-          0
+          15
         ],
         [
           0,
           0,
           0,
           0,
-          9
+          18
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          13
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       ],
-      "wrong_predictions_count": 0,
-      "wrong_predictions": []
+      "wrong_predictions_count": 50,
+      "wrong_predictions": [
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_00.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6364536285400391,
+          "probs": {
+            "acne": 0.2692,
+            "eczema": 0.0198,
+            "pigmentation": 0.0449,
+            "fungal": 0.0296,
+            "healthy": 0.6365
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_01.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9598719477653503,
+          "probs": {
+            "acne": 0.0269,
+            "eczema": 0.0057,
+            "pigmentation": 0.004,
+            "fungal": 0.0035,
+            "healthy": 0.9599
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_02.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7971698045730591,
+          "probs": {
+            "acne": 0.0741,
+            "eczema": 0.0207,
+            "pigmentation": 0.0766,
+            "fungal": 0.0314,
+            "healthy": 0.7972
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_03.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.915346086025238,
+          "probs": {
+            "acne": 0.0422,
+            "eczema": 0.0197,
+            "pigmentation": 0.0123,
+            "fungal": 0.0104,
+            "healthy": 0.9153
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_04.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.928009569644928,
+          "probs": {
+            "acne": 0.038,
+            "eczema": 0.01,
+            "pigmentation": 0.0155,
+            "fungal": 0.0084,
+            "healthy": 0.928
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_05.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9060448408126831,
+          "probs": {
+            "acne": 0.0347,
+            "eczema": 0.0085,
+            "pigmentation": 0.0375,
+            "fungal": 0.0133,
+            "healthy": 0.906
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_06.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.360841304063797,
+          "probs": {
+            "acne": 0.0886,
+            "eczema": 0.0904,
+            "pigmentation": 0.1406,
+            "fungal": 0.3196,
+            "healthy": 0.3608
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_008_07.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8167111873626709,
+          "probs": {
+            "acne": 0.1363,
+            "eczema": 0.0152,
+            "pigmentation": 0.0227,
+            "fungal": 0.009,
+            "healthy": 0.8167
+          },
+          "patient_id": "P_ACN_008"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_00.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7008327841758728,
+          "probs": {
+            "acne": 0.0556,
+            "eczema": 0.0375,
+            "pigmentation": 0.1256,
+            "fungal": 0.0805,
+            "healthy": 0.7008
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_01.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6283810138702393,
+          "probs": {
+            "acne": 0.2878,
+            "eczema": 0.0126,
+            "pigmentation": 0.0334,
+            "fungal": 0.0378,
+            "healthy": 0.6284
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_02.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7913892865180969,
+          "probs": {
+            "acne": 0.0672,
+            "eczema": 0.037,
+            "pigmentation": 0.068,
+            "fungal": 0.0364,
+            "healthy": 0.7914
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_03.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7599321007728577,
+          "probs": {
+            "acne": 0.099,
+            "eczema": 0.04,
+            "pigmentation": 0.064,
+            "fungal": 0.037,
+            "healthy": 0.7599
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_04.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6703354120254517,
+          "probs": {
+            "acne": 0.1795,
+            "eczema": 0.017,
+            "pigmentation": 0.0559,
+            "fungal": 0.0773,
+            "healthy": 0.6703
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_05.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6621756553649902,
+          "probs": {
+            "acne": 0.1634,
+            "eczema": 0.023,
+            "pigmentation": 0.0624,
+            "fungal": 0.089,
+            "healthy": 0.6622
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\acne\\acne_P_ACN_009_06.jpg",
+          "true_idx": 0,
+          "true_class": "acne",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9152995944023132,
+          "probs": {
+            "acne": 0.0333,
+            "eczema": 0.0139,
+            "pigmentation": 0.0201,
+            "fungal": 0.0174,
+            "healthy": 0.9153
+          },
+          "patient_id": "P_ACN_009"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_00.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9592596888542175,
+          "probs": {
+            "acne": 0.0099,
+            "eczema": 0.0176,
+            "pigmentation": 0.0076,
+            "fungal": 0.0056,
+            "healthy": 0.9593
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_01.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.5298322439193726,
+          "probs": {
+            "acne": 0.2941,
+            "eczema": 0.0337,
+            "pigmentation": 0.0594,
+            "fungal": 0.0829,
+            "healthy": 0.5298
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_02.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9313456416130066,
+          "probs": {
+            "acne": 0.0244,
+            "eczema": 0.0098,
+            "pigmentation": 0.0102,
+            "fungal": 0.0241,
+            "healthy": 0.9313
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_03.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8318464756011963,
+          "probs": {
+            "acne": 0.0608,
+            "eczema": 0.019,
+            "pigmentation": 0.0302,
+            "fungal": 0.0582,
+            "healthy": 0.8318
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_04.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8203371167182922,
+          "probs": {
+            "acne": 0.0411,
+            "eczema": 0.0211,
+            "pigmentation": 0.0172,
+            "fungal": 0.1003,
+            "healthy": 0.8203
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_05.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8191503286361694,
+          "probs": {
+            "acne": 0.0673,
+            "eczema": 0.0305,
+            "pigmentation": 0.024,
+            "fungal": 0.059,
+            "healthy": 0.8192
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_06.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8954922556877136,
+          "probs": {
+            "acne": 0.059,
+            "eczema": 0.0174,
+            "pigmentation": 0.0109,
+            "fungal": 0.0173,
+            "healthy": 0.8955
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_07.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8792161345481873,
+          "probs": {
+            "acne": 0.0762,
+            "eczema": 0.0083,
+            "pigmentation": 0.0188,
+            "fungal": 0.0175,
+            "healthy": 0.8792
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_002_08.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9741388559341431,
+          "probs": {
+            "acne": 0.0096,
+            "eczema": 0.0055,
+            "pigmentation": 0.0046,
+            "fungal": 0.0061,
+            "healthy": 0.9741
+          },
+          "patient_id": "P_ECZ_002"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_00.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9462555050849915,
+          "probs": {
+            "acne": 0.0152,
+            "eczema": 0.0088,
+            "pigmentation": 0.0093,
+            "fungal": 0.0205,
+            "healthy": 0.9463
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_01.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6884906888008118,
+          "probs": {
+            "acne": 0.1039,
+            "eczema": 0.0421,
+            "pigmentation": 0.032,
+            "fungal": 0.1335,
+            "healthy": 0.6885
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_02.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6929477453231812,
+          "probs": {
+            "acne": 0.0644,
+            "eczema": 0.0187,
+            "pigmentation": 0.0651,
+            "fungal": 0.1589,
+            "healthy": 0.6929
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_03.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.607559084892273,
+          "probs": {
+            "acne": 0.1056,
+            "eczema": 0.0341,
+            "pigmentation": 0.0411,
+            "fungal": 0.2116,
+            "healthy": 0.6076
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_04.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7182167768478394,
+          "probs": {
+            "acne": 0.0696,
+            "eczema": 0.0779,
+            "pigmentation": 0.0726,
+            "fungal": 0.0617,
+            "healthy": 0.7182
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_05.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.639420747756958,
+          "probs": {
+            "acne": 0.102,
+            "eczema": 0.0599,
+            "pigmentation": 0.0512,
+            "fungal": 0.1475,
+            "healthy": 0.6394
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_06.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8532318472862244,
+          "probs": {
+            "acne": 0.0558,
+            "eczema": 0.0118,
+            "pigmentation": 0.0286,
+            "fungal": 0.0505,
+            "healthy": 0.8532
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_07.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.5441186428070068,
+          "probs": {
+            "acne": 0.1409,
+            "eczema": 0.1052,
+            "pigmentation": 0.069,
+            "fungal": 0.1407,
+            "healthy": 0.5441
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\eczema\\eczema_P_ECZ_006_08.jpg",
+          "true_idx": 1,
+          "true_class": "eczema",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7767432332038879,
+          "probs": {
+            "acne": 0.0575,
+            "eczema": 0.0272,
+            "pigmentation": 0.0363,
+            "fungal": 0.1023,
+            "healthy": 0.7767
+          },
+          "patient_id": "P_ECZ_006"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_011_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.3911343216896057,
+          "probs": {
+            "acne": 0.3818,
+            "eczema": 0.0263,
+            "pigmentation": 0.1103,
+            "fungal": 0.0904,
+            "healthy": 0.3911
+          },
+          "patient_id": "P_PIG_011"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_012_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8715606927871704,
+          "probs": {
+            "acne": 0.0592,
+            "eczema": 0.0297,
+            "pigmentation": 0.0133,
+            "fungal": 0.0262,
+            "healthy": 0.8716
+          },
+          "patient_id": "P_PIG_012"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_014_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.5940841436386108,
+          "probs": {
+            "acne": 0.0894,
+            "eczema": 0.0262,
+            "pigmentation": 0.1454,
+            "fungal": 0.1448,
+            "healthy": 0.5941
+          },
+          "patient_id": "P_PIG_014"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\pigmentation\\pigmentation_P_PIG_018_00.jpg",
+          "true_idx": 2,
+          "true_class": "pigmentation",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6944913268089294,
+          "probs": {
+            "acne": 0.0718,
+            "eczema": 0.0156,
+            "pigmentation": 0.0829,
+            "fungal": 0.1352,
+            "healthy": 0.6945
+          },
+          "patient_id": "P_PIG_018"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_00.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6796833276748657,
+          "probs": {
+            "acne": 0.066,
+            "eczema": 0.1428,
+            "pigmentation": 0.0586,
+            "fungal": 0.0528,
+            "healthy": 0.6797
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_01.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9572460055351257,
+          "probs": {
+            "acne": 0.0179,
+            "eczema": 0.0104,
+            "pigmentation": 0.0121,
+            "fungal": 0.0024,
+            "healthy": 0.9572
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_02.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9585526585578918,
+          "probs": {
+            "acne": 0.0152,
+            "eczema": 0.0109,
+            "pigmentation": 0.0117,
+            "fungal": 0.0036,
+            "healthy": 0.9586
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_03.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8516042232513428,
+          "probs": {
+            "acne": 0.0739,
+            "eczema": 0.0152,
+            "pigmentation": 0.0244,
+            "fungal": 0.0349,
+            "healthy": 0.8516
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_04.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.8026899695396423,
+          "probs": {
+            "acne": 0.0421,
+            "eczema": 0.0512,
+            "pigmentation": 0.0311,
+            "fungal": 0.0728,
+            "healthy": 0.8027
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_05.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.5851028561592102,
+          "probs": {
+            "acne": 0.0477,
+            "eczema": 0.1453,
+            "pigmentation": 0.0884,
+            "fungal": 0.1335,
+            "healthy": 0.5851
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_06.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.9516667127609253,
+          "probs": {
+            "acne": 0.023,
+            "eczema": 0.0073,
+            "pigmentation": 0.0086,
+            "fungal": 0.0095,
+            "healthy": 0.9517
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_001_07.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7623336315155029,
+          "probs": {
+            "acne": 0.0692,
+            "eczema": 0.119,
+            "pigmentation": 0.0427,
+            "fungal": 0.0068,
+            "healthy": 0.7623
+          },
+          "patient_id": "P_FUN_001"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_00.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.46936532855033875,
+          "probs": {
+            "acne": 0.1078,
+            "eczema": 0.0409,
+            "pigmentation": 0.09,
+            "fungal": 0.2919,
+            "healthy": 0.4694
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_01.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6834650635719299,
+          "probs": {
+            "acne": 0.0448,
+            "eczema": 0.0792,
+            "pigmentation": 0.1481,
+            "fungal": 0.0444,
+            "healthy": 0.6835
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_02.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6672695875167847,
+          "probs": {
+            "acne": 0.0405,
+            "eczema": 0.0987,
+            "pigmentation": 0.1664,
+            "fungal": 0.0271,
+            "healthy": 0.6673
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_03.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.7458016276359558,
+          "probs": {
+            "acne": 0.0744,
+            "eczema": 0.0352,
+            "pigmentation": 0.0871,
+            "fungal": 0.0575,
+            "healthy": 0.7458
+          },
+          "patient_id": "P_FUN_003"
+        },
+        {
+          "path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\data\\processed\\test\\fungal\\fungal_P_FUN_003_04.jpg",
+          "true_idx": 3,
+          "true_class": "fungal",
+          "pred_idx": 4,
+          "pred_class": "healthy",
+          "confidence": 0.6324620842933655,
+          "probs": {
+            "acne": 0.0381,
+            "eczema": 0.051,
+            "pigmentation": 0.1331,
+            "fungal": 0.1453,
+            "healthy": 0.6325
+          },
+          "patient_id": "P_FUN_003"
+        }
+      ]
     }
   },
   "wrong_examples": [
     {
-      "source": "Real Human Photograph",
-      "image_path": "public\\assets\\skin-type-1.jpg",
-      "true_class": "healthy",
-      "predicted_class": "eczema",
-      "confidence": 78.4,
-      "probabilities": {
-        "acne": 0.0495,
-        "eczema": 0.7844,
-        "pigmentation": 0.0874,
-        "fungal": 0.0422,
-        "healthy": 0.0365
-      },
-      "failure_reason": "Real-world domain gap: Fair skin with balanced complexion. Model predicted 'eczema' based on synthetic circle training."
-    },
-    {
-      "source": "Real Human Photograph",
-      "image_path": "public\\assets\\skin-type-2.jpg",
-      "true_class": "pigmentation",
-      "predicted_class": "eczema",
-      "confidence": 43.1,
-      "probabilities": {
-        "acne": 0.2175,
-        "eczema": 0.431,
-        "pigmentation": 0.1038,
-        "fungal": 0.0714,
-        "healthy": 0.1764
-      },
-      "failure_reason": "Real-world domain gap: Medium complexion with mild freckling / pigmentation. Model predicted 'eczema' based on synthetic circle training."
-    },
-    {
-      "source": "Real Human Photograph",
-      "image_path": "public\\assets\\skin-type-3.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_00.jpg",
       "true_class": "acne",
-      "predicted_class": "eczema",
-      "confidence": 74.6,
+      "predicted_class": "healthy",
+      "confidence": 88.2,
       "probabilities": {
-        "acne": 0.0961,
-        "eczema": 0.7456,
-        "pigmentation": 0.0864,
-        "fungal": 0.0289,
-        "healthy": 0.043
+        "acne": 0.0465,
+        "eczema": 0.0179,
+        "pigmentation": 0.0129,
+        "fungal": 0.0408,
+        "healthy": 0.8819
       },
-      "failure_reason": "Real-world domain gap: Skin with visible blemishes / inflammatory papules. Model predicted 'eczema' based on synthetic circle training."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Real Human Photograph",
-      "image_path": "public\\assets\\hero-face.png",
-      "true_class": "healthy",
-      "predicted_class": "eczema",
-      "confidence": 49.3,
-      "probabilities": {
-        "acne": 0.2789,
-        "eczema": 0.4932,
-        "pigmentation": 0.0454,
-        "fungal": 0.0444,
-        "healthy": 0.1379
-      },
-      "failure_reason": "Real-world domain gap: Balanced clear facial skin portrait. Model predicted 'eczema' based on synthetic circle training."
-    },
-    {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0004.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_01.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 85.9,
+      "predicted_class": "healthy",
+      "confidence": 98.3,
       "probabilities": {
-        "acne": 0.8595,
-        "eczema": 0.0169,
-        "pigmentation": 0.0012,
+        "acne": 0.0027,
+        "eczema": 0.0068,
+        "pigmentation": 0.0014,
+        "fungal": 0.0061,
+        "healthy": 0.983
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_02.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 94.0,
+      "probabilities": {
+        "acne": 0.0067,
+        "eczema": 0.0334,
+        "pigmentation": 0.0073,
         "fungal": 0.0124,
-        "healthy": 0.1101
+        "healthy": 0.9402
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0009.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_03.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 94.8,
+      "predicted_class": "healthy",
+      "confidence": 97.3,
       "probabilities": {
-        "acne": 0.9479,
-        "eczema": 0.0044,
-        "pigmentation": 0.0006,
-        "fungal": 0.0177,
-        "healthy": 0.0294
-      },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
-    },
-    {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0017.jpg",
-      "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 80.9,
-      "probabilities": {
-        "acne": 0.8086,
-        "eczema": 0.0235,
-        "pigmentation": 0.0013,
-        "fungal": 0.0116,
-        "healthy": 0.155
-      },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
-    },
-    {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0024.jpg",
-      "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 96.2,
-      "probabilities": {
-        "acne": 0.9618,
-        "eczema": 0.0036,
-        "pigmentation": 0.0003,
+        "acne": 0.0061,
+        "eczema": 0.0064,
+        "pigmentation": 0.0029,
         "fungal": 0.0119,
-        "healthy": 0.0224
+        "healthy": 0.9727
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0029.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_04.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 70.4,
+      "predicted_class": "healthy",
+      "confidence": 96.7,
       "probabilities": {
-        "acne": 0.7036,
-        "eczema": 0.0195,
-        "pigmentation": 0.0021,
-        "fungal": 0.0184,
-        "healthy": 0.2564
+        "acne": 0.0047,
+        "eczema": 0.0086,
+        "pigmentation": 0.0027,
+        "fungal": 0.0166,
+        "healthy": 0.9674
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0037.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_05.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 95.2,
+      "predicted_class": "healthy",
+      "confidence": 96.5,
       "probabilities": {
-        "acne": 0.9524,
-        "eczema": 0.003,
-        "pigmentation": 0.0002,
-        "fungal": 0.0017,
-        "healthy": 0.0428
+        "acne": 0.0074,
+        "eczema": 0.0104,
+        "pigmentation": 0.003,
+        "fungal": 0.0144,
+        "healthy": 0.9647
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0044.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_06.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 83.4,
+      "predicted_class": "healthy",
+      "confidence": 89.0,
       "probabilities": {
-        "acne": 0.8337,
-        "eczema": 0.0106,
+        "acne": 0.0111,
+        "eczema": 0.0285,
+        "pigmentation": 0.0252,
+        "fungal": 0.0452,
+        "healthy": 0.89
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_07.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 97.6,
+      "probabilities": {
+        "acne": 0.004,
+        "eczema": 0.007,
+        "pigmentation": 0.002,
+        "fungal": 0.0105,
+        "healthy": 0.9765
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_00.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 95.8,
+      "probabilities": {
+        "acne": 0.019,
+        "eczema": 0.0091,
+        "pigmentation": 0.0059,
+        "fungal": 0.0075,
+        "healthy": 0.9584
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_01.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 98.3,
+      "probabilities": {
+        "acne": 0.0029,
+        "eczema": 0.0063,
+        "pigmentation": 0.0024,
+        "fungal": 0.0057,
+        "healthy": 0.9828
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_02.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 94.1,
+      "probabilities": {
+        "acne": 0.015,
+        "eczema": 0.0238,
+        "pigmentation": 0.0039,
+        "fungal": 0.0163,
+        "healthy": 0.9411
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_03.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 96.6,
+      "probabilities": {
+        "acne": 0.0098,
+        "eczema": 0.0079,
+        "pigmentation": 0.006,
+        "fungal": 0.0103,
+        "healthy": 0.966
+      },
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    },
+    {
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_04.jpg",
+      "true_class": "acne",
+      "predicted_class": "healthy",
+      "confidence": 98.7,
+      "probabilities": {
+        "acne": 0.0027,
+        "eczema": 0.005,
         "pigmentation": 0.0012,
-        "fungal": 0.0086,
-        "healthy": 0.1459
+        "fungal": 0.0042,
+        "healthy": 0.9868
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0049.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_05.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 93.3,
+      "predicted_class": "healthy",
+      "confidence": 98.9,
       "probabilities": {
-        "acne": 0.9325,
-        "eczema": 0.0083,
-        "pigmentation": 0.0004,
-        "fungal": 0.0284,
-        "healthy": 0.0304
+        "acne": 0.0027,
+        "eczema": 0.0044,
+        "pigmentation": 0.0011,
+        "fungal": 0.0027,
+        "healthy": 0.9891
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\acne\\acne_0057.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_06.jpg",
       "true_class": "acne",
-      "predicted_class": "acne",
-      "confidence": 93.4,
+      "predicted_class": "healthy",
+      "confidence": 97.2,
       "probabilities": {
-        "acne": 0.9343,
-        "eczema": 0.0058,
-        "pigmentation": 0.0007,
-        "fungal": 0.0132,
-        "healthy": 0.046
+        "acne": 0.007,
+        "eczema": 0.0131,
+        "pigmentation": 0.0026,
+        "fungal": 0.0049,
+        "healthy": 0.9725
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'."
+      "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0002.jpg",
-      "true_class": "eczema",
-      "predicted_class": "eczema",
-      "confidence": 48.0,
-      "probabilities": {
-        "acne": 0.0839,
-        "eczema": 0.4801,
-        "pigmentation": 0.0078,
-        "fungal": 0.3562,
-        "healthy": 0.0719
-      },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
-    },
-    {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0003.jpg",
-      "true_class": "eczema",
-      "predicted_class": "eczema",
-      "confidence": 77.3,
-      "probabilities": {
-        "acne": 0.0433,
-        "eczema": 0.7728,
-        "pigmentation": 0.0048,
-        "fungal": 0.1098,
-        "healthy": 0.0693
-      },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
-    },
-    {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0010.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_00.jpg",
       "true_class": "eczema",
       "predicted_class": "healthy",
-      "confidence": 67.8,
+      "confidence": 94.0,
       "probabilities": {
-        "acne": 0.0184,
-        "eczema": 0.1809,
-        "pigmentation": 0.0609,
-        "fungal": 0.0617,
-        "healthy": 0.6781
+        "acne": 0.0072,
+        "eczema": 0.0194,
+        "pigmentation": 0.0049,
+        "fungal": 0.0285,
+        "healthy": 0.94
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'healthy'."
+      "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0022.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_01.jpg",
       "true_class": "eczema",
-      "predicted_class": "eczema",
-      "confidence": 73.1,
+      "predicted_class": "healthy",
+      "confidence": 97.2,
       "probabilities": {
-        "acne": 0.0404,
-        "eczema": 0.731,
-        "pigmentation": 0.0063,
-        "fungal": 0.1391,
-        "healthy": 0.0831
+        "acne": 0.0042,
+        "eczema": 0.0077,
+        "pigmentation": 0.0034,
+        "fungal": 0.0129,
+        "healthy": 0.9718
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+      "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0023.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_02.jpg",
       "true_class": "eczema",
-      "predicted_class": "eczema",
-      "confidence": 84.2,
+      "predicted_class": "healthy",
+      "confidence": 95.3,
       "probabilities": {
-        "acne": 0.0467,
-        "eczema": 0.8423,
-        "pigmentation": 0.002,
-        "fungal": 0.0744,
-        "healthy": 0.0345
+        "acne": 0.0052,
+        "eczema": 0.0268,
+        "pigmentation": 0.0055,
+        "fungal": 0.0094,
+        "healthy": 0.953
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+      "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0030.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_03.jpg",
       "true_class": "eczema",
-      "predicted_class": "eczema",
-      "confidence": 53.7,
+      "predicted_class": "healthy",
+      "confidence": 84.0,
       "probabilities": {
-        "acne": 0.0622,
-        "eczema": 0.5367,
-        "pigmentation": 0.016,
-        "fungal": 0.2445,
-        "healthy": 0.1406
+        "acne": 0.017,
+        "eczema": 0.0356,
+        "pigmentation": 0.0719,
+        "fungal": 0.0353,
+        "healthy": 0.8403
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+      "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
     },
     {
-      "source": "Phone Camera Perturbation (Lighting / Blur / Jitter)",
-      "image_path": "data\\processed\\test\\eczema\\eczema_0042.jpg",
+      "source": "Synthetic Test Set",
+      "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_04.jpg",
       "true_class": "eczema",
-      "predicted_class": "eczema",
-      "confidence": 43.4,
+      "predicted_class": "healthy",
+      "confidence": 93.7,
       "probabilities": {
-        "acne": 0.1621,
-        "eczema": 0.4344,
-        "pigmentation": 0.0117,
-        "fungal": 0.2976,
-        "healthy": 0.0941
+        "acne": 0.011,
+        "eczema": 0.015,
+        "pigmentation": 0.0108,
+        "fungal": 0.0258,
+        "healthy": 0.9373
       },
-      "failure_reason": "Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'."
+      "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
     }
   ]
 }

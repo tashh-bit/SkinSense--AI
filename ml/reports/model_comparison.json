@@ -1,0 +1,26 @@
+[
+  {
+    "architecture": "mobilenet_v3_small",
+    "val_accuracy": 45.07,
+    "val_macro_f1": 42.62,
+    "pre_calibration_ece": 31.23,
+    "post_calibration_ece": 14.77,
+    "optimal_temperature": 1.869
+  },
+  {
+    "architecture": "efficientnet_b0",
+    "val_accuracy": 60.56,
+    "val_macro_f1": 60.89,
+    "pre_calibration_ece": 22.77,
+    "post_calibration_ece": 8.79,
+    "optimal_temperature": 1.739
+  },
+  {
+    "architecture": "convnext_tiny",
+    "val_accuracy": 52.11,
+    "val_macro_f1": 50.92,
+    "pre_calibration_ece": 30.97,
+    "post_calibration_ece": 17.43,
+    "optimal_temperature": 1.789
+  }
+]

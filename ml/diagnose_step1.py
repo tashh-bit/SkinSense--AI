@@ -307,11 +307,15 @@ def evaluate_test_set():
             continue
 
         print(f"\n[*] Evaluating {name} ({ckpt_path.name})...")
-        model = get_model(architecture=arch, num_classes=len(CLASSES), pretrained=False)
         ckpt = torch.load(ckpt_path, map_location=DEVICE, weights_only=False)
+        model_classes = ckpt.get("classes", CLASSES)
+        model = get_model(architecture=arch, num_classes=len(model_classes), pretrained=False)
         model.load_state_dict(ckpt["model_state_dict"])
         model.to(DEVICE)
         model.eval()
+
+        class_to_idx = {c: i for i, c in enumerate(model_classes)}
+        eval_samples = [s for s in test_dataset.samples if s[2] in class_to_idx]
 
         all_preds = []
         all_targets = []
@@ -319,45 +323,45 @@ def evaluate_test_set():
         sample_meta = []
 
         with torch.no_grad():
-            for i, (images, labels, class_names) in enumerate(test_loader):
-                images = images.to(DEVICE)
-                logits = model(images)
-                probs = torch.softmax(logits, dim=1)
-                preds = torch.argmax(probs, dim=1)
+            for s in eval_samples:
+                img_path, _, class_name, patient_id, _, _ = s
+                with Image.open(img_path) as im:
+                    im = im.convert("RGB")
+                    tensor = val_transform(im).unsqueeze(0).to(DEVICE)
+                logits = model(tensor)
+                probs = torch.softmax(logits, dim=1).squeeze(0)
+                pred_idx = int(torch.argmax(probs).cpu())
+                true_idx = class_to_idx[class_name]
 
-                all_preds.extend(preds.cpu().numpy())
-                all_targets.extend(labels.numpy())
-                all_probs.extend(probs.cpu().numpy())
+                all_preds.append(pred_idx)
+                all_targets.append(true_idx)
+                all_probs.append(probs.cpu().numpy())
 
-                # Collect metadata for wrong predictions
-                start_idx = i * 16
-                for j in range(len(labels)):
-                    sample_idx = start_idx + j
-                    img_path, _, _, patient_id = test_dataset.samples[sample_idx]
-                    sample_meta.append({
-                        "path": str(img_path),
-                        "true_idx": int(labels[j]),
-                        "true_class": CLASSES[labels[j]],
-                        "pred_idx": int(preds[j].cpu()),
-                        "pred_class": CLASSES[preds[j].cpu()],
-                        "confidence": float(probs[j][preds[j]].cpu()),
-                        "probs": {cls: round(float(probs[j][k].cpu()), 4) for k, cls in enumerate(CLASSES)},
-                        "patient_id": patient_id
-                    })
+                sample_meta.append({
+                    "path": str(img_path),
+                    "true_idx": true_idx,
+                    "true_class": class_name,
+                    "pred_idx": pred_idx,
+                    "pred_class": model_classes[pred_idx],
+                    "confidence": float(probs[pred_idx].cpu()),
+                    "probs": {cls: round(float(probs[k].cpu()), 4) for k, cls in enumerate(model_classes)},
+                    "patient_id": patient_id
+                })
 
         y_true = np.array(all_targets)
         y_pred = np.array(all_preds)
         y_probs = np.array(all_probs)
+        print(f"  Predictions distribution: {Counter(y_pred)}")
+        print(f"  Targets distribution: {Counter(y_true)}")
 
         acc = accuracy_score(y_true, y_pred)
         macro_p = precision_score(y_true, y_pred, average="macro", zero_division=0)
         macro_r = recall_score(y_true, y_pred, average="macro", zero_division=0)
         macro_f1 = f1_score(y_true, y_pred, average="macro", zero_division=0)
-        cm = confusion_matrix(y_true, y_pred, labels=list(range(len(CLASSES))))
+        cm = confusion_matrix(y_true, y_pred, labels=list(range(len(model_classes))))
 
         per_class = {}
-        for idx, cls in enumerate(CLASSES):
-            # One-vs-rest binary metrics
+        for idx, cls in enumerate(model_classes):
             tp = cm[idx, idx]
             fp = cm[:, idx].sum() - tp
             fn = cm[idx, :].sum() - tp
@@ -369,7 +373,7 @@ def evaluate_test_set():
             spec = tn / (tn + fp) if (tn + fp) > 0 else 0.0
 
             per_class[cls] = {
-                "display_name": CLASS_DISPLAY_NAMES[cls],
+                "display_name": CLASS_DISPLAY_NAMES.get(cls, cls.title()),
                 "precision": round(prec, 4),
                 "recall": round(rec, 4),
                 "f1_score": round(f1, 4),
@@ -410,9 +414,9 @@ def evaluate_test_set():
         plt.imshow(cm, interpolation="nearest", cmap=plt.cm.Blues)
         plt.title(f"Confusion Matrix - {name} (Synthetic Test Set)", fontsize=12, pad=12)
         plt.colorbar()
-        tick_marks = np.arange(len(CLASSES))
-        plt.xticks(tick_marks, CLASSES, rotation=45)
-        plt.yticks(tick_marks, CLASSES)
+        tick_marks = np.arange(len(model_classes))
+        plt.xticks(tick_marks, model_classes, rotation=45)
+        plt.yticks(tick_marks, model_classes)
 
         thresh = cm.max() / 2.0
         for r in range(cm.shape[0]):
@@ -450,7 +454,7 @@ def generate_20_wrong_prediction_examples(eval_results):
 
     # 1. First gather any errors on the synthetic test set
     for sample in test_dataset.samples:
-        img_path, true_label, true_class, patient_id = sample
+        img_path, true_label, true_class, patient_id, *_ = sample
         res = engine.predict(img_path)
         pred_class = res["prediction"]["class_id"]
         if pred_class != true_class:

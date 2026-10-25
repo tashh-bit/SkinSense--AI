@@ -3,6 +3,7 @@ SkinSense AI - Deep Learning Model Architectures & Transfer Learning Models
 Evaluates and wraps MobileNetV3, EfficientNet-B0, and ResNet architectures for skin classification.
 """
 from typing import Optional
+import numpy as np
 import torch
 import torch.nn as nn
 import torchvision.models as models
@@ -64,6 +65,21 @@ class SkinClassifier(nn.Module):
                 nn.Linear(256, num_classes)
             )
 
+        elif "convnext" in self.architecture:
+            weights = models.ConvNeXt_Tiny_Weights.DEFAULT if pretrained else None
+            base_model = models.convnext_tiny(weights=weights)
+            in_features = 768
+            self.features = base_model.features
+            self.pool = nn.AdaptiveAvgPool2d((1, 1))
+            self.classifier = nn.Sequential(
+                nn.Flatten(),
+                nn.Linear(in_features, 256),
+                nn.BatchNorm1d(256),
+                nn.GELU(),
+                nn.Dropout(p=dropout_rate),
+                nn.Linear(256, num_classes)
+            )
+
         elif "resnet" in self.architecture:
             if "34" in self.architecture:
                 weights = models.ResNet34_Weights.DEFAULT if pretrained else None
@@ -86,7 +102,7 @@ class SkinClassifier(nn.Module):
                 nn.Linear(256, num_classes)
             )
         else:
-            raise ValueError(f"Unsupported architecture: {architecture}. Choose mobilenet_v3_small, efficientnet_b0, or resnet18/34.")
+            raise ValueError(f"Unsupported architecture: {architecture}. Choose mobilenet_v3_small, mobilenet_v3_large, efficientnet_b0, convnext_tiny, or resnet18/34.")
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         x = self.features(x)

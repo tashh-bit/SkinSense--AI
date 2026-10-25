@@ -56,6 +56,8 @@ class SkinInferenceEngine:
             print(f"[*] Loading SkinSense model checkpoint from {self.checkpoint_path}...")
             ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=False)
             self.architecture = ckpt.get("architecture", "mobilenet_v3_small")
+            if "classes" in ckpt:
+                self.classes = ckpt["classes"]
             self.model = get_model(architecture=self.architecture, num_classes=len(self.classes), pretrained=False)
             self.model.load_state_dict(ckpt["model_state_dict"])
             self.model.to(self.device)

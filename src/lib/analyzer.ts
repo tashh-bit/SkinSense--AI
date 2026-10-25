@@ -304,33 +304,39 @@ export async function sendPredictionRequest(
     });
   }
 
-  // Attempt multipart/form-data POST if backend endpoint is configured or reachable
+  // Attempt multipart/form-data POST to FastAPI backend endpoint
   try {
-    if (typeof window !== 'undefined' && (window as unknown as { __SKINSENSE_API_URL?: string }).__SKINSENSE_API_URL) {
-      const endpoint = (window as unknown as { __SKINSENSE_API_URL: string }).__SKINSENSE_API_URL;
-      const formData = new FormData();
-      if (typeof imageBlobOrUrl === 'string') {
-        const res = await fetch(imageBlobOrUrl);
-        const blob = await res.blob();
-        formData.append('image', blob, 'scan.jpg');
-      } else {
-        formData.append('image', imageBlobOrUrl, 'scan.jpg');
-      }
+    const endpoint = (typeof window !== 'undefined' && (window as unknown as { __SKINSENSE_API_URL?: string }).__SKINSENSE_API_URL) || '/api/analyze';
+    const formData = new FormData();
+    if (typeof imageBlobOrUrl === 'string') {
+      const res = await fetch(imageBlobOrUrl);
+      const blob = await res.blob();
+      formData.append('image', blob, 'scan.jpg');
+    } else {
+      formData.append('image', imageBlobOrUrl, 'scan.jpg');
+    }
 
-      onProgress?.('Sending optical matrix to prediction server...');
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        body: formData,
-      });
+    onProgress?.('Sending optical matrix to prediction server...');
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: formData,
+    });
 
-      if (response.ok) {
-        const data = await response.json();
-        if (data && data.metrics) {
-          return {
-            ...data,
-            imageUrl: dataUrl,
-          };
-        }
+    if (response.ok) {
+      const data = await response.json();
+      if (data && data.metrics) {
+        return {
+          ...data,
+          imageUrl: dataUrl,
+          confidence: data.calibrated_confidence ?? data.confidence,
+          calibrated_confidence: data.calibrated_confidence,
+          status: data.status || 'ok',
+          regions: data.regions || [],
+          top_predictions: data.top_predictions || [],
+          heatmap: data.heatmap || undefined,
+          quality: data.quality || data.quality_report,
+          disclaimer: data.medical_disclaimer || data.disclaimer || 'AI screening aid, not a medical diagnosis. Consult a dermatologist.',
+        };
       }
     }
   } catch (apiErr) {

@@ -253,17 +253,18 @@ def build_and_prepare_dataset(
 
         # A. Handle 'healthy' class special local assets
         if cls == "healthy" and local_face_files:
-            for face_path in local_face_files:
+            for f_idx, face_path in enumerate(local_face_files):
                 try:
                     img = Image.open(face_path).convert("RGB")
-                    pid = f"P_FACE_{face_path.stem[:6].upper()}"
-                    patches = extract_crops(img, target_count=10)
+                    pid = f"P_FACE_{f_idx:02d}"
+                    ftz = "I" if "1" in face_path.stem else ("III" if "2" in face_path.stem else ("IV" if "3" in face_path.stem else "II"))
+                    patches = extract_crops(img, target_count=4)
                     for p in patches:
                         class_records.append({
                             "image": p,
                             "source": "Local Human Dermal Benchmark",
                             "license": "Educational Open Benchmark",
-                            "fitzpatrick": "III",
+                            "fitzpatrick": ftz,
                             "patient_id": pid
                         })
                 except Exception:
@@ -271,10 +272,10 @@ def build_and_prepare_dataset(
 
         # B. Handle 'other' class special local non-skin assets
         if cls == "other" and local_prod_files:
-            for prod_path in local_prod_files:
+            for p_idx, prod_path in enumerate(local_prod_files):
                 try:
                     img = Image.open(prod_path).convert("RGB")
-                    pid = f"P_NONSKIN_{prod_path.stem[:7].upper()}"
+                    pid = f"P_PROD_{p_idx:02d}"
                     patches = extract_crops(img, target_count=3)
                     for p in patches:
                         class_records.append({
@@ -313,7 +314,7 @@ def build_and_prepare_dataset(
             pid = f"P_{cls[:3].upper()}_{patient_counter:03d}"
             patient_counter += 1
 
-            needed_crops = max(4, (target_samples_per_class // max(1, len(sources))) + 3)
+            needed_crops = max(3, (target_samples_per_class // max(1, len(sources))) + 2)
             patches = extract_crops(img, target_count=needed_crops)
 
             for patch in patches:
@@ -372,15 +373,22 @@ def build_and_prepare_dataset(
         random.shuffle(patients)
 
         n_patients = len(patients)
-        n_train = max(1, int(n_patients * 0.70))
-        n_val = max(1, int(n_patients * 0.15))
+        if n_patients >= 3:
+            n_test = max(1, int(round(n_patients * 0.15)))
+            n_val = max(1, int(round(n_patients * 0.15)))
+            n_train = n_patients - n_val - n_test
+            if n_train < 1:
+                n_train = 1
+                n_val = 1
+                n_test = n_patients - 2
 
-        train_patients = set(patients[:n_train])
-        val_patients = set(patients[n_train:n_train + n_val])
-        test_patients = set(patients[n_train + n_val:])
-        if not test_patients:
-            test_patients = {patients[-1]}
-            train_patients.discard(patients[-1])
+            train_patients = set(patients[:n_train])
+            val_patients = set(patients[n_train:n_train + n_val])
+            test_patients = set(patients[n_train + n_val:])
+        else:
+            train_patients = {patients[0]}
+            val_patients = {patients[1]} if n_patients > 1 else set()
+            test_patients = {patients[2]} if n_patients > 2 else set()
 
         for pid, samples in patient_to_samples.items():
             if pid in train_patients:

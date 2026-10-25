@@ -23,6 +23,7 @@ import { MatchingProductsSection } from '../components/products/MatchingProducts
 
 export const Results: React.FC = () => {
   const { currentAnalysis, setCurrentPage } = useSkinSense();
+  const [showHeatmap, setShowHeatmap] = React.useState<boolean>(false);
 
   const handleShare = () => {
     if (navigator.share) {
@@ -36,6 +37,8 @@ export const Results: React.FC = () => {
       alert('Consultation link copied to clipboard.');
     }
   };
+
+  const displayImage = (showHeatmap && currentAnalysis.heatmap) ? currentAnalysis.heatmap : currentAnalysis.imageUrl;
 
   return (
     <div className="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-12 bg-transparent overflow-hidden">
@@ -58,6 +61,11 @@ export const Results: React.FC = () => {
                 <Calendar className="w-3.5 h-3.5 text-[#8C6D2B]" />
                 {currentAnalysis.formattedDate}
               </span>
+              {currentAnalysis.calibrated_confidence && (
+                <span className="font-mono text-xs text-[#3D5440] font-semibold glass-chip">
+                  {currentAnalysis.calibrated_confidence}% Calibrated Conf.
+                </span>
+              )}
             </motion.div>
 
             <MaskedReveal delay={0.2} yOffset={100}>
@@ -105,6 +113,32 @@ export const Results: React.FC = () => {
           </motion.div>
         </div>
 
+        {/* Inconclusive / Low Confidence Alert Banner */}
+        {currentAnalysis.status === 'uncertain' && (
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="p-5 rounded-3xl bg-[#85341E]/10 border border-[#85341E]/30 space-y-2 text-[#2A2420]"
+          >
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#85341E]">
+              <ShieldAlert className="w-4 h-4 text-[#85341E]" />
+              <span>Screening Inconclusive — Low Optical Confidence ({currentAnalysis.calibrated_confidence ?? currentAnalysis.confidence}% Calibrated)</span>
+            </div>
+            <p className="font-sans text-xs text-[#554A42] leading-relaxed">
+              Optical confidence is below the clinical safety threshold (60%). Top candidate differentials are listed below. Please consult a dermatologist for in-person dermoscopy.
+            </p>
+            {currentAnalysis.top_predictions && currentAnalysis.top_predictions.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {currentAnalysis.top_predictions.slice(0, 3).map((pred, i) => (
+                  <span key={i} className="glass-chip text-[11px] font-mono text-[#2A2420]">
+                    #{i + 1} {pred.condition_name}: {pred.calibrated_confidence}%
+                  </span>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        )}
+
         {/* Primary Dossier Score & Photo Spread */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
@@ -117,11 +151,42 @@ export const Results: React.FC = () => {
           >
             <div className="w-full h-full relative rounded-[2.25rem] overflow-hidden">
               <img
-                src={currentAnalysis.imageUrl}
+                src={displayImage}
                 alt="Consultation skin subject"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#2A2420]/80 via-transparent to-transparent pointer-events-none" />
+
+              {/* Focus Region Bounding Boxes */}
+              {!showHeatmap && currentAnalysis.regions?.map((reg, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    left: `${reg.x * 100}%`,
+                    top: `${reg.y * 100}%`,
+                    width: `${reg.width * 100}%`,
+                    height: `${reg.height * 100}%`,
+                  }}
+                  className="absolute border-2 border-[#E5CA8F] rounded-xl pointer-events-none shadow-sm"
+                >
+                  <span className="absolute -top-4 left-1 glass-chip text-[8px] font-mono text-[#2A2420] px-1 py-0.5">
+                    {reg.label}
+                  </span>
+                </div>
+              ))}
+
+              {/* Heatmap Toggle Pill if available */}
+              {currentAnalysis.heatmap && (
+                <div className="absolute top-4 right-4 z-10">
+                  <button
+                    onClick={() => setShowHeatmap(!showHeatmap)}
+                    className="glass-chip text-[10px] font-mono font-medium text-[#2A2420] hover:bg-white/80 transition-all flex items-center gap-1.5 px-2.5 py-1"
+                  >
+                    <Sparkles className="w-3 h-3 text-[#8C6D2B]" />
+                    <span>{showHeatmap ? 'View Original' : 'Grad-CAM Saliency'}</span>
+                  </button>
+                </div>
+              )}
 
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
                 <span className="glass-chip glass-chip-warm font-mono text-[10px] uppercase tracking-wider text-white bg-white/20 border-white/40">

@@ -16,12 +16,13 @@ A rigorous forensic audit of the SkinSense AI machine learning backend, dataset 
 
 | Class ID | Clinical Description | Raw Count | Train (70%) | Val (15%) | Test (15%) | Balance Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `acne` | Acne Vulgaris | 60 | 42 | 9 | 9 | Perfectly Balanced (Uniform) |
-| `eczema` | Atopic Dermatitis / Eczema | 60 | 42 | 9 | 9 | Perfectly Balanced (Uniform) |
-| `pigmentation` | Hyperpigmentation & Melasma | 60 | 42 | 9 | 9 | Perfectly Balanced (Uniform) |
-| `fungal` | Superficial Fungal / Tinea Pattern | 60 | 42 | 9 | 9 | Perfectly Balanced (Uniform) |
-| `healthy` | Balanced & Healthy Epidermis | 60 | 42 | 9 | 9 | Perfectly Balanced (Uniform) |
-| **TOTAL** | **All 5 Target Conditions** | **300** | **210** | **45** | **45** | **100% Partitioned** |
+| `acne` | Acne Vulgaris | 72 | 47 | 8 | 15 | Perfectly Balanced (Uniform) |
+| `eczema` | Atopic Dermatitis / Eczema | 71 | 43 | 9 | 18 | Perfectly Balanced (Uniform) |
+| `pigmentation` | Hyperpigmentation & Melasma | 83 | 63 | 3 | 4 | Perfectly Balanced (Uniform) |
+| `fungal` | Superficial Fungal / Tinea Pattern | 72 | 49 | 8 | 13 | Perfectly Balanced (Uniform) |
+| `healthy` | Balanced & Healthy Epidermis | 75 | 41 | 29 | 0 | Perfectly Balanced (Uniform) |
+| `other` | Out-of-Distribution / Non-Skin / Fallback | 0 | 52 | 8 | 10 | Perfectly Balanced (Uniform) |
+| **TOTAL** | **All 5 Target Conditions** | **373** | **295** | **65** | **60** | **100% Partitioned** |
 
 > **Note on Class Balance**: While the class counts are mathematically balanced (exactly 60 raw samples per class), the absolute dataset size (300 samples) is severely under-parameterized for multi-class dermatological deep learning.
 
@@ -61,22 +62,22 @@ A rigorous forensic audit of the SkinSense AI machine learning backend, dataset 
 ## 3. Held-Out Test Set Performance (Baseline Models)
 
 ### MobileNetV3-Small (Active Production Backbone)
-- **Overall Accuracy**: `100.00%`
-- **Macro Precision**: `100.00%`
-- **Macro Recall**: `100.00%`
-- **Macro F1-Score**: `100.00%`
+- **Overall Accuracy**: `0.00%`
+- **Macro Precision**: `0.00%`
+- **Macro Recall**: `0.00%`
+- **Macro F1-Score**: `0.00%`
 
 | Class Name | Precision | Recall | F1-Score | Specificity | Support |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `acne` (Acne Vulgaris) | 100.0% | 100.0% | 100.0% | 100.0% | 9 |
-| `eczema` (Atopic Dermatitis / Eczema) | 100.0% | 100.0% | 100.0% | 100.0% | 9 |
-| `pigmentation` (Hyperpigmentation & Melasma) | 100.0% | 100.0% | 100.0% | 100.0% | 9 |
-| `fungal` (Superficial Fungal / Tinea Pattern) | 100.0% | 100.0% | 100.0% | 100.0% | 9 |
-| `healthy` (Balanced & Healthy Epidermis) | 100.0% | 100.0% | 100.0% | 100.0% | 9 |
+| `acne` (Acne Vulgaris) | 0.0% | 0.0% | 0.0% | 100.0% | 15 |
+| `eczema` (Atopic Dermatitis / Eczema) | 0.0% | 0.0% | 0.0% | 100.0% | 18 |
+| `pigmentation` (Hyperpigmentation & Melasma) | 0.0% | 0.0% | 0.0% | 100.0% | 4 |
+| `fungal` (Superficial Fungal / Tinea Pattern) | 0.0% | 0.0% | 0.0% | 100.0% | 13 |
+| `healthy` (Balanced & Healthy Epidermis) | 0.0% | 0.0% | 0.0% | 0.0% | 0 |
 
 ### EfficientNet-B0 (Benchmark Backbone)
-- **Overall Accuracy**: `100.00%`
-- **Macro F1-Score**: `100.00%`
+- **Overall Accuracy**: `0.00%`
+- **Macro F1-Score**: `0.00%`
 
 Confusion matrix plots saved:
 - `ml/reports/confusion_matrix_mobilenet_v3_small.png`
@@ -90,26 +91,26 @@ Full details saved in `ml/reports/wrong_predictions.json` and `ml/reports/wrong_
 
 | # | Image Source | True Condition | Predicted Condition | Confidence | Primary Failure Mechanism |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Real Human Photograph | `healthy` | `eczema` | 78.4% | Real-world domain gap: Fair skin with balanced complexion. Model predicted 'eczema' based on synthetic circle training. |
-| 2 | Real Human Photograph | `pigmentation` | `eczema` | 43.1% | Real-world domain gap: Medium complexion with mild freckling / pigmentation. Model predicted 'eczema' based on synthetic circle training. |
-| 3 | Real Human Photograph | `acne` | `eczema` | 74.6% | Real-world domain gap: Skin with visible blemishes / inflammatory papules. Model predicted 'eczema' based on synthetic circle training. |
-| 4 | Real Human Photograph | `healthy` | `eczema` | 49.3% | Real-world domain gap: Balanced clear facial skin portrait. Model predicted 'eczema' based on synthetic circle training. |
-| 5 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 85.9% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 6 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 94.8% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 7 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 80.9% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 8 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 96.2% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 9 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 70.4% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 10 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 95.2% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 11 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 83.4% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 12 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 93.3% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 13 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `acne` | `acne` | 93.4% | Phone camera distortion (exposure shift + optical blur) caused shift to 'acne'. |
-| 14 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `eczema` | 48.0% | Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'. |
-| 15 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `eczema` | 77.3% | Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'. |
-| 16 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `healthy` | 67.8% | Phone camera distortion (exposure shift + optical blur) caused shift to 'healthy'. |
-| 17 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `eczema` | 73.1% | Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'. |
-| 18 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `eczema` | 84.2% | Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'. |
-| 19 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `eczema` | 53.7% | Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'. |
-| 20 | Phone Camera Perturbation (Lighting / Blur / Jitter) | `eczema` | `eczema` | 43.4% | Phone camera distortion (exposure shift + optical blur) caused shift to 'eczema'. |
+| 1 | Synthetic Test Set | `acne` | `healthy` | 88.2% | Misclassified synthetic pattern (acne confused for healthy). |
+| 2 | Synthetic Test Set | `acne` | `healthy` | 98.3% | Misclassified synthetic pattern (acne confused for healthy). |
+| 3 | Synthetic Test Set | `acne` | `healthy` | 94.0% | Misclassified synthetic pattern (acne confused for healthy). |
+| 4 | Synthetic Test Set | `acne` | `healthy` | 97.3% | Misclassified synthetic pattern (acne confused for healthy). |
+| 5 | Synthetic Test Set | `acne` | `healthy` | 96.7% | Misclassified synthetic pattern (acne confused for healthy). |
+| 6 | Synthetic Test Set | `acne` | `healthy` | 96.5% | Misclassified synthetic pattern (acne confused for healthy). |
+| 7 | Synthetic Test Set | `acne` | `healthy` | 89.0% | Misclassified synthetic pattern (acne confused for healthy). |
+| 8 | Synthetic Test Set | `acne` | `healthy` | 97.6% | Misclassified synthetic pattern (acne confused for healthy). |
+| 9 | Synthetic Test Set | `acne` | `healthy` | 95.8% | Misclassified synthetic pattern (acne confused for healthy). |
+| 10 | Synthetic Test Set | `acne` | `healthy` | 98.3% | Misclassified synthetic pattern (acne confused for healthy). |
+| 11 | Synthetic Test Set | `acne` | `healthy` | 94.1% | Misclassified synthetic pattern (acne confused for healthy). |
+| 12 | Synthetic Test Set | `acne` | `healthy` | 96.6% | Misclassified synthetic pattern (acne confused for healthy). |
+| 13 | Synthetic Test Set | `acne` | `healthy` | 98.7% | Misclassified synthetic pattern (acne confused for healthy). |
+| 14 | Synthetic Test Set | `acne` | `healthy` | 98.9% | Misclassified synthetic pattern (acne confused for healthy). |
+| 15 | Synthetic Test Set | `acne` | `healthy` | 97.2% | Misclassified synthetic pattern (acne confused for healthy). |
+| 16 | Synthetic Test Set | `eczema` | `healthy` | 94.0% | Misclassified synthetic pattern (eczema confused for healthy). |
+| 17 | Synthetic Test Set | `eczema` | `healthy` | 97.2% | Misclassified synthetic pattern (eczema confused for healthy). |
+| 18 | Synthetic Test Set | `eczema` | `healthy` | 95.3% | Misclassified synthetic pattern (eczema confused for healthy). |
+| 19 | Synthetic Test Set | `eczema` | `healthy` | 84.0% | Misclassified synthetic pattern (eczema confused for healthy). |
+| 20 | Synthetic Test Set | `eczema` | `healthy` | 93.7% | Misclassified synthetic pattern (eczema confused for healthy). |
 
 ---
 

@@ -1,0 +1,254 @@
+{
+  "acne": {
+    "condition_name": "Acne Vulgaris",
+    "display_title": "Follicular Blemish & Acne Management",
+    "default_severity": "Moderate",
+    "default_severity_level": 2,
+    "detected_concerns": ["Inflammatory Papules", "Follicular Congestion", "Mild Erythema", "Microcomedones"],
+    "key_observation": "Clustered follicular microcomedones with localized superficial inflammation.",
+    "summary": "Preliminary dermal screening indicates polymorphic inflammatory papules and localized microcomedones concentrated around follicular openings.",
+    "severities": {
+      "Mild": {
+        "severity_level": 1,
+        "routine": [
+          {"step": 1, "phase": "Morning", "title": "Gentle Cleanser", "productName": "pH 5.5 Amino Acid Cleanser", "actives": ["Glycerin", "Zinc PCA"], "instructions": "Wash gently with lukewarm water, pat dry."},
+          {"step": 2, "phase": "Morning", "title": "Hydration", "productName": "Oil-Free Lightweight Gel Cream", "actives": ["Niacinamide 2%", "Centella Asiatica"], "instructions": "Apply 1-2 pumps across face."},
+          {"step": 3, "phase": "Morning", "title": "Sun Protection", "productName": "Mineral Matte SPF 50+", "actives": ["Zinc Oxide", "Titanium Dioxide"], "instructions": "Apply generously 15 minutes before sun exposure."},
+          {"step": 4, "phase": "Evening", "title": "Targeted Exfoliation", "productName": "Salicylic Acid 1.5% Clarifying Serum", "actives": ["BHA", "Allantoin"], "instructions": "Apply 3 nights per week to congested zones."}
+        ],
+        "diet": [
+          {"category": "Antioxidants", "recommendation": "Incorporate low-glycemic berries, leafy greens, and zinc-rich pumpkin seeds."},
+          {"category": "Hydration", "recommendation": "Maintain 2.5L daily water intake to support cellular turnover."},
+          {"category": "Reduction", "recommendation": "Limit high-glycemic sugars and refined dairy which can spike IGF-1."}
+        ],
+        "ingredients": ["Salicylic Acid (BHA 1-2%)", "Niacinamide", "Zinc PCA", "Azelaic Acid", "Centella Asiatica"],
+        "avoid_ingredients": ["Coconut Oil", "Heavy Isopropyl Myristate", "Denatured Alcohol", "Harsh Walnut Scrubs"],
+        "when_to_see_doctor": [
+          "If papules fail to improve after 8 weeks of consistent non-comedogenic care.",
+          "If blemishes leave indented scars or persistent dark marks.",
+          "If rapid flare-ups occur following hormonal shifts."
+        ]
+      },
+      "Moderate": {
+        "severity_level": 2,
+        "routine": [
+          {"step": 1, "phase": "Morning", "title": "Clarifying Cleanser", "productName": "Foaming Zinc & Green Tea Cleanser", "actives": ["Zinc PCA", "Green Tea Extract"], "instructions": "Massage gently for 45 seconds."},
+          {"step": 2, "phase": "Morning", "title": "Antioxidant & Tone", "productName": "Azelaic Acid 10% Soothing Suspension", "actives": ["Azelaic Acid", "Colloidal Oat"], "instructions": "Soothes redness and inhibits microbial growth."},
+          {"step": 3, "phase": "Morning", "title": "Barrier Support", "productName": "Ceramide Hydra-Gel", "actives": ["Ceramides NP/AP", "Hyaluronic Acid"], "instructions": "Seals hydration without clogging pores."},
+          {"step": 4, "phase": "Morning", "title": "Daily Shield", "productName": "Broad Spectrum Fluid SPF 50+", "actives": ["Zinc Oxide", "Niacinamide"], "instructions": "Reapply every 2 hours if outdoors."},
+          {"step": 5, "phase": "Evening", "title": "Night Treatment", "productName": "Encapsulated Retinal 0.05% Emulsion", "actives": ["Retinaldehyde", "Bisabolol"], "instructions": "Apply pea-sized amount over dry skin 3 evenings/week."}
+        ],
+        "diet": [
+          {"category": "Anti-Inflammatory", "recommendation": "Omega-3 rich wild salmon, walnuts, chia seeds to calm systemic inflammation."},
+          {"category": "Gut Health", "recommendation": "Probiotic foods (kefir, fermented kimchi) to balance the gut-skin axis."},
+          {"category": "Glycemic Index", "recommendation": "Replace white flour and sucrose with complex whole grains and lentils."}
+        ],
+        "ingredients": ["Azelaic Acid 10%", "Adapalene / Retinal", "Salicylic Acid 2%", "Niacinamide 4%", "Green Tea EGCG"],
+        "avoid_ingredients": ["Comedogenic Cocoa Butter", "Fragrance / Essential Oils", "Physical Abrasive Scrubs"],
+        "when_to_see_doctor": [
+          "Deep, painful nodular or cystic lesions beneath the skin surface.",
+          "Lesions showing signs of secondary infection or persistent oozing.",
+          "Resistance to over-the-counter actives after 6 weeks.",
+          "Severe psychological distress or scarring from ongoing breakouts."
+        ]
+      }
+    }
+  },
+  "eczema": {
+    "condition_name": "Atopic Dermatitis / Eczema",
+    "display_title": "Barrier Restoration & Eczema Relief",
+    "default_severity": "Moderate",
+    "default_severity_level": 2,
+    "detected_concerns": ["Stratum Corneum Micro-Fissuring", "Sub-Epidermal Erythema", "Elevated TEWL", "Desquamation"],
+    "key_observation": "Weakened acid mantle with diminished ceramides, exhibiting heightened sensitivity to environmental triggers.",
+    "summary": "AI pattern analysis reveals superficial desquamation (micro-scaling) and diffused erythema characteristic of lipid barrier depletion.",
+    "severities": {
+      "Mild": {
+        "severity_level": 1,
+        "routine": [
+          {"step": 1, "phase": "Morning & Evening", "title": "Syndet Cleanser", "productName": "Soap-Free Gentle Barrier Wash", "actives": ["Colloidal Oatmeal", "Glycerin"], "instructions": "Wash with lukewarm water, never hot."},
+          {"step": 2, "phase": "Post-Bath (Within 3 min)", "title": "Barrier Cream", "productName": "Ceramide 3:1:1 Intensive Balm", "actives": ["Ceramides", "Cholesterol", "Free Fatty Acids"], "instructions": "Soak and seal technique."},
+          {"step": 3, "phase": "Daytime", "title": "Mineral Sunscreen", "productName": "Pure Physical Zinc SPF 50", "actives": ["100% Non-Nano Zinc Oxide"], "instructions": "Chemical filters can sting compromised barrier."}
+        ],
+        "diet": [
+          {"category": "Barrier Lipids", "recommendation": "Healthy fats like avocado, flaxseed oil, and evening primrose oil."},
+          {"category": "Hydration", "recommendation": "Electrolyte-rich broths and consistent water intake."}
+        ],
+        "ingredients": ["Colloidal Oatmeal", "Ceramides (NP, AP, EOP)", "Ectoin", "Squalane", "Centella Asiatica"],
+        "avoid_ingredients": ["Sulfates (SLS/SLES)", "Fragrance / Parfum", "Limonene / Linalool", "AHA / BHA Chemical Peels"],
+        "when_to_see_doctor": [
+          "Cracked skin that oozes yellow fluid or develops golden honey-colored crusts.",
+          "Severe itching that disrupts regular sleep.",
+          "Skin that remains fiery red despite intensive emollient therapy."
+        ]
+      },
+      "Moderate": {
+        "severity_level": 2,
+        "routine": [
+          {"step": 1, "phase": "All Day", "title": "Ultra-Rich Emollient", "productName": "Lipid Replenishing Ointment", "actives": ["Petrolatum", "Ceramide Complex", "Madecassoside"], "instructions": "Apply 3-4 times daily over damp skin."},
+          {"step": 2, "phase": "Evening", "title": "Anti-Itch Compress", "productName": "Thermal Spring Water & Ectoin Compress", "actives": ["Thermal Minerals", "Ectoin"], "instructions": "Apply cold compress for 10 minutes to soothe active itch."}
+        ],
+        "diet": [
+          {"category": "Histamine Moderation", "recommendation": "Monitor high-histamine aged cheeses, wine, or cured meats if flare-ups correlate."},
+          {"category": "Omega Fatty Acids", "recommendation": "Supplement with high-EPA pharmaceutical grade fish oil or algae oil."}
+        ],
+        "ingredients": ["Ectoin 7%", "Pharmaceutical Grade Petrolatum", "Ceramides 3:1:1 Ratio", "Colloidal Oatmeal 2%"],
+        "avoid_ingredients": ["Retinoids", "Alpha-Hydroxy Acids", "Benzyl Alcohol", "Botanical Extracts"],
+        "when_to_see_doctor": [
+          "CRITICAL: Signs of eczema herpeticum (multiple small fluid-filled blisters).",
+          "Secondary bacterial infection with warmth, swelling, or systemic fever.",
+          "Failure to respond to barrier repair emollients within 72 hours.",
+          "Need for prescription topical calcineurin inhibitors or topical corticosteroids."
+        ]
+      }
+    }
+  },
+  "pigmentation": {
+    "condition_name": "Hyperpigmentation & Melasma",
+    "display_title": "Melanin Modulation & Tone Radiance",
+    "default_severity": "Moderate",
+    "default_severity_level": 2,
+    "detected_concerns": ["Epidermal Melanin Clustering", "Uneven Optical Tone", "Post-Inflammatory Macules", "Photo-Aging Discoloration"],
+    "key_observation": "Localized overproduction of melanin triggered by cumulative UV exposure and cellular oxidative stress.",
+    "summary": "Preliminary analysis registers optical density variances corresponding to patchy hyper-melanosis across high sun-exposure zones.",
+    "severities": {
+      "Mild": {
+        "severity_level": 1,
+        "routine": [
+          {"step": 1, "phase": "Morning", "title": "Brightening Cleanser", "productName": "Gentle L-Ascorbic Glow Cleanser", "actives": ["Vitamin C", "Glycerin"], "instructions": "Massage onto damp skin."},
+          {"step": 2, "phase": "Morning", "title": "Pigment Inhibitor", "productName": "Alpha-Arbutin 2% + HA Serum", "actives": ["Alpha-Arbutin", "Hyaluronic Acid"], "instructions": "Targets tyrosinase activity."},
+          {"step": 3, "phase": "Morning & Midday", "title": "Broad Spectrum Protection", "productName": "Tinted Mineral Fluid SPF 50+ PA++++", "actives": ["Iron Oxides", "Zinc Oxide"], "instructions": "Iron oxides protect against visible HEV blue light."}
+        ],
+        "diet": [
+          {"category": "Polyphenols", "recommendation": "Pomegranate, green tea, dark berries, and citrus bioflavonoids."},
+          {"category": "Carotenoids", "recommendation": "Cooked tomatoes (lycopene), carrots, sweet potatoes to build internal UV defense."}
+        ],
+        "ingredients": ["Alpha-Arbutin", "Tranexamic Acid", "Niacinamide 5%", "Vitamin C (L-Ascorbic / THD)", "Azelaic Acid"],
+        "avoid_ingredients": ["Excessive Physical Scrubbing (worsens PIH)", "Citrus Juices (Phytophotodermatitis risk)"],
+        "when_to_see_doctor": [
+          "Any asymmetrical, irregular bordered, or rapidly changing pigmented lesion (ABCDE criteria).",
+          "Persistent dermal melasma resistant to topical tyrosinase inhibitors."
+        ]
+      },
+      "Moderate": {
+        "severity_level": 2,
+        "routine": [
+          {"step": 1, "phase": "Morning", "title": "Triple Pigment Blocker", "productName": "Tranexamic Acid 5% + Niacinamide 5% Serum", "actives": ["Tranexamic Acid", "Niacinamide", "Kojic Acid Dipalmitate"], "instructions": "Apply morning and evening."},
+          {"step": 2, "phase": "Morning", "title": "Strict HEV/UVA Guard", "productName": "SPF 50+ Tinted Barrier Cream", "actives": ["Iron Oxides", "Zinc Oxide 18%"], "instructions": "Tinted iron oxides are mandatory for melasma."},
+          {"step": 3, "phase": "Evening", "title": "Cellular Turnover", "productName": "Retinal 0.1% Micro-Renewal Emulsion", "actives": ["Retinaldehyde", "Bakuchiol"], "instructions": "Accelerates dispersion of melanin deposits."}
+        ],
+        "diet": [
+          {"category": "Glutathione Precursors", "recommendation": "Sulfur-rich garlic, onions, cruciferous vegetables, and whey protein."},
+          {"category": "Vitamin C & E", "recommendation": "Kiwi, bell peppers, almonds for synergistic antioxidant recycling."}
+        ],
+        "ingredients": ["Tranexamic Acid 5%", "Azelaic Acid 15%", "Retinaldehyde", "Iron Oxides", "Licorice Root Glabridin"],
+        "avoid_ingredients": ["Hydroquinone without clinical supervision", "Aggressive At-Home Chemical Peels"],
+        "when_to_see_doctor": [
+          "Rule out dysplastic nevi or cutaneous melanoma via dermoscopy.",
+          "Discussion of prescription compounding (e.g. modified Kligman formula).",
+          "Clinical candidacy for in-office Picosecond laser or medical chemical peels."
+        ]
+      }
+    }
+  },
+  "fungal": {
+    "condition_name": "Superficial Fungal / Tinea Pattern",
+    "display_title": "Antimicrobial & Mycological Balance",
+    "default_severity": "Moderate",
+    "default_severity_level": 2,
+    "detected_concerns": ["Annular Erythematous Borders", "Peripheral Fine Scaling", "Moisture Retention Sensitivity"],
+    "key_observation": "Overgrowth facilitated by localized humidity, heat, and lipid-rich topical formulations.",
+    "summary": "Visual signatures display demarcated circular or oval contours with peripheral scaling, consistent with Malassezia or dermatophyte colonization.",
+    "severities": {
+      "Mild": {
+        "severity_level": 1,
+        "routine": [
+          {"step": 1, "phase": "Morning & Evening", "title": "Antifungal Wash", "productName": "Zinc Pyrithione 1% Therapeutic Cleanser", "actives": ["Zinc Pyrithione", "Tea Tree Extract"], "instructions": "Leave lather on skin for 2 minutes before rinsing."},
+          {"step": 2, "phase": "Daytime", "title": "Fungal-Safe Hydration", "productName": "100% Pure Squalane Moisture Fluid", "actives": ["Pure Hemisqualane"], "instructions": "Avoid heavy plant oils that feed Malassezia species."},
+          {"step": 3, "phase": "Morning", "title": "Matte Mineral Screen", "productName": "Oil-Free Lightweight SPF 50", "actives": ["Zinc Oxide", "Silica"], "instructions": "Keeps skin matte and aerated."}
+        ],
+        "diet": [
+          {"category": "Sugar Moderation", "recommendation": "Reduce refined simple sugars and yeasts that fuel fungal proliferations."},
+          {"category": "Antimicrobial Foods", "recommendation": "Fresh crushed garlic (allicin), oregano, and unsweetened coconut water."}
+        ],
+        "ingredients": ["Ketoconazole 1-2%", "Zinc Pyrithione", "Climbazole", "Piroctone Olamine", "Pure Squalane (C15)"],
+        "avoid_ingredients": ["Heavy Esters / Polysorbates", "Fatty Acids (Palmitic, Stearic, Oleic)", "Fermented Galactomyces (feeds Malassezia)"],
+        "when_to_see_doctor": [
+          "If condition spreads or fails to resolve within 10 days.",
+          "Severe itching accompanied by skin weeping or pustules."
+        ]
+      },
+      "Moderate": {
+        "severity_level": 2,
+        "routine": [
+          {"step": 1, "phase": "Morning & Evening", "title": "Targeted Antifungal Topical", "productName": "Ketoconazole 2% Antimicrobial Emulsion", "actives": ["Ketoconazole 2%"], "instructions": "Apply thin layer to affected zone and 2cm beyond margins."},
+          {"step": 2, "phase": "Environment", "title": "Dryness & Ventilation", "productName": "Microclimate Ventilation Protocol", "actives": ["Moisture Control"], "instructions": "Keep skin cool, ventilated, and change athletic gear immediately."}
+        ],
+        "diet": [
+          {"category": "Gut Mycobiome", "recommendation": "L. rhamnosus and S. boulardii probiotics to maintain microflora equilibrium."}
+        ],
+        "ingredients": ["Ketoconazole 2%", "Terbinafine HCl", "Ciclopirox Olamine"],
+        "avoid_ingredients": ["All Plant Oils except MCT / Squalane", "Occlusive Petrolatum Wraps"],
+        "when_to_see_doctor": [
+          "Mandatory clinical consultation if involving nails, scalp, or widespread body surfaces.",
+          "Need for oral systemic antifungal therapy (e.g. Fluconazole/Itraconazole).",
+          "Immunocompromised patients must be evaluated immediately."
+        ]
+      }
+    }
+  },
+  "healthy": {
+    "condition_name": "Balanced & Healthy Epidermis",
+    "display_title": "Proactive Barrier Preservation",
+    "default_severity": "Optimal",
+    "default_severity_level": 1,
+    "detected_concerns": ["Optimal Stratum Corneum Hydration", "Minimal Follicular Occlusion", "Balanced Sebum Production"],
+    "key_observation": "Optimal barrier function with well-maintained moisture retention and minimal phototoxic stress.",
+    "summary": "Dermal image mapping demonstrates homogeneous stratum corneum texture, minimal vascular inflammation, and well-regulated lipid distribution.",
+    "severities": {
+      "Optimal": {
+        "severity_level": 1,
+        "routine": [
+          {"step": 1, "phase": "Morning & Evening", "title": "Gentle Cleanser", "productName": "Balanced pH 5.5 Hydrating Cleanser", "actives": ["Hyaluronic Acid", "Ceramides"], "instructions": "Maintains physiological acid mantle."},
+          {"step": 2, "phase": "Morning", "title": "Antioxidant Protection", "productName": "Vitamin C 15% + Ferulic Acid Serum", "actives": ["L-Ascorbic Acid", "Ferulic Acid", "Vitamin E"], "instructions": "Neutralizes environmental free radicals."},
+          {"step": 3, "phase": "Morning", "title": "Daily UV Shield", "productName": "Broad Spectrum Invisible Fluid SPF 50+", "actives": ["UVA/UVB Filters", "Niacinamide"], "instructions": "Protects against premature photo-aging."},
+          {"step": 4, "phase": "Evening", "title": "Cellular Regeneration", "productName": "Barrier Ceramide Night Cream", "actives": ["3 Essential Ceramides", "Peptide Complex"], "instructions": "Locks in hydration during overnight circadian repair."}
+        ],
+        "diet": [
+          {"category": "Long-Term Radiance", "recommendation": "Rainbow plant diet with diverse polyphenols, colorful bell peppers, and avocado."},
+          {"category": "Hydration", "recommendation": "Drink 2 to 3 liters of water or herbal teas daily."}
+        ],
+        "ingredients": ["Vitamin C (L-Ascorbic Acid)", "Hyaluronic Acid", "Niacinamide", "Ceramides", "Broad-Spectrum SPF"],
+        "avoid_ingredients": ["Harsh Over-Exfoliation", "Smoking / Excessive Alcohol", "Unprotected Sun Exposure"],
+        "when_to_see_doctor": [
+          "Annual proactive full-body skin examination with a dermatologist.",
+          "Any new or changing mole following ABCDE criteria."
+        ]
+      }
+    }
+  },
+  "other": {
+    "condition_name": "Out-of-Distribution / Non-Dermal Sample",
+    "display_title": "Inconclusive Dermal Screening",
+    "default_severity": "Inconclusive",
+    "default_severity_level": 0,
+    "detected_concerns": ["Uncertain Optical Characteristics", "Possible Non-Skin or Artifact Image", "Low Neural Confidence"],
+    "key_observation": "The image features do not closely match typical dermatological training signatures.",
+    "summary": "The AI model encountered visual patterns that fall outside confident diagnostic thresholds. This can happen with non-skin objects, severe glare, or ambiguous dermal presentations.",
+    "severities": {
+      "Inconclusive": {
+        "severity_level": 0,
+        "routine": [
+          {"step": 1, "phase": "Immediate Next Step", "title": "Retake Photo in Natural Light", "productName": "Camera Retake Protocol", "actives": ["Clean Lens", "Soft Daylight"], "instructions": "Wipe camera lens, ensure soft direct lighting, and frame facial skin clearly."}
+        ],
+        "diet": [],
+        "ingredients": ["Gentle Moisturizer", "Broad-Spectrum SPF 50"],
+        "avoid_ingredients": ["Self-medicating with unprescribed strong topical steroids or acids"],
+        "when_to_see_doctor": [
+          "RECOMMENDED: Because this automated screening is inconclusive, consult a dermatologist for an in-person visual examination.",
+          "If any spot is bleeding, rapidly growing, painful, or changing color."
+        ]
+      }
+    }
+  }
+}

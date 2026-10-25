@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "acne",
+    "eczema",
+    "pigmentation",
+    "fungal",
+    "healthy",
+    "other"
+  ],
+  "display_names": {
+    "acne": "Acne Vulgaris",
+    "eczema": "Atopic Dermatitis / Eczema",
+    "pigmentation": "Hyperpigmentation & Melasma",
+    "fungal": "Superficial Fungal / Tinea Pattern",
+    "healthy": "Balanced & Healthy Epidermis",
+    "other": "Out-of-Distribution / Non-Skin / Fallback"
+  }
+}

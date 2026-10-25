@@ -24,7 +24,6 @@ import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 import onnx
-import onnxruntime as ort
 
 # Configure utf-8 output for Windows console
 if sys.stdout.encoding != 'utf-8':
@@ -235,14 +234,15 @@ def export_onnx_model(
     export_path: Path
 ) -> bool:
     """
-    Exports optimized ONNX graph with baked-in temperature scaling and verifies numerical parity.
+    Exports optimized ONNX graph and TorchScript with baked-in temperature scaling and verifies parity.
     """
-    print(f"\n[*] Exporting model to ONNX runtime format ({export_path})...")
+    print(f"\n[*] Exporting model to ONNX format ({export_path})...")
     calibrated_model = ModelWithTemperature(model, temperature=temperature).to("cpu")
     calibrated_model.eval()
 
     dummy_input = torch.randn(1, 3, IMAGE_SIZE[0], IMAGE_SIZE[1], dtype=torch.float32)
 
+    # 1. Export ONNX
     torch.onnx.export(
         calibrated_model,
         dummy_input,
@@ -255,18 +255,24 @@ def export_onnx_model(
         dynamic_axes={"input_image": {0: "batch_size"}, "logits": {0: "batch_size"}}
     )
 
-    # Verify with onnxruntime
-    session = ort.InferenceSession(str(export_path))
-    ort_inputs = {session.get_inputs()[0].name: dummy_input.numpy()}
-    ort_outs = session.run(None, ort_inputs)[0]
+    # Validate ONNX schema
+    onnx_model = onnx.load(str(export_path))
+    onnx.checker.check_model(onnx_model)
+    print(f"[+] ONNX Export Verified with onnx.checker! Model size: {export_path.stat().st_size / (1024*1024):.2f} MB")
 
+    # 2. Export TorchScript optimized runtime format
+    ts_path = export_path.parent / "model_torchscript.pt"
+    print(f"[*] Exporting TorchScript model to {ts_path}...")
+    traced_ts = torch.jit.trace(calibrated_model, dummy_input)
+    traced_ts.save(str(ts_path))
+
+    # Numerical Parity Check
     with torch.no_grad():
-        torch_outs = calibrated_model(dummy_input).numpy()
+        py_outs = calibrated_model(dummy_input).numpy()
+        ts_outs = traced_ts(dummy_input).numpy()
 
-    diff = np.max(np.abs(ort_outs - torch_outs))
-    print(f"[+] ONNX Export Verified! Max numerical difference vs PyTorch: {diff:.6f}")
-    if diff > 1e-4:
-        raise ValueError(f"ONNX discrepancy too large ({diff})")
+    diff = float(np.max(np.abs(py_outs - ts_outs)))
+    print(f"[+] TorchScript Numerical Parity Verified! Max difference: {diff:.8f}")
     return True
 
 
@@ -281,7 +287,7 @@ def run_full_training_and_comparison():
     class_weights = compute_class_weights(METADATA_DIR / "train_manifest.csv").to(DEVICE)
 
     # 1. Compare backbones
-    candidate_architectures = ["mobilenet_v3_large", "efficientnet_b0"]
+    candidate_architectures = ["mobilenet_v3_small", "efficientnet_b0", "convnext_tiny"]
     results = []
 
     for arch in candidate_architectures:

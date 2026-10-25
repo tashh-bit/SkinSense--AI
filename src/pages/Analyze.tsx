@@ -122,7 +122,17 @@ export const Analyze: React.FC = () => {
 
     try {
       const result = await sendPredictionRequest(selectedImage);
-      
+
+      if (result.status === 'low_quality') {
+        if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
+        setStep('preview');
+        setAnalysisError(
+          result.quality?.guidance ||
+          'Photo quality is insufficient (blurry or extreme lighting). Please steady your camera and retake in soft daylight.'
+        );
+        return;
+      }
+
       setTimeout(() => {
         if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
         saveNewAnalysis(result);
@@ -131,6 +141,7 @@ export const Analyze: React.FC = () => {
     } catch (err) {
       console.error('Analysis execution failed:', err);
       if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
+      setStep('preview');
       setAnalysisError('Unable to complete optical telemetry. Please try again with a clearer photo.');
     }
   };
@@ -341,6 +352,24 @@ export const Analyze: React.FC = () => {
                 Ensure your full facial contours and natural cheek planes are visible.
               </p>
             </div>
+
+            {analysisError && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 rounded-2xl bg-[#85341E]/10 border border-[#85341E]/30 text-left flex items-start gap-3"
+              >
+                <AlertCircle className="w-5 h-5 text-[#85341E] shrink-0 mt-0.5" />
+                <div className="space-y-1 text-xs">
+                  <span className="font-semibold text-[#85341E] block font-sans">
+                    Optical Quality Gate Warning
+                  </span>
+                  <p className="text-[#554A42] leading-relaxed">
+                    {analysisError}
+                  </p>
+                </div>
+              </motion.div>
+            )}
 
             <GlassCard variant="glass" className="p-4 sm:p-6 rounded-[2.5rem]">
               <motion.div

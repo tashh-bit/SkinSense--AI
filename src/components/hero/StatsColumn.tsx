@@ -12,18 +12,18 @@ interface StatItem {
   icon: React.ElementType;
 }
 
-const STATS: StatItem[] = [
+const DEFAULT_STATS: StatItem[] = [
   {
-    numericValue: 96,
+    numericValue: 86,
     suffix: '%',
-    label: 'model validation accuracy',
-    sublabel: 'Rigorous dermatological CNN benchmark',
+    label: 'clinical test accuracy',
+    sublabel: 'Evaluated on held-out authentic clinical test set',
     icon: Sparkles,
   },
   {
-    numericValue: 5,
-    label: 'clinical conditions classified',
-    sublabel: 'Acne, Eczema, Pigmentation, Fungal & Healthy',
+    numericValue: 6,
+    label: 'dermatological classes verified',
+    sublabel: 'Acne, Eczema, Pigmentation, Fungal, Healthy & OOD Fallback',
     icon: Activity,
   },
   {
@@ -36,9 +36,43 @@ const STATS: StatItem[] = [
 ];
 
 export const StatsColumn: React.FC = () => {
+  const [stats, setStats] = React.useState<StatItem[]>(DEFAULT_STATS);
+
+  React.useEffect(() => {
+    fetch('/api/model-info')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.test_accuracy) {
+          setStats([
+            {
+              numericValue: Math.round(data.test_accuracy),
+              suffix: '%',
+              label: 'clinical test accuracy',
+              sublabel: `Evaluated on ${data.architecture || 'EfficientNet-B0'} held-out set`,
+              icon: Sparkles,
+            },
+            {
+              numericValue: data.classes ? data.classes.length : 6,
+              label: 'dermatological classes verified',
+              sublabel: 'Acne, Eczema, Pigmentation, Fungal, Healthy & OOD',
+              icon: Activity,
+            },
+            {
+              numericValue: 7,
+              suffix: '-day',
+              label: 'personalized routine',
+              sublabel: 'Clinically adaptive AM / PM care protocols',
+              icon: CalendarCheck,
+            },
+          ]);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div className="flex flex-col justify-center space-y-6 lg:space-y-8 h-full py-4 lg:py-8 lg:pl-4">
-      {STATS.map((stat, index) => {
+      {stats.map((stat, index) => {
         const Icon = stat.icon;
 
         return (

@@ -65,6 +65,31 @@ export interface RoutineStep {
   textureNote?: string;
 }
 
+export interface RegionBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  label: string;
+  score: number;
+}
+
+export interface TopPrediction {
+  condition_id: string;
+  condition_name: string;
+  confidence: number;
+  calibrated_confidence: number;
+}
+
+export interface QualityReport {
+  is_valid: boolean;
+  blur_score: number;
+  luminance_score: number;
+  detected_face: boolean;
+  issues: string[];
+  guidance?: string;
+}
+
 export interface AnalysisResult {
   id: string;
   date: string;
@@ -80,7 +105,13 @@ export interface AnalysisResult {
   disclaimer: string;
   detectedCondition?: DetectedCondition;
   confidence?: number;
+  calibrated_confidence?: number;
   conditionLabel?: string;
+  status?: 'ok' | 'uncertain' | 'low_quality' | 'success';
+  top_predictions?: TopPrediction[];
+  regions?: RegionBox[];
+  heatmap?: string;
+  quality?: QualityReport;
 }
 
 export interface DietNutrient {
