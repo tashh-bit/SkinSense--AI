@@ -28,19 +28,29 @@ class SkinInferenceEngine:
         self.device = DEVICE
         self.classes = CLASSES
 
-        # Prefer primary production MobileNetV3-Small checkpoint
+        # Look for champion v2 model first
         if checkpoint_path is None:
-            mb_ckpt = CHECKPOINTS_DIR / "mobilenet_v3_small_best.pt"
-            if mb_ckpt.exists():
-                checkpoint_path = mb_ckpt
+            v2_ckpt = Path("models/skinsense_v2/best_model.pt")
+            if v2_ckpt.exists():
+                checkpoint_path = v2_ckpt
             else:
-                available_ckpts = list(CHECKPOINTS_DIR.glob("*.pt"))
-                checkpoint_path = available_ckpts[0] if available_ckpts else None
+                mb_ckpt = CHECKPOINTS_DIR / "mobilenet_v3_small_best.pt"
+                if mb_ckpt.exists():
+                    checkpoint_path = mb_ckpt
+                else:
+                    available_ckpts = list(CHECKPOINTS_DIR.glob("*.pt"))
+                    checkpoint_path = available_ckpts[0] if available_ckpts else None
+
+        if checkpoint_path is None or not checkpoint_path.exists():
+            raise FileNotFoundError(
+                f"CRITICAL ERROR: Trained model weights file not found! Looked for models/skinsense_v2/best_model.pt. "
+                "Silent random-weight initialization is strictly forbidden."
+            )
 
         self.checkpoint_path = checkpoint_path
         self.model = None
         self.explainer = None
-        self.architecture = "mobilenet_v3_small"
+        self.architecture = "efficientnet_b0"
         self._load_model()
 
         # Deterministic inference transform
@@ -52,17 +62,21 @@ class SkinInferenceEngine:
 
     def _load_model(self):
         """Loads model weights from checkpoint."""
-        if self.checkpoint_path and self.checkpoint_path.exists():
-            print(f"[*] Loading SkinSense model checkpoint from {self.checkpoint_path}...")
-            ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=False)
-            self.architecture = ckpt.get("architecture", "mobilenet_v3_small")
-            if "classes" in ckpt:
-                self.classes = ckpt["classes"]
-            self.model = get_model(architecture=self.architecture, num_classes=len(self.classes), pretrained=False)
-            self.model.load_state_dict(ckpt["model_state_dict"])
-            self.model.to(self.device)
-            self.model.eval()
-            print(f"[+] Model '{self.architecture}' loaded successfully into evaluation mode on {self.device}.")
+        file_size_mb = self.checkpoint_path.stat().st_size / (1024 * 1024)
+        print(f"[*] Loading SkinSense model checkpoint from {self.checkpoint_path} ({file_size_mb:.2f} MB)...")
+        ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=False)
+        self.architecture = ckpt.get("architecture", "efficientnet_b0")
+        if "classes" in ckpt:
+            self.classes = ckpt["classes"]
+        self.model = get_model(architecture=self.architecture, num_classes=len(self.classes), pretrained=False)
+        self.model.load_state_dict(ckpt["model_state_dict"])
+        self.model.to(self.device)
+        self.model.eval()
+        print(f"[+] Model Path:  {self.checkpoint_path}")
+        print(f"[+] File Size:   {file_size_mb:.2f} MB")
+        print(f"[+] Arch:        '{self.architecture}'")
+        print(f"[+] Class List:  {self.classes}")
+        print(f"[+] Class Order: {', '.join(f'{i}:{c}' for i, c in enumerate(self.classes))}")
 
         # Initialize Grad-CAM Explainer
         try:

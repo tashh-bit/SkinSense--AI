@@ -1,302 +1,130 @@
 [
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_00.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 88.2,
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\fungal\\fungal_P_FUN_011_01.jpg",
+    "true_class": "fungal",
+    "predicted_class": "eczema",
+    "confidence": 54.71,
     "probabilities": {
-      "acne": 0.0465,
-      "eczema": 0.0179,
-      "pigmentation": 0.0129,
-      "fungal": 0.0408,
-      "healthy": 0.8819
+      "acne": 0.2314,
+      "eczema": 0.5471,
+      "pigmentation": 0.1165,
+      "fungal": 0.0443,
+      "healthy": 0.0382,
+      "other": 0.0226
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'fungal' predicted as 'eczema'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_01.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 98.3,
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\fungal\\fungal_P_FUN_011_00.jpg",
+    "true_class": "fungal",
+    "predicted_class": "eczema",
+    "confidence": 49.88,
     "probabilities": {
-      "acne": 0.0027,
-      "eczema": 0.0068,
-      "pigmentation": 0.0014,
-      "fungal": 0.0061,
-      "healthy": 0.983
+      "acne": 0.2685,
+      "eczema": 0.4988,
+      "pigmentation": 0.119,
+      "fungal": 0.0455,
+      "healthy": 0.0453,
+      "other": 0.0229
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'fungal' predicted as 'eczema'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_02.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 94.0,
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\healthy\\healthy_P_FACE_02_08.jpg",
+    "true_class": "healthy",
+    "predicted_class": "eczema",
+    "confidence": 46.71,
     "probabilities": {
-      "acne": 0.0067,
-      "eczema": 0.0334,
-      "pigmentation": 0.0073,
-      "fungal": 0.0124,
-      "healthy": 0.9402
+      "acne": 0.1793,
+      "eczema": 0.4671,
+      "pigmentation": 0.0658,
+      "fungal": 0.0208,
+      "healthy": 0.2461,
+      "other": 0.0209
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'healthy' predicted as 'eczema'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_03.jpg",
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_010_01.jpg",
     "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 97.3,
+    "predicted_class": "pigmentation",
+    "confidence": 45.75,
     "probabilities": {
-      "acne": 0.0061,
-      "eczema": 0.0064,
-      "pigmentation": 0.0029,
-      "fungal": 0.0119,
-      "healthy": 0.9727
+      "acne": 0.1217,
+      "eczema": 0.2844,
+      "pigmentation": 0.4575,
+      "fungal": 0.0422,
+      "healthy": 0.0606,
+      "other": 0.0337
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'acne' predicted as 'pigmentation'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_04.jpg",
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_010_03.jpg",
     "true_class": "acne",
     "predicted_class": "healthy",
-    "confidence": 96.7,
+    "confidence": 40.07,
     "probabilities": {
-      "acne": 0.0047,
-      "eczema": 0.0086,
-      "pigmentation": 0.0027,
-      "fungal": 0.0166,
-      "healthy": 0.9674
+      "acne": 0.109,
+      "eczema": 0.1816,
+      "pigmentation": 0.1257,
+      "fungal": 0.0612,
+      "healthy": 0.4007,
+      "other": 0.1218
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'acne' predicted as 'healthy'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_05.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 96.5,
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\healthy\\healthy_P_FACE_02_02.jpg",
+    "true_class": "healthy",
+    "predicted_class": "pigmentation",
+    "confidence": 33.55,
     "probabilities": {
-      "acne": 0.0074,
-      "eczema": 0.0104,
-      "pigmentation": 0.003,
-      "fungal": 0.0144,
-      "healthy": 0.9647
+      "acne": 0.1855,
+      "eczema": 0.3178,
+      "pigmentation": 0.3355,
+      "fungal": 0.0219,
+      "healthy": 0.1029,
+      "other": 0.0364
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'healthy' predicted as 'pigmentation'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_06.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 89.0,
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\healthy\\healthy_P_FACE_02_05.jpg",
+    "true_class": "healthy",
+    "predicted_class": "eczema",
+    "confidence": 32.29,
     "probabilities": {
-      "acne": 0.0111,
-      "eczema": 0.0285,
-      "pigmentation": 0.0252,
-      "fungal": 0.0452,
-      "healthy": 0.89
+      "acne": 0.2238,
+      "eczema": 0.3229,
+      "pigmentation": 0.0837,
+      "fungal": 0.0365,
+      "healthy": 0.2921,
+      "other": 0.041
     },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
+    "failure_reason": "Misclassification: true 'healthy' predicted as 'eczema'"
   },
   {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_008_07.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 97.6,
-    "probabilities": {
-      "acne": 0.004,
-      "eczema": 0.007,
-      "pigmentation": 0.002,
-      "fungal": 0.0105,
-      "healthy": 0.9765
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_00.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 95.8,
-    "probabilities": {
-      "acne": 0.019,
-      "eczema": 0.0091,
-      "pigmentation": 0.0059,
-      "fungal": 0.0075,
-      "healthy": 0.9584
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_01.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 98.3,
-    "probabilities": {
-      "acne": 0.0029,
-      "eczema": 0.0063,
-      "pigmentation": 0.0024,
-      "fungal": 0.0057,
-      "healthy": 0.9828
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_02.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 94.1,
-    "probabilities": {
-      "acne": 0.015,
-      "eczema": 0.0238,
-      "pigmentation": 0.0039,
-      "fungal": 0.0163,
-      "healthy": 0.9411
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_03.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 96.6,
-    "probabilities": {
-      "acne": 0.0098,
-      "eczema": 0.0079,
-      "pigmentation": 0.006,
-      "fungal": 0.0103,
-      "healthy": 0.966
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_04.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 98.7,
-    "probabilities": {
-      "acne": 0.0027,
-      "eczema": 0.005,
-      "pigmentation": 0.0012,
-      "fungal": 0.0042,
-      "healthy": 0.9868
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_05.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 98.9,
-    "probabilities": {
-      "acne": 0.0027,
-      "eczema": 0.0044,
-      "pigmentation": 0.0011,
-      "fungal": 0.0027,
-      "healthy": 0.9891
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\acne\\acne_P_ACN_009_06.jpg",
-    "true_class": "acne",
-    "predicted_class": "healthy",
-    "confidence": 97.2,
-    "probabilities": {
-      "acne": 0.007,
-      "eczema": 0.0131,
-      "pigmentation": 0.0026,
-      "fungal": 0.0049,
-      "healthy": 0.9725
-    },
-    "failure_reason": "Misclassified synthetic pattern (acne confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_00.jpg",
+    "source": "Untouched Test Set",
+    "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_009_05.jpg",
     "true_class": "eczema",
-    "predicted_class": "healthy",
-    "confidence": 94.0,
+    "predicted_class": "acne",
+    "confidence": 25.94,
     "probabilities": {
-      "acne": 0.0072,
-      "eczema": 0.0194,
-      "pigmentation": 0.0049,
-      "fungal": 0.0285,
-      "healthy": 0.94
+      "acne": 0.2594,
+      "eczema": 0.184,
+      "pigmentation": 0.2474,
+      "fungal": 0.1885,
+      "healthy": 0.0695,
+      "other": 0.0512
     },
-    "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_01.jpg",
-    "true_class": "eczema",
-    "predicted_class": "healthy",
-    "confidence": 97.2,
-    "probabilities": {
-      "acne": 0.0042,
-      "eczema": 0.0077,
-      "pigmentation": 0.0034,
-      "fungal": 0.0129,
-      "healthy": 0.9718
-    },
-    "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_02.jpg",
-    "true_class": "eczema",
-    "predicted_class": "healthy",
-    "confidence": 95.3,
-    "probabilities": {
-      "acne": 0.0052,
-      "eczema": 0.0268,
-      "pigmentation": 0.0055,
-      "fungal": 0.0094,
-      "healthy": 0.953
-    },
-    "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_03.jpg",
-    "true_class": "eczema",
-    "predicted_class": "healthy",
-    "confidence": 84.0,
-    "probabilities": {
-      "acne": 0.017,
-      "eczema": 0.0356,
-      "pigmentation": 0.0719,
-      "fungal": 0.0353,
-      "healthy": 0.8403
-    },
-    "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
-  },
-  {
-    "source": "Synthetic Test Set",
-    "image_path": "data\\processed\\test\\eczema\\eczema_P_ECZ_002_04.jpg",
-    "true_class": "eczema",
-    "predicted_class": "healthy",
-    "confidence": 93.7,
-    "probabilities": {
-      "acne": 0.011,
-      "eczema": 0.015,
-      "pigmentation": 0.0108,
-      "fungal": 0.0258,
-      "healthy": 0.9373
-    },
-    "failure_reason": "Misclassified synthetic pattern (eczema confused for healthy)."
+    "failure_reason": "Misclassification: true 'eczema' predicted as 'acne'"
   }
 ]

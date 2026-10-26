@@ -1,0 +1,174 @@
+{
+  "status": "success",
+  "overfit_test": {
+    "test_name": "overfit_test",
+    "passed": true,
+    "target_accuracy": 0.9,
+    "final_accuracy": 0.96,
+    "final_loss": 0.1263,
+    "epochs": 30,
+    "subset_size": 50,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.6427599692344665,
+        "accuracy": 0.34
+      },
+      {
+        "epoch": 2,
+        "loss": 1.2925272369384766,
+        "accuracy": 0.74
+      },
+      {
+        "epoch": 3,
+        "loss": 1.104155387878418,
+        "accuracy": 0.74
+      },
+      {
+        "epoch": 4,
+        "loss": 0.8417219686508178,
+        "accuracy": 0.92
+      },
+      {
+        "epoch": 5,
+        "loss": 0.733315794467926,
+        "accuracy": 0.88
+      },
+      {
+        "epoch": 6,
+        "loss": 0.6513951683044433,
+        "accuracy": 0.9
+      },
+      {
+        "epoch": 7,
+        "loss": 0.4557811236381531,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 8,
+        "loss": 0.40516076803207396,
+        "accuracy": 0.96
+      },
+      {
+        "epoch": 9,
+        "loss": 0.36698927998542785,
+        "accuracy": 0.96
+      },
+      {
+        "epoch": 10,
+        "loss": 0.46979384660720824,
+        "accuracy": 0.94
+      },
+      {
+        "epoch": 11,
+        "loss": 0.2290210771560669,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 12,
+        "loss": 0.2868454909324646,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 13,
+        "loss": 0.44598928451538083,
+        "accuracy": 0.96
+      },
+      {
+        "epoch": 14,
+        "loss": 0.2196461248397827,
+        "accuracy": 1.0
+      },
+      {
+        "epoch": 15,
+        "loss": 0.2363330101966858,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 16,
+        "loss": 0.264486095905304,
+        "accuracy": 0.96
+      },
+      {
+        "epoch": 17,
+        "loss": 0.3677001953125,
+        "accuracy": 0.94
+      },
+      {
+        "epoch": 18,
+        "loss": 0.34398759841918947,
+        "accuracy": 0.92
+      },
+      {
+        "epoch": 19,
+        "loss": 0.20256858348846435,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 20,
+        "loss": 0.2994499492645264,
+        "accuracy": 0.92
+      },
+      {
+        "epoch": 21,
+        "loss": 0.15440991878509522,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 22,
+        "loss": 0.23618149042129516,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 23,
+        "loss": 0.1886797320842743,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 24,
+        "loss": 0.15624358117580414,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 25,
+        "loss": 0.13687363982200623,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 26,
+        "loss": 0.2009054398536682,
+        "accuracy": 0.94
+      },
+      {
+        "epoch": 27,
+        "loss": 0.09460947036743164,
+        "accuracy": 1.0
+      },
+      {
+        "epoch": 28,
+        "loss": 0.07098988473415374,
+        "accuracy": 1.0
+      },
+      {
+        "epoch": 29,
+        "loss": 0.09323584794998169,
+        "accuracy": 0.98
+      },
+      {
+        "epoch": 30,
+        "loss": 0.126274516582489,
+        "accuracy": 0.96
+      }
+    ]
+  },
+  "label_shuffle_test": {
+    "test_name": "label_shuffle_test",
+    "passed": true,
+    "chance_baseline": 0.1667,
+    "max_acceptable_val_accuracy": 0.3,
+    "final_val_accuracy": 0.2394,
+    "epochs": 12
+  },
+  "augmented_batch_grid": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\ml\\reports\\augmented_batch.png",
+  "all_passed": true
+}

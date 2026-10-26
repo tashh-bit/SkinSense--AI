@@ -1,0 +1,112 @@
+{
+  "fake_sources": [
+    {
+      "file": "src/components/camera/CameraCapture.tsx",
+      "lines": "286-292",
+      "type": "Math.random() live telemetry condition picker",
+      "snippet": "const pseudoScore = Math.floor(78 + Math.random() * 12); const chosen = conditions[Math.floor(Math.random() * conditions.length)];"
+    },
+    {
+      "file": "src/lib/analyzer.ts",
+      "lines": "350-380",
+      "type": "Hardcoded fallbackAnalysis() with fake score (82) and fake condition ('dryness')",
+      "snippet": "overallScore: 82, detectedCondition: 'dryness', confidence: 91"
+    },
+    {
+      "file": "src/lib/analyzer.ts",
+      "lines": "4-106",
+      "type": "Client-side canvas pixel heuristic fallback (color channel counting instead of neural model)",
+      "snippet": "if (redRatio > 0.44 && r > g * 1.15) rednessCount++;"
+    }
+  ],
+  "model_path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\models\\skinsense_v2\\best_model.pt",
+  "model_size_mb": 16.82,
+  "architecture": "efficientnet_b0",
+  "classes": [
+    "acne",
+    "eczema",
+    "pigmentation",
+    "fungal",
+    "healthy",
+    "other"
+  ],
+  "discrepancy_count": 0,
+  "classes_match": true,
+  "preprocessing_config": {
+    "version": "2.0.0",
+    "image_size": [
+      224,
+      224
+    ],
+    "color_space": "RGB",
+    "interpolation": "bicubic",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "quality_gates": {
+      "min_dimension": 100,
+      "max_dimension": 4096,
+      "min_luminance": 28.0,
+      "max_luminance": 235.0,
+      "min_laplacian_variance": 35.0,
+      "confidence_safety_threshold": 0.6,
+      "max_file_size_bytes": 10485760
+    },
+    "clahe": {
+      "enabled": true,
+      "clip_limit": 2.0,
+      "tile_grid_size": [
+        8,
+        8
+      ]
+    }
+  },
+  "class_counts": {
+    "acne": {
+      "train": 43,
+      "validation": 13,
+      "test": 14,
+      "total": 70
+    },
+    "eczema": {
+      "train": 45,
+      "validation": 16,
+      "test": 9,
+      "total": 70
+    },
+    "pigmentation": {
+      "train": 56,
+      "validation": 11,
+      "test": 3,
+      "total": 70
+    },
+    "fungal": {
+      "train": 47,
+      "validation": 14,
+      "test": 9,
+      "total": 70
+    },
+    "healthy": {
+      "train": 52,
+      "validation": 9,
+      "test": 9,
+      "total": 70
+    },
+    "other": {
+      "train": 50,
+      "validation": 8,
+      "test": 12,
+      "total": 70
+    }
+  },
+  "contact_sheet_path": "C:\\Users\\DELL\\Desktop\\antigravity_workspace\\skinsenseAI\\ml\\reports\\class_samples_contact_sheet.png"
+}

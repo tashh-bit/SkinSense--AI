@@ -5,7 +5,7 @@ import { useMotion } from '../motion/MotionProvider';
 import { ScanOverlay } from './ScanOverlay';
 import { StatsColumn } from './StatsColumn';
 import { Navbar } from '../navigation/Navbar';
-import { analyzeSkinImage } from '../../lib/analyzer';
+import { sendPredictionRequest } from '../../lib/analyzer';
 import { Sparkles, ArrowRight, Upload, CheckCircle2 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
@@ -34,12 +34,13 @@ export const Hero: React.FC = () => {
       if (event.target?.result) {
         const imageSrc = event.target.result as string;
         try {
-          const result = await analyzeSkinImage(imageSrc);
+          const result = await sendPredictionRequest(imageSrc);
           saveNewAnalysis(result);
           setIsProcessingDirectUpload(false);
           setCurrentPage('results');
-        } catch (err) {
+        } catch (err: any) {
           console.error('Direct scan error:', err);
+          alert(err.message || 'Clinical prediction backend unavailable. Please ensure the server is running on http://localhost:8000.');
           setIsProcessingDirectUpload(false);
           setCurrentPage('analyze');
         }

@@ -94,32 +94,43 @@ class ClinicalInferenceService:
                 elif eff_ckpt.exists():
                     checkpoint_path = eff_ckpt
 
-        if checkpoint_path and checkpoint_path.exists():
-            print(f"[*] Loading SkinSense inference model from {checkpoint_path}...")
-            ckpt = torch.load(checkpoint_path, map_location=self.device, weights_only=False)
-            self.architecture = ckpt.get("architecture", "mobilenet_v3_small")
-            if "classes" in ckpt:
-                self.classes = ckpt["classes"]
-            self.temperature = float(ckpt.get("temperature", 1.0))
+        if checkpoint_path is None or not checkpoint_path.exists():
+            raise FileNotFoundError(
+                f"CRITICAL ERROR: Trained weights file not found! Looked at: {MODELS_V2_DIR / 'best_model.pt'}. "
+                "Silent random-weight initialization is strictly forbidden. Server startup aborted."
+            )
 
-            base_model = get_model(architecture=self.architecture, num_classes=len(self.classes), pretrained=False)
-            base_model.load_state_dict(ckpt["model_state_dict"])
-            base_model.to(self.device)
-            base_model.eval()
+        file_size_mb = checkpoint_path.stat().st_size / (1024 * 1024)
+        print(f"[*] Loading SkinSense inference model from {checkpoint_path} ({file_size_mb:.2f} MB)...")
+        ckpt = torch.load(checkpoint_path, map_location=self.device, weights_only=False)
+        self.architecture = ckpt.get("architecture", "mobilenet_v3_small")
+        if "classes" in ckpt:
+            self.classes = ckpt["classes"]
+        self.temperature = float(ckpt.get("temperature", 1.0))
 
-            self.model = base_model
+        base_model = get_model(architecture=self.architecture, num_classes=len(self.classes), pretrained=False)
+        base_model.load_state_dict(ckpt["model_state_dict"])
+        base_model.to(self.device)
+        base_model.eval()
 
-            # Initialize Grad-CAM Explainer
-            try:
-                self.explainer = GradCAMExplainer(self.model)
-            except Exception as e:
-                print(f"[!] Warning: Grad-CAM initialization note: {e}")
-                self.explainer = None
+        self.model = base_model
 
-            # Perform Warm-Up Call
-            self.warmup()
-            self.is_ready = True
-            print(f"[+] SkinSense Engine initialized! Architecture: '{self.architecture}' | Classes: {len(self.classes)} | Temp: {self.temperature:.3f}")
+        # Initialize Grad-CAM Explainer
+        try:
+            self.explainer = GradCAMExplainer(self.model)
+        except Exception as e:
+            print(f"[!] Warning: Grad-CAM initialization note: {e}")
+            self.explainer = None
+
+        # Perform Warm-Up Call
+        self.warmup()
+        self.is_ready = True
+        print(f"[+] Model Path:  {checkpoint_path}")
+        print(f"[+] File Size:   {file_size_mb:.2f} MB")
+        print(f"[+] Arch:        '{self.architecture}'")
+        print(f"[+] Class List:  {self.classes}")
+        print(f"[+] Class Order: {', '.join(f'{i}:{c}' for i, c in enumerate(self.classes))}")
+        print(f"[+] Calibrated Temp (T): {self.temperature:.3f}")
 
     def warmup(self):
         """Executes dummy inference pass to prime Torch JIT and GPU/CPU caches."""

@@ -1,0 +1,170 @@
+[
+  {
+    "filename": "face-1.jpg",
+    "expected_condition": "healthy",
+    "capture_type": "Frontal smartphone selfie",
+    "fitzpatrick": "Fitzpatrick II",
+    "lighting": "Indoor natural"
+  },
+  {
+    "filename": "hero-face.jpg",
+    "expected_condition": "healthy",
+    "capture_type": "Studio portrait face",
+    "fitzpatrick": "Fitzpatrick III",
+    "lighting": "Even studio"
+  },
+  {
+    "filename": "skin-type-1.jpg",
+    "expected_condition": "healthy",
+    "capture_type": "Fair skin close-up portrait",
+    "fitzpatrick": "Fitzpatrick I",
+    "lighting": "Daylight"
+  },
+  {
+    "filename": "skin-type-2.jpg",
+    "expected_condition": "healthy",
+    "capture_type": "Medium olive skin portrait",
+    "fitzpatrick": "Fitzpatrick IV",
+    "lighting": "Warm ambient"
+  },
+  {
+    "filename": "skin-type-3.jpg",
+    "expected_condition": "healthy",
+    "capture_type": "Deep brown skin portrait",
+    "fitzpatrick": "Fitzpatrick VI",
+    "lighting": "Diffuse light"
+  },
+  {
+    "filename": "prod-1.png",
+    "expected_condition": "other",
+    "capture_type": "Serum dropper bottle",
+    "fitzpatrick": "N/A",
+    "lighting": "Packaging cutout"
+  },
+  {
+    "filename": "prod-5.png",
+    "expected_condition": "other",
+    "capture_type": "Sunscreen squeeze tube",
+    "fitzpatrick": "N/A",
+    "lighting": "Packaging cutout"
+  },
+  {
+    "filename": "prod-10.png",
+    "expected_condition": "other",
+    "capture_type": "Moisturizer pump bottle",
+    "fitzpatrick": "N/A",
+    "lighting": "Packaging cutout"
+  },
+  {
+    "filename": "prod-20.png",
+    "expected_condition": "other",
+    "capture_type": "Face wash tube",
+    "fitzpatrick": "N/A",
+    "lighting": "Packaging cutout"
+  },
+  {
+    "filename": "real_acne_01.jpg",
+    "expected_condition": "acne",
+    "capture_type": "Facial inflammatory papules / comedones",
+    "fitzpatrick": "Fitzpatrick II-III",
+    "lighting": "Mobile camera flash"
+  },
+  {
+    "filename": "real_acne_02.jpg",
+    "expected_condition": "acne",
+    "capture_type": "Facial inflammatory papules / comedones",
+    "fitzpatrick": "Fitzpatrick II-III",
+    "lighting": "Mobile camera flash"
+  },
+  {
+    "filename": "real_acne_03.jpg",
+    "expected_condition": "acne",
+    "capture_type": "Facial inflammatory papules / comedones",
+    "fitzpatrick": "Fitzpatrick II-III",
+    "lighting": "Mobile camera flash"
+  },
+  {
+    "filename": "real_acne_04.jpg",
+    "expected_condition": "acne",
+    "capture_type": "Facial inflammatory papules / comedones",
+    "fitzpatrick": "Fitzpatrick II-III",
+    "lighting": "Mobile camera flash"
+  },
+  {
+    "filename": "real_eczema_01.jpg",
+    "expected_condition": "eczema",
+    "capture_type": "Flexural erythema / barrier desquamation",
+    "fitzpatrick": "Fitzpatrick II-IV",
+    "lighting": "Indoor ambient"
+  },
+  {
+    "filename": "real_eczema_02.jpg",
+    "expected_condition": "eczema",
+    "capture_type": "Flexural erythema / barrier desquamation",
+    "fitzpatrick": "Fitzpatrick II-IV",
+    "lighting": "Indoor ambient"
+  },
+  {
+    "filename": "real_eczema_03.jpg",
+    "expected_condition": "eczema",
+    "capture_type": "Flexural erythema / barrier desquamation",
+    "fitzpatrick": "Fitzpatrick II-IV",
+    "lighting": "Indoor ambient"
+  },
+  {
+    "filename": "real_eczema_04.jpg",
+    "expected_condition": "eczema",
+    "capture_type": "Flexural erythema / barrier desquamation",
+    "fitzpatrick": "Fitzpatrick II-IV",
+    "lighting": "Indoor ambient"
+  },
+  {
+    "filename": "real_pigmentation_01.jpg",
+    "expected_condition": "pigmentation",
+    "capture_type": "Malar facial hyperpigmentation / solar lentigo",
+    "fitzpatrick": "Fitzpatrick IV-V",
+    "lighting": "Natural daylight"
+  },
+  {
+    "filename": "real_pigmentation_02.jpg",
+    "expected_condition": "pigmentation",
+    "capture_type": "Malar facial hyperpigmentation / solar lentigo",
+    "fitzpatrick": "Fitzpatrick IV-V",
+    "lighting": "Natural daylight"
+  },
+  {
+    "filename": "real_pigmentation_03.jpg",
+    "expected_condition": "pigmentation",
+    "capture_type": "Malar facial hyperpigmentation / solar lentigo",
+    "fitzpatrick": "Fitzpatrick IV-V",
+    "lighting": "Natural daylight"
+  },
+  {
+    "filename": "real_fungal_01.jpg",
+    "expected_condition": "fungal",
+    "capture_type": "Annular plaque with active scaling border",
+    "fitzpatrick": "Fitzpatrick III-IV",
+    "lighting": "Clinical illumination"
+  },
+  {
+    "filename": "real_fungal_02.jpg",
+    "expected_condition": "fungal",
+    "capture_type": "Annular plaque with active scaling border",
+    "fitzpatrick": "Fitzpatrick III-IV",
+    "lighting": "Clinical illumination"
+  },
+  {
+    "filename": "real_fungal_03.jpg",
+    "expected_condition": "fungal",
+    "capture_type": "Annular plaque with active scaling border",
+    "fitzpatrick": "Fitzpatrick III-IV",
+    "lighting": "Clinical illumination"
+  },
+  {
+    "filename": "real_fungal_04.jpg",
+    "expected_condition": "fungal",
+    "capture_type": "Annular plaque with active scaling border",
+    "fitzpatrick": "Fitzpatrick III-IV",
+    "lighting": "Clinical illumination"
+  }
+]

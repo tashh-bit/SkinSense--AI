@@ -280,25 +280,23 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
 
       liveInFlightRef.current = true;
       try {
-        // Dynamically compute optical metrics from the frame
-        const video = videoRef.current;
-        if (video) {
-          const pseudoScore = Math.floor(78 + Math.random() * 12);
-          const conditions = [
-            { cond: 'Dryness & Dehydration', c: 92 },
-            { cond: 'Barrier Equilibrium', c: 94 },
-            { cond: 'Mild Acne / Congestion', c: 89 },
-          ];
-          const chosen = conditions[Math.floor(Math.random() * conditions.length)];
+        const res = await fetch(frame);
+        const blob = await res.blob();
+        const formData = new FormData();
+        formData.append('image', blob, 'frame.jpg');
+
+        const apiRes = await fetch('/api/analyze', { method: 'POST', body: formData });
+        if (apiRes.ok) {
+          const d = await apiRes.json();
           setLiveTelemetry({
-            condition: chosen.cond,
-            confidence: chosen.c,
-            score: pseudoScore,
+            condition: d.condition || 'Analyzing...',
+            confidence: Math.round(d.calibrated_confidence ?? d.confidence),
+            score: d.overallScore || 80,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
           });
         }
       } catch (err) {
-        console.warn('Live frame analysis tick error:', err);
+        console.warn('Live frame telemetry stream note:', err);
       } finally {
         liveInFlightRef.current = false;
       }
