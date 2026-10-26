@@ -1,0 +1,85 @@
+{
+  "model_version": "v2.0.0",
+  "champion_backbone": "efficientnet_b0",
+  "git_commit": "a33d618240a2118cc33555bd2f8ccf8a91e39e04",
+  "test_accuracy": 0.8571,
+  "test_macro_f1": 0.8376,
+  "test_macro_precision": 0.8411,
+  "test_macro_recall": 0.8651,
+  "test_calibrated_ece": 0.6227828647409166,
+  "per_class_metrics": {
+    "acne": {
+      "display_name": "Acne Vulgaris",
+      "support": 14,
+      "true_positives": 12,
+      "false_positives": 1,
+      "false_negatives": 2,
+      "true_negatives": 41,
+      "sensitivity_recall": 0.8571,
+      "specificity": 0.9762,
+      "precision": 0.9231,
+      "f1_score": 0.8889
+    },
+    "eczema": {
+      "display_name": "Atopic Dermatitis / Eczema",
+      "support": 9,
+      "true_positives": 8,
+      "false_positives": 4,
+      "false_negatives": 1,
+      "true_negatives": 43,
+      "sensitivity_recall": 0.8889,
+      "specificity": 0.9149,
+      "precision": 0.6667,
+      "f1_score": 0.7619
+    },
+    "pigmentation": {
+      "display_name": "Hyperpigmentation & Melasma",
+      "support": 3,
+      "true_positives": 3,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "true_negatives": 51,
+      "sensitivity_recall": 1.0,
+      "specificity": 0.9623,
+      "precision": 0.6,
+      "f1_score": 0.75
+    },
+    "fungal": {
+      "display_name": "Superficial Fungal / Tinea Pattern",
+      "support": 9,
+      "true_positives": 7,
+      "false_positives": 0,
+      "false_negatives": 2,
+      "true_negatives": 47,
+      "sensitivity_recall": 0.7778,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 0.875
+    },
+    "healthy": {
+      "display_name": "Balanced & Healthy Epidermis",
+      "support": 9,
+      "true_positives": 6,
+      "false_positives": 1,
+      "false_negatives": 3,
+      "true_negatives": 46,
+      "sensitivity_recall": 0.6667,
+      "specificity": 0.9787,
+      "precision": 0.8571,
+      "f1_score": 0.75
+    },
+    "other": {
+      "display_name": "Out-of-Distribution / Non-Skin / Fallback",
+      "support": 12,
+      "true_positives": 12,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 44,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "f1_score": 1.0
+    }
+  },
+  "trained_at": "20261025_133318"
+}
