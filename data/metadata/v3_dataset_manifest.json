@@ -1,0 +1,80 @@
+{
+  "version": "3.0.0",
+  "classes": [
+    "acne",
+    "eczema",
+    "pigmentation",
+    "fungal",
+    "psoriasis",
+    "rosacea",
+    "healthy",
+    "other"
+  ],
+  "class_to_idx": {
+    "acne": 0,
+    "eczema": 1,
+    "pigmentation": 2,
+    "fungal": 3,
+    "psoriasis": 4,
+    "rosacea": 5,
+    "healthy": 6,
+    "other": 7
+  },
+  "total_samples": 1979,
+  "split_counts": {
+    "train": 1230,
+    "validation": 478,
+    "test": 223,
+    "external_test": 48
+  },
+  "per_class_counts": {
+    "acne": {
+      "train": 223,
+      "validation": 50,
+      "test": 76,
+      "external_test": 8
+    },
+    "eczema": {
+      "train": 263,
+      "validation": 49,
+      "test": 24,
+      "external_test": 8
+    },
+    "pigmentation": {
+      "train": 236,
+      "validation": 81,
+      "test": 18,
+      "external_test": 8
+    },
+    "fungal": {
+      "train": 210,
+      "validation": 83,
+      "test": 48,
+      "external_test": 8
+    },
+    "psoriasis": {
+      "train": 141,
+      "validation": 14,
+      "test": 20,
+      "external_test": 8
+    },
+    "rosacea": {
+      "train": 100,
+      "validation": 18,
+      "test": 22,
+      "external_test": 8
+    },
+    "healthy": {
+      "train": 48,
+      "validation": 180,
+      "test": 12,
+      "external_test": 0
+    },
+    "other": {
+      "train": 9,
+      "validation": 3,
+      "test": 3,
+      "external_test": 0
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { EditorialButton } from '../components/ui/EditorialButton';
 import { MaskedReveal } from '../components/motion/MaskedReveal';
 import { MagneticPill } from '../components/motion/MagneticPill';
 import { AnimatedCounter } from '../components/motion/AnimatedCounter';
+import { MobileBackendConfig } from '../components/mobile/MobileBackendConfig';
 import {
   CheckCircle2,
   Droplets,
@@ -16,10 +17,23 @@ import {
   Clock,
   ArrowRight,
   Heart,
+  Camera,
+  LogOut,
+  User as UserIcon,
+  ShieldCheck,
 } from 'lucide-react';
 
 export const Skin: React.FC = () => {
-  const { currentAnalysis, analyses, habits, toggleHabit, setCurrentPage, navigateToScan } = useSkinSense();
+  const {
+    currentAnalysis,
+    analyses,
+    habits,
+    toggleHabit,
+    setCurrentPage,
+    navigateToScan,
+    user,
+    logout,
+  } = useSkinSense();
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning.' : hour < 18 ? 'Good afternoon.' : 'Good evening.';
@@ -28,6 +42,62 @@ export const Skin: React.FC = () => {
     <div className="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-12 bg-transparent overflow-hidden">
       <div className="max-w-5xl mx-auto space-y-12">
         
+        {/* User Profile Bar & Quick Scan Actions */}
+        {user && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="p-4 sm:p-5 rounded-3xl glass flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/80"
+          >
+            <div className="flex items-center gap-3.5">
+              {user.picture ? (
+                <img
+                  src={user.picture}
+                  alt={user.name}
+                  referrerPolicy="no-referrer"
+                  className="w-12 h-12 rounded-2xl object-cover border-2 border-white/90 shadow-sm"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-2xl bg-[#2A2420] text-[#FAF7F0] flex items-center justify-center font-serif text-lg font-bold shadow-sm">
+                  {user.name ? user.name[0].toUpperCase() : 'U'}
+                </div>
+              )}
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-serif text-lg font-medium text-[#2A2420]">
+                    {user.name}
+                  </h3>
+                  <Badge variant="sage" size="sm">
+                    Verified
+                  </Badge>
+                </div>
+                <p className="font-mono text-xs text-[#554A42]">
+                  {user.email}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 self-end sm:self-auto">
+              <EditorialButton
+                variant="primary"
+                size="sm"
+                onClick={() => setCurrentPage('analyze')}
+                className="gap-1.5 shadow-sm"
+              >
+                <Camera className="w-3.5 h-3.5" />
+                <span>New Skin Scan</span>
+              </EditorialButton>
+              <button
+                onClick={() => logout()}
+                title="Sign out"
+                className="p-2.5 rounded-2xl glass-sub hover:bg-white/60 text-[#554A42] hover:text-[#934029] transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
         {/* Personal Greeting Header */}
         <div className="space-y-4">
           <motion.div
@@ -74,7 +144,7 @@ export const Skin: React.FC = () => {
                 <MetricGauge
                   score={currentAnalysis.overallScore}
                   label="Current Skin Health Score"
-                  subtext={`Status: ${currentAnalysis.skinType} Balance`}
+                  subtext={currentAnalysis.scoreTier ? `Tier: ${currentAnalysis.scoreTier}` : `Status: ${currentAnalysis.skinType} Balance`}
                   size={170}
                   strokeWidth={9}
                 />
@@ -89,7 +159,7 @@ export const Skin: React.FC = () => {
                   <p className="font-sans text-xs sm:text-sm text-[#554A42] leading-relaxed">
                     Composite score of{' '}
                     <strong className="text-[#2A2420]">
-                      <AnimatedCounter value={currentAnalysis.overallScore} />
+                      <AnimatedCounter value={currentAnalysis.overallScore ?? 0} />
                       /100
                     </strong>. Your epidermal hydration ratio is progressing positively. Maintain targeted evening ceramide sealing to sustain stratum corneum moisture reserves.
                   </p>
@@ -342,6 +412,9 @@ export const Skin: React.FC = () => {
             ))}
           </div>
         </div>
+
+        {/* Mobile & Local Backend Configuration Accordion */}
+        <MobileBackendConfig />
 
       </div>
     </div>

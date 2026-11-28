@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { animate } from 'framer-motion';
 import transformationConfig from '../../data/transformation.json';
-import { Camera, UploadCloud, AlertCircle } from 'lucide-react';
+import { Camera, UploadCloud, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export interface SplitComparisonSliderProps {
   beforeImage?: string;
@@ -41,6 +41,8 @@ export const SplitComparisonSlider: React.FC<SplitComparisonSliderProps> = ({
   const [imageError, setImageError] = useState(false);
   const [customBefore, setCustomBefore] = useState<string | null>(null);
   const [customAfter, setCustomAfter] = useState<string | null>(null);
+  const [beforeReady, setBeforeReady] = useState(false);
+  const [afterReady, setAfterReady] = useState(false);
   const [hasAnimated, setHasAnimated] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -54,57 +56,51 @@ export const SplitComparisonSlider: React.FC<SplitComparisonSliderProps> = ({
   useEffect(() => {
     setImageError(false);
     setImagesLoaded(false);
+    setBeforeReady(false);
+    setAfterReady(false);
 
     let isMounted = true;
-    let loadedCount = 0;
+    let bOk = false;
+    let aOk = false;
 
     const img1 = new Image();
     const img2 = new Image();
 
-    const handleSuccess = () => {
-      loadedCount++;
-      if (loadedCount === 2 && isMounted) {
+    const updateStatus = () => {
+      if (!isMounted) return;
+      if (bOk && aOk) {
         setImagesLoaded(true);
         setImageError(false);
       }
     };
 
-    const handleFail = () => {
+    img1.onload = () => {
+      bOk = true;
+      if (isMounted) setBeforeReady(true);
+      updateStatus();
+    };
+    img1.onerror = () => {
+      bOk = false;
       if (isMounted) {
+        setBeforeReady(false);
+        setImageError(true);
+      }
+    };
+    img2.onload = () => {
+      aOk = true;
+      if (isMounted) setAfterReady(true);
+      updateStatus();
+    };
+    img2.onerror = () => {
+      aOk = false;
+      if (isMounted) {
+        setAfterReady(false);
         setImageError(true);
       }
     };
 
-    img1.onload = handleSuccess;
-    img1.onerror = handleFail;
-    img2.onload = handleSuccess;
-    img2.onerror = handleFail;
-
     img1.src = activeBefore;
     img2.src = activeAfter;
-
-    // Inject preload link tags if in browser
-    if (typeof document !== 'undefined') {
-      const link1 = document.createElement('link');
-      link1.rel = 'preload';
-      link1.as = 'image';
-      link1.href = activeBefore;
-      document.head.appendChild(link1);
-
-      const link2 = document.createElement('link');
-      link2.rel = 'preload';
-      link2.as = 'image';
-      link2.href = activeAfter;
-      document.head.appendChild(link2);
-
-      return () => {
-        isMounted = false;
-        try {
-          document.head.removeChild(link1);
-          document.head.removeChild(link2);
-        } catch {}
-      };
-    }
 
     return () => {
       isMounted = false;
@@ -156,6 +152,9 @@ export const SplitComparisonSlider: React.FC<SplitComparisonSliderProps> = ({
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (imageError) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('label, input, button')) return;
     setIsDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     handleMove(e.clientX);
@@ -198,9 +197,15 @@ export const SplitComparisonSlider: React.FC<SplitComparisonSliderProps> = ({
     const file = e.target.files?.[0];
     if (file) {
       const url = URL.createObjectURL(file);
-      if (type === 'before') setCustomBefore(url);
-      else setCustomAfter(url);
+      if (type === 'before') {
+        if (customBefore) URL.revokeObjectURL(customBefore);
+        setCustomBefore(url);
+      } else {
+        if (customAfter) URL.revokeObjectURL(customAfter);
+        setCustomAfter(url);
+      }
     }
+    e.target.value = '';
   };
 
   return (
@@ -218,7 +223,7 @@ export const SplitComparisonSlider: React.FC<SplitComparisonSliderProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`relative select-none overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-soft aspect-[4/5] cursor-ew-resize border border-white/80 bg-[#FAF7F0] focus:outline-none focus:ring-2 focus:ring-[#8C6D2B]/40 ${className}`}
+        className={`relative select-none overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] shadow-soft aspect-[4/5] ${imageError ? 'cursor-default' : 'cursor-ew-resize'} border border-white/80 bg-[#FAF7F0] focus:outline-none focus:ring-2 focus:ring-[#8C6D2B]/40 ${className}`}
       >
         {imageError ? (
           /* Clean Frosted Glass Placeholder when required files are not on disk */
@@ -244,34 +249,52 @@ export const SplitComparisonSlider: React.FC<SplitComparisonSliderProps> = ({
               <div className="space-y-1.5 font-mono text-[11px] text-[#2A2420]">
                 <div className="flex items-center justify-between p-1.5 rounded-lg bg-black/5">
                   <span className="truncate">/public/transformation/week01-before.jpg</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 font-sans font-medium">Week 01</span>
+                  {beforeReady ? (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 font-sans font-medium inline-flex items-center gap-1 shrink-0">
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                      Uploaded
+                    </span>
+                  ) : (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-800 font-sans font-medium shrink-0">Week 01</span>
+                  )}
                 </div>
                 <div className="flex items-center justify-between p-1.5 rounded-lg bg-black/5">
                   <span className="truncate">/public/transformation/week04-after.jpg</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-800 font-sans font-medium">Week 04</span>
+                  {afterReady ? (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-800 font-sans font-medium inline-flex items-center gap-1 shrink-0">
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                      Uploaded
+                    </span>
+                  ) : (
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-800 font-sans font-medium shrink-0">Week 04</span>
+                  )}
                 </div>
               </div>
             </div>
 
             {/* Quick interactive file load option */}
-            <div className="flex items-center gap-2 pt-1">
+            <div
+              className="flex items-center gap-2 pt-1"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => e.stopPropagation()}
+            >
               <label className="glass-btn text-xs px-3 py-1.5 cursor-pointer flex items-center gap-1.5 text-[#2A2420]">
                 <UploadCloud className="w-3.5 h-3.5 text-[#8C6D2B]" />
-                <span>Upload W01</span>
+                <span>{beforeReady ? 'Change W01' : 'Upload W01'}</span>
                 <input
                   type="file"
                   accept="image/*"
-                  className="hidden"
+                  className="sr-only"
                   onChange={(e) => handleFileUpload(e, 'before')}
                 />
               </label>
               <label className="glass-btn text-xs px-3 py-1.5 cursor-pointer flex items-center gap-1.5 text-[#2A2420]">
                 <UploadCloud className="w-3.5 h-3.5 text-[#8C6D2B]" />
-                <span>Upload W04</span>
+                <span>{afterReady ? 'Change W04' : 'Upload W04'}</span>
                 <input
                   type="file"
                   accept="image/*"
-                  className="hidden"
+                  className="sr-only"
                   onChange={(e) => handleFileUpload(e, 'after')}
                 />
               </label>

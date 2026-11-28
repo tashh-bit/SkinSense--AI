@@ -10,7 +10,7 @@ from fastapi import APIRouter, HTTPException
 from app.core.config import settings
 from app.services.inference_service import inference_service
 from app.schemas.analysis import HealthResponse, ModelInfoResponse
-from ml.config import CLASSES, CLASS_DISPLAY_NAMES, METADATA_DIR, MODELS_V2_DIR
+from ml.config import CLASSES, CLASS_DISPLAY_NAMES, METADATA_DIR, MODELS_V3_DIR, MODELS_V2_DIR
 
 router = APIRouter(prefix="", tags=["System Telemetry"])
 
@@ -40,9 +40,15 @@ def readiness_check():
 @router.get("/api/model-info")
 def get_model_info():
     """Returns active model version, test set metrics, calibration parameters, and git commit."""
-    metrics_file = MODELS_V2_DIR / "metrics.json"
-    temp_file = MODELS_V2_DIR / "temperature_scaling.json"
-    git_file = MODELS_V2_DIR / "git_commit.txt"
+    # Check v3 metrics first, fall back to v2
+    if (MODELS_V3_DIR / "metrics.json").exists():
+        metrics_file = MODELS_V3_DIR / "metrics.json"
+        temp_file = MODELS_V3_DIR / "temperature_scaling.json"
+        git_file = MODELS_V3_DIR / "git_commit.txt"
+    else:
+        metrics_file = MODELS_V2_DIR / "metrics.json"
+        temp_file = MODELS_V2_DIR / "temperature_scaling.json"
+        git_file = MODELS_V2_DIR / "git_commit.txt"
 
     metrics = {}
     if metrics_file.exists():
@@ -59,19 +65,37 @@ def get_model_info():
         with open(git_file, "r", encoding="utf-8") as f:
             git_hash = f.read().strip()
 
+    # Extract internal and external metrics
+    int_test = metrics.get("internal_test", {})
+    ext_test = metrics.get("external_test", {})
+
+    test_acc = int_test.get("accuracy", metrics.get("test_accuracy", 0.0))
+    test_f1 = int_test.get("macro_f1", metrics.get("test_macro_f1", 0.0))
+    test_p = int_test.get("macro_precision", metrics.get("test_macro_precision", 0.0))
+    test_r = int_test.get("macro_recall", metrics.get("test_macro_recall", 0.0))
+    ece_val = temp_data.get("calibrated_ece", temp_data.get("test_post_ece", 0.0))
+
     return {
         "version": metrics.get("model_version", inference_service.model_version),
         "architecture": metrics.get("champion_backbone", inference_service.architecture),
+        "deployment_format": metrics.get("deployment_format", "champion_single"),
         "classes": inference_service.classes,
         "class_display_names": CLASS_DISPLAY_NAMES,
         "git_commit": git_hash,
-        "test_accuracy": round(metrics.get("test_accuracy", 0.0) * 100.0, 2),
-        "test_macro_f1": round(metrics.get("test_macro_f1", 0.0) * 100.0, 2),
-        "test_macro_precision": round(metrics.get("test_macro_precision", 0.0) * 100.0, 2),
-        "test_macro_recall": round(metrics.get("test_macro_recall", 0.0) * 100.0, 2),
-        "test_calibrated_ece": round(temp_data.get("test_post_ece", 0.0) * 100.0, 2),
+        "manifest_sha256": metrics.get("manifest_sha256", "N/A"),
+        "test_accuracy": round(test_acc * 100.0, 2),
+        "test_macro_f1": round(test_f1 * 100.0, 2),
+        "test_macro_precision": round(test_p * 100.0, 2),
+        "test_macro_recall": round(test_r * 100.0, 2),
+        "internal_test_accuracy": round(test_acc * 100.0, 2),
+        "internal_test_macro_f1": round(test_f1 * 100.0, 2),
+        "external_test_benchmark": ext_test.get("dataset", "Google SCIN (Held-Out)"),
+        "external_test_accuracy": round(ext_test.get("accuracy", 0.0) * 100.0, 2),
+        "external_test_macro_f1": round(ext_test.get("macro_f1", 0.0) * 100.0, 2),
+        "test_calibrated_ece": round(ece_val * 100.0, 2),
         "optimal_temperature": round(temp_data.get("optimal_temperature", inference_service.temperature), 3),
-        "per_class_metrics": metrics.get("per_class_metrics", {}),
+        "fitzpatrick_fairness": int_test.get("fitzpatrick_performance", {}),
+        "per_class_metrics": int_test.get("per_class_metrics", metrics.get("per_class_metrics", {})),
         "trained_at": metrics.get("trained_at")
     }
 

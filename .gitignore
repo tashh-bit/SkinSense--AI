@@ -1,5 +1,57 @@
-# Logs
-logs
+# ==============================================================================
+# SkinSense AI — .gitignore (React / Vite / Python / FastAPI / PyTorch / Mobile)
+# ==============================================================================
+
+# --- Environment & Secrets (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+ngrok.yml
+
+# --- Local Runtime Databases & User Data ---
+data/users.json
+
+# --- Large Datasets & Archives (Too large for GitHub) ---
+data/raw/
+data/processed/
+*.zip
+*.tar.gz
+*.7z
+
+# --- Python / FastAPI / PyTorch ---
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Node / React / Vite ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,23 +59,23 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# --- Capacitor Mobile Build Artifacts ---
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/local.properties
+ios/App/Pods/
+ios/App/build/
 
-# Editor directories and files
+# --- Editors & OS ---
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-.venv/
-__pycache__/
-*.pyc
-data/processed/
-data/raw/

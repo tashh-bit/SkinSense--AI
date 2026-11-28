@@ -23,7 +23,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import settings
 from app.services.inference_service import inference_service
-from app.routers import analyze_router, health_router
+from app.routers import analyze_router, health_router, auth_router
 
 # Configure structured logging
 logging.basicConfig(
@@ -69,6 +69,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=r"^https?:\/\/.*$",
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
@@ -159,6 +160,7 @@ async def generic_exception_handler(request: Request, exc: Exception):
 # 4. Mount Routers
 app.include_router(analyze_router)
 app.include_router(health_router)
+app.include_router(auth_router)
 
 
 @app.get("/")

@@ -1,0 +1,189 @@
+{
+  "model_version": "v3.0.0",
+  "champion_backbone": "efficientnet_b0",
+  "deployment_format": "ensemble",
+  "git_commit": "a60b7753862de894356883a02c3dc04f440ad811",
+  "manifest_sha256": "1b69c17f0f1f40a41712ace8ca69347b05173bc65310f1cf228ee6789e57bb08",
+  "internal_test": {
+    "accuracy": 0.3962,
+    "macro_f1": 0.451,
+    "macro_precision": 0.442,
+    "macro_recall": 0.5356,
+    "per_class_metrics": {
+      "acne": {
+        "display_name": "Acne Vulgaris",
+        "support": 38,
+        "sensitivity_recall": 50.0,
+        "specificity": 79.34,
+        "precision": 43.18,
+        "f1_score": 46.34
+      },
+      "eczema": {
+        "display_name": "Atopic Dermatitis / Eczema",
+        "support": 14,
+        "sensitivity_recall": 57.14,
+        "specificity": 86.21,
+        "precision": 28.57,
+        "f1_score": 38.09
+      },
+      "pigmentation": {
+        "display_name": "Hyperpigmentation & Melasma",
+        "support": 40,
+        "sensitivity_recall": 7.5,
+        "specificity": 97.48,
+        "precision": 50.0,
+        "f1_score": 13.04
+      },
+      "fungal": {
+        "display_name": "Superficial Fungal / Tinea Pattern",
+        "support": 14,
+        "sensitivity_recall": 28.57,
+        "specificity": 91.72,
+        "precision": 25.0,
+        "f1_score": 26.67
+      },
+      "psoriasis": {
+        "display_name": "Psoriasis",
+        "support": 12,
+        "sensitivity_recall": 58.33,
+        "specificity": 89.8,
+        "precision": 31.82,
+        "f1_score": 41.18
+      },
+      "rosacea": {
+        "display_name": "Rosacea",
+        "support": 26,
+        "sensitivity_recall": 26.92,
+        "specificity": 89.47,
+        "precision": 33.33,
+        "f1_score": 29.78
+      },
+      "healthy": {
+        "display_name": "Balanced & Healthy Epidermis",
+        "support": 12,
+        "sensitivity_recall": 100.0,
+        "specificity": 95.92,
+        "precision": 66.67,
+        "f1_score": 80.0
+      },
+      "other": {
+        "display_name": "Out-of-Distribution / Non-Skin / Fallback",
+        "support": 3,
+        "sensitivity_recall": 100.0,
+        "specificity": 99.36,
+        "precision": 75.0,
+        "f1_score": 85.71
+      }
+    },
+    "fitzpatrick_performance": {
+      "Fitzpatrick I-II": {
+        "samples": 43,
+        "accuracy": 37.21,
+        "macro_f1": 22.93
+      },
+      "Fitzpatrick III-IV": {
+        "samples": 71,
+        "accuracy": 21.13,
+        "macro_f1": 15.49
+      },
+      "Fitzpatrick V-VI": {
+        "samples": 42,
+        "accuracy": 69.05,
+        "macro_f1": 62.64
+      }
+    }
+  },
+  "external_test": {
+    "dataset": "Google SCIN (Held-Out Clinical Benchmark)",
+    "accuracy": 0.4792,
+    "macro_f1": 0.4241,
+    "per_class_metrics": {
+      "acne": {
+        "display_name": "Acne Vulgaris",
+        "support": 8,
+        "sensitivity_recall": 75.0,
+        "specificity": 90.0,
+        "precision": 60.0,
+        "f1_score": 66.67
+      },
+      "eczema": {
+        "display_name": "Atopic Dermatitis / Eczema",
+        "support": 8,
+        "sensitivity_recall": 25.0,
+        "specificity": 80.0,
+        "precision": 20.0,
+        "f1_score": 22.22
+      },
+      "pigmentation": {
+        "display_name": "Hyperpigmentation & Melasma",
+        "support": 8,
+        "sensitivity_recall": 62.5,
+        "specificity": 97.5,
+        "precision": 83.33,
+        "f1_score": 71.43
+      },
+      "fungal": {
+        "display_name": "Superficial Fungal / Tinea Pattern",
+        "support": 8,
+        "sensitivity_recall": 37.5,
+        "specificity": 87.5,
+        "precision": 37.5,
+        "f1_score": 37.5
+      },
+      "psoriasis": {
+        "display_name": "Psoriasis",
+        "support": 8,
+        "sensitivity_recall": 37.5,
+        "specificity": 87.5,
+        "precision": 37.5,
+        "f1_score": 37.5
+      },
+      "rosacea": {
+        "display_name": "Rosacea",
+        "support": 8,
+        "sensitivity_recall": 50.0,
+        "specificity": 97.5,
+        "precision": 80.0,
+        "f1_score": 61.54
+      },
+      "healthy": {
+        "display_name": "Balanced & Healthy Epidermis",
+        "support": 0,
+        "sensitivity_recall": 0.0,
+        "specificity": 100.0,
+        "precision": 0.0,
+        "f1_score": 0.0
+      },
+      "other": {
+        "display_name": "Out-of-Distribution / Non-Skin / Fallback",
+        "support": 0,
+        "sensitivity_recall": 0.0,
+        "specificity": 97.92,
+        "precision": 0.0,
+        "f1_score": 0.0
+      }
+    },
+    "fitzpatrick_performance": {
+      "Fitzpatrick I-II": {
+        "samples": 7,
+        "accuracy": 71.43,
+        "macro_f1": 53.33
+      },
+      "Fitzpatrick III-IV": {
+        "samples": 34,
+        "accuracy": 41.18,
+        "macro_f1": 42.06
+      },
+      "Fitzpatrick V-VI": {
+        "samples": 7,
+        "accuracy": 57.14,
+        "macro_f1": 50.0
+      }
+    }
+  },
+  "temperature_scaling": {
+    "optimal_temperature": 1.1320432424545288,
+    "calibrated_ece": 0.09674824476242068
+  },
+  "trained_at": "2026-10-29 20:06:29"
+}

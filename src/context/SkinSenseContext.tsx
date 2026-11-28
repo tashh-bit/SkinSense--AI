@@ -147,8 +147,8 @@ export const SkinSenseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   // Safe wrapper for changing page with smooth scroll
   const setCurrentPage = (page: Page) => {
-    // Route protection: analyze, diet, and products require authentication
-    const protectedPages: Page[] = ['analyze', 'diet', 'products'];
+    // Route protection: dashboard ('skin'), consultation ('analyze'), history, diet, and products require authentication
+    const protectedPages: Page[] = ['skin', 'analyze', 'history', 'diet', 'products'];
     if (protectedPages.includes(page) && !user) {
       setPendingRedirectPage(page);
       setCurrentPageRaw('login');
@@ -195,7 +195,7 @@ export const SkinSenseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       } catch {
         // ignore
       }
-      const target = pendingRedirectPage || 'home';
+      const target = pendingRedirectPage || 'skin';
       setPendingRedirectPage(null);
       setCurrentPageRaw(target);
       return true;
@@ -213,7 +213,7 @@ export const SkinSenseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     if (res.success && res.user) {
       setUser(res.user);
-      const target = pendingRedirectPage || 'home';
+      const target = pendingRedirectPage || 'skin';
       setPendingRedirectPage(null);
       setCurrentPageRaw(target);
       return true;
@@ -231,7 +231,16 @@ export const SkinSenseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
     if (res.success && res.user) {
       setUser(res.user);
-      const target = pendingRedirectPage || 'home';
+      try {
+        const hist = await getUserHistory();
+        if (hist.length > 0) {
+          setAnalyses(hist);
+          setCurrentAnalysis(hist[0]);
+        }
+      } catch {
+        // ignore
+      }
+      const target = pendingRedirectPage || 'skin';
       setPendingRedirectPage(null);
       setCurrentPageRaw(target);
       return true;

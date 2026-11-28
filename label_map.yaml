@@ -1,0 +1,165 @@
+# SkinSense AI — Unified Clinical Label Mapping Register (`label_map.yaml`)
+# Maps fine-grained clinical nomenclature across multiple datasets into the unified master class hierarchy.
+# Non-mapping or ambiguous labels are dropped to preserve diagnostic fidelity.
+
+version: "3.0.0"
+
+master_classes:
+  - id: "acne"
+    name: "Acne Vulgaris"
+    clinical_description: "Comedones, inflammatory follicular papules, pustules, and nodules."
+    target_count: 800-1500
+
+  - id: "eczema"
+    name: "Atopic Dermatitis / Eczema"
+    clinical_description: "Epidermal barrier disruption, pruritic erythematous plaques, micro-scaling."
+    target_count: 800-1500
+
+  - id: "pigmentation"
+    name: "Hyperpigmentation & Melasma"
+    clinical_description: "Dysregulated melanogenesis, brownish macules, solar lentigines, post-inflammatory dark spots."
+    target_count: 800-1500
+
+  - id: "fungal"
+    name: "Fungal Infection (Tinea / Superficial Mycoses)"
+    clinical_description: "Annular erythematous plaques with elevated active scaling borders and central clearing."
+    target_count: 800-1500
+
+  - id: "psoriasis"
+    name: "Psoriasis"
+    clinical_description: "Sharply demarcated erythematous plaques covered with thick silvery-white scales."
+    target_count: 800-1500
+
+  - id: "rosacea"
+    name: "Rosacea"
+    clinical_description: "Centrosurface facial erythema, telangiectasia, and inflammatory papulopustules without comedones."
+    target_count: 800-1500
+
+  - id: "healthy"
+    name: "Healthy / Intact Epidermis"
+    clinical_description: "Homogeneous skin texture, intact barrier, physiological acid mantle, absence of inflammatory lesions."
+    target_count: 800-1500
+
+  - id: "other"
+    name: "Out-of-Distribution / Non-Skin / Fallback"
+    clinical_description: "Non-skin textures, cosmetic product cutouts, unclassified borderline lesions."
+    target_count: 500-1000
+
+# ==============================================================================
+# SOURCE-SPECIFIC LABEL MAPPINGS
+# ==============================================================================
+
+mappings:
+  # 1. Google SCIN Dataset
+  scin:
+    "acne": "acne"
+    "acne vulgaris": "acne"
+    "comedones": "acne"
+    "eczema": "eczema"
+    "atopic dermatitis": "eczema"
+    "allergic contact dermatitis": "eczema"
+    "irritant contact dermatitis": "eczema"
+    "dyshidrotic eczema": "eczema"
+    "nummular eczema": "eczema"
+    "acute dermatitis, nos": "eczema"
+    "chronic dermatitis, nos": "eczema"
+    "acute and chronic dermatitis": "eczema"
+    "seborrheic dermatitis": "eczema"
+    "melasma": "pigmentation"
+    "post-inflammatory hyperpigmentation": "pigmentation"
+    "hyperpigmentation": "pigmentation"
+    "lentigo": "pigmentation"
+    "pigmented purpuric eruption": "pigmentation"
+    "tinea": "fungal"
+    "tinea corporis": "fungal"
+    "tinea versicolor": "fungal"
+    "tinea pedis": "fungal"
+    "tinea cruris": "fungal"
+    "candidiasis": "fungal"
+    "psoriasis": "psoriasis"
+    "plaque psoriasis": "psoriasis"
+    "guttate psoriasis": "psoriasis"
+    "rosacea": "rosacea"
+
+  # 2. Fitzpatrick17k Dataset
+  fitzpatrick17k:
+    "acne vulgaris": "acne"
+    "acne": "acne"
+    "eczema": "eczema"
+    "dyshidrotic eczema": "eczema"
+    "drug induced pigmentary changes": "pigmentation"
+    "post inflammatory hyperpigmentation": "pigmentation"
+    "melasma": "pigmentation"
+    "lentigo": "pigmentation"
+    "solar lentigo": "pigmentation"
+    "tinea corporis": "fungal"
+    "tinea pedis": "fungal"
+    "tinea cruris": "fungal"
+    "tinea versicolor": "fungal"
+    "candidiasis": "fungal"
+    "psoriasis": "psoriasis"
+    "pustular psoriasis": "psoriasis"
+    "rosacea": "rosacea"
+
+  # 3. Stanford DDI (Diverse Dermatology Images)
+  stanford_ddi:
+    "acne vulgaris": "acne"
+    "acne": "acne"
+    "eczema": "eczema"
+    "atopic dermatitis": "eczema"
+    "contact dermatitis": "eczema"
+    "hyperpigmentation": "pigmentation"
+    "melasma": "pigmentation"
+    "tinea": "fungal"
+    "tinea corporis": "fungal"
+    "psoriasis": "psoriasis"
+    "plaque psoriasis": "psoriasis"
+    "rosacea": "rosacea"
+    "normal": "healthy"
+    "healthy": "healthy"
+
+  # 4. PAD-UFES-20 Dataset
+  pad_ufes_20:
+    "ack": "other"
+    "bkk": "other"
+    "seborrheic keratosis": "pigmentation"
+    "melanoma": "DROP"
+    "basal cell carcinoma": "DROP"
+    "squamous cell carcinoma": "DROP"
+
+  # 5. DermNet Atlas
+  dermnet:
+    "acne": "acne"
+    "acne vulgaris": "acne"
+    "atopic dermatitis": "eczema"
+    "eczema": "eczema"
+    "melasma": "pigmentation"
+    "hyperpigmentation": "pigmentation"
+    "tinea": "fungal"
+    "tinea corporis": "fungal"
+    "tinea cruris": "fungal"
+    "tinea pedis": "fungal"
+    "psoriasis": "psoriasis"
+    "rosacea": "rosacea"
+
+  # 6. Healthy Face Benchmarks (FFHQ / UTKFace / Portrait Controls)
+  healthy_benchmarks:
+    "healthy_skin": "healthy"
+    "clear_skin": "healthy"
+    "normal_facial_skin": "healthy"
+    "ffhq_face_crop": "healthy"
+    "utkface_face_crop": "healthy"
+
+# ==============================================================================
+# DROPPED LABELS (EXCLUDED FROM COMMON CONDITION TRAINING)
+# ==============================================================================
+dropped_labels:
+  - "melanoma" # Routed to isolated cancer warning triage
+  - "basal cell carcinoma"
+  - "squamous cell carcinoma"
+  - "insect bite" # Non-chronic / accidental
+  - "ecchymosis" # Bruise / trauma
+  - "herpes simplex" # Viral vesicle (acute infectious)
+  - "herpes zoster" # Viral dermatomal shingles
+  - "urticaria" # Wheals / systemic histamine reaction
+  - "leukocytoclastic vasculitis" # Systemic vascular pathology

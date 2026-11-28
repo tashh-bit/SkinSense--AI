@@ -20,7 +20,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 520.1,
+      "latency_ms": 649.4,
       "top_predictions": [
         {
           "condition_id": "healthy",
@@ -59,7 +59,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 340.8,
+      "latency_ms": 565.5,
       "top_predictions": [
         {
           "condition_id": "healthy",
@@ -98,7 +98,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 413.8,
+      "latency_ms": 467.6,
       "top_predictions": [
         {
           "condition_id": "healthy",
@@ -137,7 +137,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 423.1,
+      "latency_ms": 405.7,
       "top_predictions": [
         {
           "condition_id": "healthy",
@@ -176,7 +176,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 361.4,
+      "latency_ms": 406.7,
       "top_predictions": [
         {
           "condition_id": "healthy",
@@ -217,7 +217,7 @@
       },
       "grad_cam": false,
       "focus_box": false,
-      "latency_ms": 1.7,
+      "latency_ms": 0.0,
       "top_predictions": []
     },
     {
@@ -239,7 +239,7 @@
       },
       "grad_cam": false,
       "focus_box": false,
-      "latency_ms": 0.0,
+      "latency_ms": 13.8,
       "top_predictions": []
     },
     {
@@ -261,7 +261,7 @@
       },
       "grad_cam": false,
       "focus_box": false,
-      "latency_ms": 16.0,
+      "latency_ms": 0.0,
       "top_predictions": []
     },
     {
@@ -283,7 +283,7 @@
       },
       "grad_cam": false,
       "focus_box": false,
-      "latency_ms": 3.8,
+      "latency_ms": 15.7,
       "top_predictions": []
     },
     {
@@ -303,7 +303,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 158.0,
+      "latency_ms": 189.7,
       "top_predictions": [
         {
           "condition_id": "acne",
@@ -342,7 +342,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 148.4,
+      "latency_ms": 191.3,
       "top_predictions": [
         {
           "condition_id": "acne",
@@ -381,7 +381,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 160.2,
+      "latency_ms": 206.2,
       "top_predictions": [
         {
           "condition_id": "acne",
@@ -420,7 +420,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 167.2,
+      "latency_ms": 198.0,
       "top_predictions": [
         {
           "condition_id": "acne",
@@ -459,7 +459,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 146.7,
+      "latency_ms": 204.4,
       "top_predictions": [
         {
           "condition_id": "fungal",
@@ -498,7 +498,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 154.2,
+      "latency_ms": 189.9,
       "top_predictions": [
         {
           "condition_id": "acne",
@@ -537,7 +537,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 145.5,
+      "latency_ms": 193.3,
       "top_predictions": [
         {
           "condition_id": "pigmentation",
@@ -576,7 +576,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 158.3,
+      "latency_ms": 194.7,
       "top_predictions": [
         {
           "condition_id": "fungal",
@@ -617,7 +617,7 @@
       },
       "grad_cam": false,
       "focus_box": false,
-      "latency_ms": 2.0,
+      "latency_ms": 0.0,
       "top_predictions": []
     },
     {
@@ -637,7 +637,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 150.3,
+      "latency_ms": 187.6,
       "top_predictions": [
         {
           "condition_id": "pigmentation",
@@ -676,7 +676,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 150.0,
+      "latency_ms": 193.2,
       "top_predictions": [
         {
           "condition_id": "pigmentation",
@@ -715,7 +715,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 148.4,
+      "latency_ms": 197.1,
       "top_predictions": [
         {
           "condition_id": "fungal",
@@ -754,7 +754,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 151.7,
+      "latency_ms": 187.0,
       "top_predictions": [
         {
           "condition_id": "fungal",
@@ -793,7 +793,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 152.8,
+      "latency_ms": 204.6,
       "top_predictions": [
         {
           "condition_id": "fungal",
@@ -832,7 +832,7 @@
       },
       "grad_cam": true,
       "focus_box": true,
-      "latency_ms": 163.5,
+      "latency_ms": 188.1,
       "top_predictions": [
         {
           "condition_id": "fungal",

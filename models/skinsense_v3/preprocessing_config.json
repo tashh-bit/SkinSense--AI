@@ -1,0 +1,27 @@
+{
+  "version": "3.0.0",
+  "image_size": [
+    224,
+    224
+  ],
+  "color_space": "RGB",
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "quality_gates": {
+    "min_dimension": 128,
+    "min_laplacian_variance": 35.0,
+    "min_luminance": 25.0,
+    "max_luminance": 240.0,
+    "confidence_safety_threshold": 0.6
+  }
+}

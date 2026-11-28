@@ -22,26 +22,30 @@ EXPERIMENTS_DIR = MODELS_DIR / "experiments"
 for p in [RAW_DATA_DIR, TRAIN_DIR, VAL_DIR, TEST_DIR, METADATA_DIR, CHECKPOINTS_DIR, EXPERIMENTS_DIR]:
     p.mkdir(parents=True, exist_ok=True)
 
-# Target Diagnostic Classes (6 Clinical Classes: 4 conditions + Healthy + Other fallback)
-CLASSES = ["acne", "eczema", "pigmentation", "fungal", "healthy", "other"]
+# Target Diagnostic Classes (8 Unified Master Classes: 6 conditions + Healthy + Other fallback)
+CLASSES = ["acne", "eczema", "pigmentation", "fungal", "psoriasis", "rosacea", "healthy", "other"]
 CLASS_TO_IDX = {cls_name: idx for idx, cls_name in enumerate(CLASSES)}
 IDX_TO_CLASS = {idx: cls_name for idx, cls_name in enumerate(CLASSES)}
 NUM_CLASSES = len(CLASSES)
 
 # Class Metadata & Clinical Names
 CLASS_DISPLAY_NAMES = {
-    "acne": "Acne Vulgaris",
-    "eczema": "Atopic Dermatitis / Eczema",
-    "pigmentation": "Hyperpigmentation & Melasma",
-    "fungal": "Superficial Fungal / Tinea Pattern",
-    "healthy": "Balanced & Healthy Epidermis",
-    "other": "Out-of-Distribution / Non-Skin / Fallback"
+    "acne": "Acne (Pimples & Clogged Pores)",
+    "eczema": "Eczema (Dry & Irritated Skin)",
+    "pigmentation": "Hyperpigmentation (Dark Spots & Uneven Tone)",
+    "fungal": "Fungal Skin Infection (Ringworm / Yeast)",
+    "psoriasis": "Psoriasis (Thick & Scaly Patches)",
+    "rosacea": "Rosacea (Facial Redness & Flushing)",
+    "healthy": "Healthy & Balanced Skin",
+    "other": "Unspecified Dermal Pattern"
 }
 
 # Model Versioning & Preprocessing Serialization
 MODELS_V2_DIR = MODELS_DIR / "skinsense_v2"
 MODELS_V2_DIR.mkdir(parents=True, exist_ok=True)
-PREPROCESSING_CONFIG_PATH = MODELS_V2_DIR / "preprocessing_config.json"
+MODELS_V3_DIR = MODELS_DIR / "skinsense_v3"
+MODELS_V3_DIR.mkdir(parents=True, exist_ok=True)
+PREPROCESSING_CONFIG_PATH = MODELS_V3_DIR / "preprocessing_config.json"
 
 # Image Preprocessing & Standardization
 IMAGE_SIZE = (224, 224)
@@ -64,7 +68,8 @@ LABEL_SMOOTHING = 0.05
 # Device Selection
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# Safety & Uncertainty Thresholds
-CONFIDENCE_THRESHOLD = 0.60  # Minimum top-class probability before flagging as uncertain
+# Safety & Uncertainty Thresholds (Calibrated for 8-class decision surface)
+CONFIDENCE_THRESHOLD = 0.38  # Minimum top-class probability before flagging as uncertain (>3x random baseline 12.5%)
+CONFIDENCE_MARGIN_THRESHOLD = 0.10  # Minimum margin between rank-1 and rank-2
 MIN_IMAGE_DIMENSION = 100
 MAX_IMAGE_FILE_SIZE = 10 * 1024 * 1024  # 10 MB

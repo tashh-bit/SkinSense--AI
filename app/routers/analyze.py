@@ -17,6 +17,7 @@ from app.core.config import settings
 from app.core.security import get_current_user_optional
 from app.services.inference_service import inference_service
 from app.services.recommendation_service import recommendation_service
+from app.services.scoring_service import scoring_service
 from app.schemas.analysis import (
     AnalyzeResponse, TopPrediction, RegionBox, QualityReport,
     RecommendationDetails, LegacyPrediction
@@ -68,9 +69,20 @@ def verify_image_bytes(contents: bytes) -> Image.Image:
     try:
         raw_img = Image.open(io.BytesIO(contents))
         # Handle orientation from EXIF if present
-        transposed = ImageOps.exif_transpose(raw_img).convert("RGB")
+        transposed = ImageOps.exif_transpose(raw_img)
+        if transposed is None:
+            transposed = raw_img
+
+        # Handle RGBA / transparency safely with white background composite
+        if transposed.mode in ("RGBA", "LA") or (transposed.mode == "P" and "transparency" in transposed.info):
+            rgba = transposed.convert("RGBA")
+            bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+            clean_rgb = Image.alpha_composite(bg, rgba).convert("RGB")
+        else:
+            clean_rgb = transposed.convert("RGB")
+
         # Strip all EXIF / GPS / device metadata by re-allocating pure pixel buffer
-        clean_img = Image.frombytes("RGB", transposed.size, transposed.tobytes())
+        clean_img = Image.frombytes("RGB", clean_rgb.size, clean_rgb.tobytes())
         return clean_img
     except Exception as e:
         raise HTTPException(
@@ -103,6 +115,10 @@ async def analyze_skin_image(
     try:
         result = await inference_service.predict_async(clean_pil_img, use_tta=True)
     except Exception as e:
+        import logging
+        import traceback
+        logging.getLogger("skinsense.api").exception(f"Unhandled exception in /api/analyze: {e}")
+        traceback.print_exc()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Inference pipeline execution failure: {str(e)}"
@@ -147,33 +163,100 @@ async def analyze_skin_image(
         "Maintain barrier hydration with non-comedogenic ceramides"
     ]
 
-    # Build UI metrics calibrated to detected condition
-    condition_metric_profiles = {
-        "acne": {"hydration": 72, "oil": 88, "texture": 68, "clarity": 65, "redness": 70, "pigment": 74},
-        "eczema": {"hydration": 62, "oil": 64, "texture": 66, "clarity": 72, "redness": 60, "pigment": 78},
-        "pigmentation": {"hydration": 78, "oil": 74, "texture": 78, "clarity": 68, "redness": 84, "pigment": 60},
-        "fungal": {"hydration": 68, "oil": 82, "texture": 70, "clarity": 66, "redness": 64, "pigment": 75},
-        "healthy": {"hydration": 86, "oil": 76, "texture": 88, "clarity": 89, "redness": 90, "pigment": 84},
-        "other": {"hydration": 70, "oil": 70, "texture": 70, "clarity": 70, "redness": 70, "pigment": 70}
-    }
-    m = condition_metric_profiles.get(pred_class, condition_metric_profiles["healthy"])
-    overall_score = round(m["hydration"] * 0.25 + m["oil"] * 0.15 + m["texture"] * 0.25 + m["clarity"] * 0.15 + m["redness"] * 0.1 + m["pigment"] * 0.1)
+    # Build dynamic UI metrics grounded in computer vision and deep learning
+    cv_metrics = scoring_service.extract_cv_features(
+        clean_pil_img,
+        cam_norm=result.get("cam_norm")
+    )
+    score_data = scoring_service.compute_skin_health_score(
+        pred_class=pred_class,
+        class_probs=result.get("class_probabilities", {}),
+        cv_metrics=cv_metrics,
+        is_uncertain=is_uncertain,
+        is_low_quality=(result.get("status") == "low_quality")
+    )
+
+    overall_score = score_data["overall_score"]
+    score_tier = score_data["score_tier"]
+    score_tier_description = score_data["tier_description"]
+    clinical_severity = score_data["severity"]
+    m = score_data["metrics"]
 
     ui_metrics = [
-        {"id": "hydration", "name": "Hydration", "score": m["hydration"], "status": "optimal" if m["hydration"] >= 75 else "attention", "displayValue": f"{m['hydration']}%", "description": "Stratum corneum moisture reserves.", "category": "barrier", "optimalRange": "75% - 90%"},
-        {"id": "oilBalance", "name": "Oil Balance", "score": m["oil"], "status": "balanced" if 65 <= m["oil"] <= 80 else "attention", "displayValue": f"{m['oil']}%", "description": "Sebaceous lipid equilibrium.", "category": "barrier", "optimalRange": "65% - 80%"},
-        {"id": "texture", "name": "Texture", "score": m["texture"], "status": "optimal" if m["texture"] >= 80 else "moderate", "displayValue": f"{m['texture']}%", "description": "Surface micro-relief smoothness.", "category": "texture", "optimalRange": "80% - 95%"},
-        {"id": "clarity", "name": "Clarity", "score": m["clarity"], "status": "optimal" if m["clarity"] >= 75 else "moderate", "displayValue": f"{m['clarity']}%", "description": "Cellular luminescence and uniformity.", "category": "tone", "optimalRange": "75% - 90%"},
-        {"id": "redness", "name": "Redness", "score": m["redness"], "status": "low" if m["redness"] >= 80 else "attention", "displayValue": "Low" if m["redness"] >= 80 else "Pronounced", "description": "Vascular erythema reactivity.", "category": "tone", "optimalRange": "Low"},
-        {"id": "pigmentation", "name": "Pigmentation", "score": m["pigment"], "status": "low" if m["pigment"] >= 75 else "moderate", "displayValue": "Minimal" if m["pigment"] >= 75 else "Moderate", "description": "Melanin dispersion consistency.", "category": "tone", "optimalRange": "Low - Minimal"}
+        {
+            "id": "hydration",
+            "name": "Moisture & Hydration",
+            "score": m["hydration"],
+            "status": "optimal" if m["hydration"] >= 75 else "attention",
+            "displayValue": f"{m['hydration']}%" if overall_score is not None else "--",
+            "description": "How well your skin holds water to stay soft, plump, and supple.",
+            "category": "barrier",
+            "optimalRange": "75% - 90%"
+        },
+        {
+            "id": "oilBalance",
+            "name": "Oil Balance",
+            "score": m["oil"],
+            "status": "balanced" if 65 <= m["oil"] <= 80 else "attention",
+            "displayValue": f"{m['oil']}%" if overall_score is not None else "--",
+            "description": "Whether your skin produces the right amount of natural oils (neither too dry nor too oily).",
+            "category": "barrier",
+            "optimalRange": "65% - 80%"
+        },
+        {
+            "id": "texture",
+            "name": "Skin Smoothness",
+            "score": m["texture"],
+            "status": "optimal" if m["texture"] >= 80 else "moderate",
+            "displayValue": f"{m['texture']}%" if overall_score is not None else "--",
+            "description": "How smooth and even your skin feels on the surface.",
+            "category": "texture",
+            "optimalRange": "80% - 95%"
+        },
+        {
+            "id": "clarity",
+            "name": "Skin Clarity",
+            "score": m["clarity"],
+            "status": "optimal" if m["clarity"] >= 75 else "moderate",
+            "displayValue": f"{m['clarity']}%" if overall_score is not None else "--",
+            "description": "How clear your skin appears, with minimal visible spots or blemishes.",
+            "category": "tone",
+            "optimalRange": "75% - 90%"
+        },
+        {
+            "id": "redness",
+            "name": "Skin Redness",
+            "score": m["redness"],
+            "status": "low" if m["redness"] >= 80 else "attention",
+            "displayValue": "Low" if m["redness"] >= 80 else "Visible",
+            "description": "Whether your skin shows visible signs of flushing, irritation, or redness.",
+            "category": "tone",
+            "optimalRange": "Low"
+        },
+        {
+            "id": "pigmentation",
+            "name": "Even Skin Tone",
+            "score": m["pigment"],
+            "status": "low" if m["pigment"] >= 75 else "moderate",
+            "displayValue": "Even" if m["pigment"] >= 75 else "Uneven",
+            "description": "How evenly distributed your natural skin tone is, without dark patches or sun spots.",
+            "category": "tone",
+            "optimalRange": "Even"
+        }
     ]
 
     ui_concerns = [
-        {"id": f"c-{i+1}", "name": concern, "severity": condition_meta["severity"].lower(), "description": f"Observed during clinical screening for {condition_meta['condition_name']}.", "area": "Cheek & Facial Plane"}
+        {
+            "id": f"c-{i+1}",
+            "name": concern,
+            "severity": clinical_severity.lower(),
+            "description": f"Observed feature for {condition_meta['condition_name']}.",
+            "area": "Cheek & Facial Area"
+        }
         for i, concern in enumerate(condition_meta["detected_concerns"][:3])
     ]
 
-    # Format structured routine steps
+    # Format structured routine steps in plain English
     ui_routine = []
     for idx, step in enumerate(rec_details.routine):
         phase_str = str(step.get("phase", "Morning")).lower()
@@ -186,11 +269,11 @@ async def analyze_skin_image(
             "timeOfDay": time_of_day,
             "category": category,
             "productName": step.get("productName", step_title),
-            "subtitle": f"{step.get('phase', 'Daily')} clinical protocol",
-            "keyActives": step.get("actives", ["Dermatological grade"]),
-            "what": step.get("instructions", "Apply evenly across skin."),
-            "why": f"Tailored to support barrier recovery for {condition_meta['condition_name']}.",
-            "when": f"{step.get('phase', 'Daily')} — Step {idx+1} in regimen.",
+            "subtitle": f"{step.get('phase', 'Daily')} routine step",
+            "keyActives": step.get("actives", ["Gentle skincare"]),
+            "what": step.get("instructions", "Apply evenly across clean skin."),
+            "why": f"Tailored to support skin health for {condition_meta['condition_name']}.",
+            "when": f"{step.get('phase', 'Daily')} — Step {idx+1} in your routine.",
             "how": step.get("instructions", "Apply gently.")
         })
 
@@ -198,10 +281,35 @@ async def analyze_skin_image(
     now_dt = datetime.datetime.now()
     formatted_date = now_dt.strftime("%B %d, %Y")
 
+    if pred_class == "other" or result.get("status") == "low_quality":
+        display_headline = "Unable to identify the skin concern accurately"
+        display_condition_name = "Unable to identify the skin concern accurately"
+        detected_concern = "Unable to identify the skin concern accurately"
+        what_it_means = "Unable to identify the skin concern confidently. Please upload a clearer image."
+    elif pred_class == "healthy":
+        display_headline = "Balanced Skin Barrier — No supported skin concern detected."
+        display_condition_name = "No supported skin concern detected"
+        detected_concern = "No supported skin concern detected"
+        what_it_means = "Your skin appears balanced and healthy, with no visible signs of the supported skin concerns (acne, eczema, psoriasis, rosacea, or fungal infections). Keep up your daily skincare basics to maintain your skin barrier."
+    else:
+        display_headline = condition_meta.get("display_title", condition_meta["condition_name"])
+        display_condition_name = condition_meta["condition_name"]
+        detected_concern = condition_meta.get("detected_concern", display_condition_name)
+        what_it_means = condition_meta.get("what_it_means", condition_meta["summary"])
+
+    explanation = {
+        "detected_concern": detected_concern,
+        "what_it_means": what_it_means,
+        "common_signs": condition_meta.get("common_signs", []),
+        "possible_causes": condition_meta.get("possible_causes", []),
+        "basic_skincare_tips": condition_meta.get("basic_skincare_tips", []),
+        "when_to_see_doctor": condition_meta.get("when_to_see_doctor", rec_details.when_to_see_doctor),
+    }
+
     response = {
         # Extended v2 fields
         "status": result["status"],
-        "condition": condition_meta["condition_name"],
+        "condition": display_condition_name,
         "condition_id": pred_class,
         "confidence": result["confidence"],
         "calibrated_confidence": result["calibrated_confidence"],
@@ -212,6 +320,7 @@ async def analyze_skin_image(
         "model_version": result["model_version"],
         "inference_ms": result["inference_ms"],
         "recommendations": to_dict(rec_details),
+        "explanation": explanation,
 
         # Frontend interoperability fields
         "id": f"scan-{int(now_dt.timestamp()*1000)}",
@@ -219,14 +328,21 @@ async def analyze_skin_image(
         "formattedDate": formatted_date,
         "imageUrl": "",
         "overallScore": overall_score,
+        "scoreTier": score_tier,
+        "scoreTierDescription": score_tier_description,
+        "severityLevel": clinical_severity,
+        "positiveObservations": score_data["positive_observations"],
+        "areasForAttention": score_data["areas_for_attention"],
+        "skincareSuggestions": score_data["skincare_suggestions"],
+        "cvMetrics": cv_metrics,
         "skinType": skin_type or "Combination",
-        "headline": condition_meta.get("display_title", condition_meta["condition_name"]),
+        "headline": display_headline,
         "summary": condition_meta["summary"],
         "metrics": ui_metrics,
         "concerns": ui_concerns,
         "routine": ui_routine,
         "detectedCondition": pred_class,
-        "conditionLabel": condition_meta["condition_name"],
+        "conditionLabel": display_condition_name,
 
         # Backward compatibility fields for original frontend
         "filename": image.filename,
@@ -238,8 +354,9 @@ async def analyze_skin_image(
         "class_probabilities": result["class_probabilities"],
         "quality_report": to_dict(result["quality"]),
         "medical_disclaimer": (
-            "AI screening aid, not a medical diagnosis. "
-            "Consult a dermatologist for medical evaluation."
+            "This is an AI-based skin analysis tool and not a medical diagnosis. "
+            "A single photograph cannot measure complete skin health. "
+            "Results may not always be accurate. Please consult a qualified dermatologist for confirmation."
         )
     }
 

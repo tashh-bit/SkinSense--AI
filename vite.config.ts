@@ -6,28 +6,21 @@ import { authPlugin } from './src/server/authPlugin.ts'
 export default defineConfig({
   plugins: [react(), authPlugin()],
   server: {
+    host: '0.0.0.0',
+    port: 5173,
+    allowedHosts: true, // Allow HTTPS tunnels (Cloudflare, ngrok, localtunnel)
+    cors: true,
     proxy: {
-      '/api/analyze': {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/docs': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,
       },
-      '/api/analyze-multi': {
-        target: 'http://127.0.0.1:8000',
-        changeOrigin: true,
-      },
-      '/api/health': {
-        target: 'http://127.0.0.1:8000',
-        changeOrigin: true,
-      },
-      '/api/ready': {
-        target: 'http://127.0.0.1:8000',
-        changeOrigin: true,
-      },
-      '/api/model-info': {
-        target: 'http://127.0.0.1:8000',
-        changeOrigin: true,
-      },
-      '/api/classes': {
+      '/openapi.json': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,
       },

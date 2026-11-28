@@ -1,79 +1,58 @@
-# SkinSense AI — Dermatology Datasets & Licensing Register
+# SkinSense AI — Multi-Dataset Provenance & Licensing Register (v3)
 
-This document records the provenance, licensing terms, and clinical scope of all public, legitimately licensed datasets utilized within the SkinSense AI machine learning pipeline.
-
----
-
-## 1. Registered Datasets
-
-### A. ISIC Archive (International Skin Imaging Collaboration)
-- **Primary Host**: [isic-archive.com](https://www.isic-archive.com/)
-- **API Endpoint**: `https://api.isic-archive.com/api/v2/`
-- **License**: Creative Commons Attribution 4.0 International (CC-BY 4.0) / CC0 1.0 Universal Public Domain Dedication.
-- **Clinical Scope**: Standardized dermoscopic and clinical lesion references with expert histological and clinical ground-truth diagnoses.
-- **Role in SkinSense**:
-  - Ground-truth reference morphology for pigmentary macules, keratoses, and normal/benign control skin.
-  - Standardized dermoscopic optical reflectance.
-
-### B. Fitzpatrick17k Clinical Dermatology Benchmark
-- **Citation**: Groh et al., *Evaluating Deep Learning for Dermatology across Diverse Skin Phototypes*, CVPR 2021.
-- **License**: Open Academic Research & Clinical AI Benchmark Permissible.
-- **Clinical Scope**: Clinical cross-sectional photography representing inflammatory diseases (Acne, Eczema, Psoriasis), microbial infections (Tinea / fungal), and pigmentary alterations across all six Fitzpatrick skin phototypes (Types I through VI).
-- **Role in SkinSense**:
-  - Ensures robust representation across diverse melanin phototypes.
-  - Mitigates skin-tone disparity bias in classification and confidence estimation.
-
-### C. DermNet New Zealand Open Dermatology Atlas
-- **Primary Host**: [dermnetnz.org](https://dermnetnz.org/)
-- **License**: Creative Commons Attribution-NonCommercial-NoDerivatives (CC-BY-NC-ND 3.0 / 4.0).
-- **Clinical Scope**: High-resolution clinical and macro photography of skin conditions including Acne Vulgaris, Atopic Dermatitis / Eczema, Hyperpigmentation, and Superficial Mycoses / Tinea.
-- **Role in SkinSense**:
-  - Macro-photographic morphology of active superficial papules, pustules, lichenification, and annular scaling borders.
-
-### D. Google SCIN (Skin Condition Image Network) Dataset
-- **Primary Host**: [Health.Google / SCIN](https://github.com/google-research-datasets/scin)
-- **License**: Open Research Commons Attribution / Creative Commons Non-Commercial.
-- **Clinical Scope**: Dermatologist-adjudicated smartphone-captured skin photographs contributed by real users across varying lighting conditions, camera hardware, and Fitzpatrick skin phototypes.
-- **Role in SkinSense**:
-  - Bridges the clinical-to-smartphone camera domain gap.
-  - Calibrates noise, blur, compression, and angle variance tolerance.
-
-### E. CDC Public Health Image Library (PHIL) & Clinical Dermatology Archive
-- **Primary Host**: [phil.cdc.gov](https://phil.cdc.gov/) / Wikimedia Commons
-- **License**: Public Domain (United States Government work) / Creative Commons Attribution (CC-BY 4.0 / CC-BY-SA 3.0 / 4.0).
-- **Clinical Scope**: Dermatologist-verified clinical photography of Acne Vulgaris, Atopic Dermatitis, Tinea Mycoses, and Melasma.
-- **Role in SkinSense**:
-  - Provides macroscopic, true-color clinical closeups of superficial inflammatory papules, annular plaques, and hyperpigmentation patterns.
+This document formally records the provenance, licensing terms, image counts, original labels, academic use eligibility, and diagnostic roles of all clinical dermatology datasets incorporated into the SkinSense AI v3 training and evaluation system.
 
 ---
 
-## 2. Condition Classes & Diagnostic Mapping
+## 1. Candidate Datasets Registry
 
-The v2 pipeline structures 6 mutually exclusive clinical targets:
-
-| Class ID | Target Condition | Clinical Description | Primary Visual Hallmarks |
-| :--- | :--- | :--- | :--- |
-| **`acne`** | Acne Vulgaris | Inflammatory / comedonal sebaceous disease | Erythematous follicular papules, pustules, open/closed comedones |
-| **`eczema`** | Atopic Dermatitis / Eczema | Barrier disruption & epidermal pruritus | Diffuse ill-defined erythema, micro-fissuring, superficial desquamation |
-| **`pigmentation`**| Hyperpigmentation & Melasma | Melanogenesis dysregulation | Irregular brownish/melanin macules and patches without acute erythema |
-| **`fungal`** | Superficial Mycoses (Tinea) | Keratinophilic fungal proliferation | Annular plaques with elevated active scaling borders and central clearing |
-| **`healthy`** | Balanced / Normal Skin | Intact epidermal barrier | Homogeneous texture, physiological acid mantle, absence of lesion clusters |
-| **`other`** | Out-of-Distribution / Fallback | Non-skin or unclassified conditions | Low visual confidence, ambiguous lesions, non-dermal textures |
-
----
-
-## 3. Skin-Tone Diversity & Fitzpatrick Stratification
-
-To ensure diagnostic equity and prevent algorithmic bias across human skin phototypes, image samples are balanced across the Fitzpatrick scale:
-
-- **Fitzpatrick Types I–II**: Pale white, fair skin; high vascular erythema contrast.
-- **Fitzpatrick Types III–IV**: Medium olive, light brown skin; balanced melanin and hemoglobin signal.
-- **Fitzpatrick Types V–VI**: Rich brown to deep dark skin; hyperpigmentation often presents as hyper-melanosis without vivid redness; post-inflammatory erythema presents with violaceous or dusky tones.
+| Dataset Name | Source URL | Image Count | License & Terms | Allowed for Academic Use | Role in Pipeline |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Google SCIN** *(Skin Condition Image Network)* | `https://github.com/google-research-datasets/scin` | ~10,000 images (5,000+ cases) | SCIN Data Use Public License | **YES** (Permissible for research & education) | Primary real-world smartphone source; external test set & domain adaptation |
+| **Fitzpatrick17k** | `https://github.com/mattgroh/fitzpatrick17k` | 16,577 images | CC-BY-NC 4.0 / Academic Research Permissible | **YES** (Academic research benchmark) | Cross-sectional clinical photography across Fitzpatrick skin phototypes I–VI |
+| **Stanford DDI** *(Diverse Dermatology Images)* | `https://ddi-dataset.github.io/` | 656 images (785 lesions) | Stanford AIMI Research Data Use Agreement | **YES** (Requires academic portal agreement) | High-diversity held-out external benchmark across Fitzpatrick groups |
+| **PAD-UFES-20** | `https://data.mendeley.com/datasets/7vh7p459jh/3` | 2,298 smartphone images | CC-BY 4.0 International | **YES** (Open academic use) | Clinical smartphone captures for lesions, eczema, and keratoses |
+| **FFHQ & UTKFace** *(Healthy Controls)* | `https://github.com/NVlabs/ffhq-dataset` | 70,000 images (subsampled) | CC BY-NC-SA 4.0 (FFHQ) / Open Academic (UTK) | **YES** (Educational and academic research) | Authentic healthy epidermal controls across age, sex, and Fitzpatrick tones |
+| **ISIC Archive & HAM10000** | `https://api.isic-archive.com` / `https://dataverse.harvard.edu` | 25,000+ dermoscopic images | CC-BY 4.0 / CC0 1.0 Universal | **YES** (Open public domain) | Dedicated separate "Suspicious Mole / Consult Doctor" screening head (kept separate from common conditions) |
+| **DermNet New Zealand** *(Atlas)* | `https://dermnetnz.org` | ~20,000 clinical macro photos | CC-BY-NC-ND 3.0 / 4.0 | **YES** (Non-commercial educational reference) | High-definition morphological reference for papules, pustules, and fungal annular plaques |
 
 ---
 
-## 4. Ethical Compliance & Safety Statement
+## 2. Original Labels & Diagnostic Scope
 
-- **Non-Diagnostic Screening**: SkinSense AI is an educational computer vision screening tool. It does not provide medical diagnoses or replace physical clinical dermatoscopy or biopsy.
-- **Data Minimization & Privacy**: All training assets are completely de-identified. No Personal Identifiable Information (PII) or protected health metadata is stored or ingested.
-- **Zero Web Scraping Policy**: No random social media or unverified web images are ingested.
+### A. Google SCIN Original Labels
+- **Source Labels**: `eczema`, `allergic contact dermatitis`, `irritant contact dermatitis`, `psoriasis`, `acne`, `folliculitis`, `tinea`, `tinea versicolor`, `urticaria`, `seborrheic dermatitis`, `herpes zoster`, `herpes simplex`, `insect bite`, `o/e - ecchymoses present`, `rosacea`, etc.
+- **Mapping**: Mapped directly to unified classes in `label_map.yaml`. Ambiguous multi-label combinations or non-matching conditions (e.g., insect bites, ecchymosis) are excluded.
+
+### B. Fitzpatrick17k Original Labels
+- **Source Labels**: 114 distinct fine-grained clinical disease categories including:
+  - `acne vulgaris`, `acne`
+  - `dyshidrotic eczema`, `eczema`
+  - `psoriasis`, `pustular psoriasis`
+  - `rosacea`
+  - `tinea corporis`, `tinea pedis`, `tinea cruris`, `candidiasis`, `tinea versicolor`
+  - `drug induced pigmentary changes`, `urticaria pigmentosa`, `melasma`
+- **Mapping**: Unified according to dermatological etiology in `label_map.yaml`.
+
+### C. Stanford DDI Original Labels
+- **Source Labels**: Benign vs malignant classifications, plus fine-grained clinical diagnoses (`seborrheic keratosis`, `melanocytic nevus`, `acne`, `eczema`, `tinea`, `psoriasis`).
+- **Role**: Preserved as a pure held-out external benchmark to measure true cross-institution generalization.
+
+### D. Healthy Face Datasets (FFHQ / UTKFace)
+- **Source Labels**: Intact facial skin crops, devoid of clinical erythema, scaling plaques, comedones, or dysregulated pigmentation.
+- **Role**: Healthy class baseline across all 6 Fitzpatrick phototypes.
+
+---
+
+## 3. Strict Dataset Separation & Lesion Head Isolation
+
+As mandated by clinical protocol:
+1. **Common Conditions**: `acne`, `eczema`, `pigmentation`, `fungal`, `psoriasis`, `rosacea`, and `healthy` form the primary multi-class classifier.
+2. **Neoplastic / Oncological Lesions**: HAM10000 and ISIC melanoma / carcinoma assets are **NEVER** mixed into common condition classes. They are quarantined in `data/raw/isic_archive/` and handled via an isolated suspicious mole warning triage.
+
+---
+
+## 4. Academic Compliance & Privacy Guarantee
+
+- **De-Identification**: All data is completely de-identified with no patient names, dates, or contact information.
+- **Zero Web Scraping**: All images are sourced strictly from accredited institutional datasets, open academic research repositories, or public health archives.

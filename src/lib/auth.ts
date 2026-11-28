@@ -1,4 +1,7 @@
 import { User, AnalysisResult } from '../types';
+import { promptGoogleAuth } from './googleAuth';
+import { getApiUrl } from './apiConfig';
+import { Preferences } from '@capacitor/preferences';
 
 export interface AuthResponse {
   success: boolean;
@@ -7,13 +10,48 @@ export interface AuthResponse {
   error?: string;
 }
 
+const AUTH_TOKEN_KEY = 'skinsense_auth_token';
+
+async function persistToken(token: string) {
+  try {
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
+    await Preferences.set({ key: AUTH_TOKEN_KEY, value: token });
+  } catch {
+    // ignore
+  }
+}
+
+async function removePersistedToken() {
+  try {
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    await Preferences.remove({ key: AUTH_TOKEN_KEY });
+  } catch {
+    // ignore
+  }
+}
+
+async function getStoredToken(): Promise<string | null> {
+  try {
+    const local = localStorage.getItem(AUTH_TOKEN_KEY);
+    if (local) return local;
+    const pref = await Preferences.get({ key: AUTH_TOKEN_KEY });
+    if (pref.value) {
+      localStorage.setItem(AUTH_TOKEN_KEY, pref.value);
+      return pref.value;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
 export async function loginUser(
   email: string,
   password: string,
   rememberMe = false
 ): Promise<AuthResponse> {
   try {
-    const res = await fetch('/api/auth/login', {
+    const res = await fetch(getApiUrl('/api/auth/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password, rememberMe }),
@@ -23,7 +61,7 @@ export async function loginUser(
       return { success: false, error: data.error || 'Failed to sign in.' };
     }
     if (data.token) {
-      localStorage.setItem('skinsense_auth_token', data.token);
+      await persistToken(data.token);
     }
     return { success: true, user: data.user, token: data.token };
   } catch (err: unknown) {
@@ -37,7 +75,7 @@ export async function registerUser(
   password: string
 ): Promise<AuthResponse> {
   try {
-    const res = await fetch('/api/auth/register', {
+    const res = await fetch(getApiUrl('/api/auth/register'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password }),
@@ -47,7 +85,7 @@ export async function registerUser(
       return { success: false, error: data.error || 'Registration failed.' };
     }
     if (data.token) {
-      localStorage.setItem('skinsense_auth_token', data.token);
+      await persistToken(data.token);
     }
     return { success: true, user: data.user, token: data.token };
   } catch (err: unknown) {
@@ -57,22 +95,33 @@ export async function registerUser(
 
 export async function loginWithGoogle(): Promise<AuthResponse> {
   try {
-    const res = await fetch('/api/auth/google', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: 'Elena Rostova',
-        email: 'elena.rostova@google.com',
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      return { success: false, error: data.error || 'Google sign in failed.' };
+    // 1. Trigger official Google account chooser & authentication flow
+    const authResult = await promptGoogleAuth();
+
+    // If already verified via native deep link / backend exchange
+    if (authResult.token && authResult.user) {
+      await persistToken(authResult.token);
+      return { success: true, user: authResult.user, token: authResult.token };
     }
-    if (data.token) {
-      localStorage.setItem('skinsense_auth_token', data.token);
+
+    // If access token returned via GIS
+    if (authResult.accessToken) {
+      const res = await fetch(getApiUrl('/api/auth/google'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accessToken: authResult.accessToken }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { success: false, error: data.error || data.detail || 'Google authentication failed on server.' };
+      }
+      if (data.token) {
+        await persistToken(data.token);
+      }
+      return { success: true, user: data.user, token: data.token };
     }
-    return { success: true, user: data.user, token: data.token };
+
+    return { success: false, error: 'Google sign-in was cancelled.' };
   } catch (err: unknown) {
     return { success: false, error: (err as Error).message || 'Google authentication error.' };
   }
@@ -80,12 +129,12 @@ export async function loginWithGoogle(): Promise<AuthResponse> {
 
 export async function getCurrentUser(): Promise<User | null> {
   try {
-    const token = localStorage.getItem('skinsense_auth_token');
+    const token = await getStoredToken();
     const headers: Record<string, string> = {};
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    const res = await fetch('/api/auth/me', { headers });
+    const res = await fetch(getApiUrl('/api/auth/me'), { headers });
     if (!res.ok) return null;
     const data = await res.json();
     return data.user || null;
@@ -96,8 +145,8 @@ export async function getCurrentUser(): Promise<User | null> {
 
 export async function logoutUser(): Promise<void> {
   try {
-    localStorage.removeItem('skinsense_auth_token');
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await removePersistedToken();
+    await fetch(getApiUrl('/api/auth/logout'), { method: 'POST' });
   } catch {
     // ignore
   }
@@ -105,12 +154,12 @@ export async function logoutUser(): Promise<void> {
 
 export async function getUserHistory(): Promise<AnalysisResult[]> {
   try {
-    const token = localStorage.getItem('skinsense_auth_token');
+    const token = await getStoredToken();
     const headers: Record<string, string> = {};
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    const res = await fetch('/api/user/history', { headers });
+    const res = await fetch(getApiUrl('/api/user/history'), { headers });
     if (!res.ok) return [];
     const data = await res.json();
     return data.history || [];
@@ -121,12 +170,12 @@ export async function getUserHistory(): Promise<AnalysisResult[]> {
 
 export async function saveUserScanHistory(scan: AnalysisResult): Promise<void> {
   try {
-    const token = localStorage.getItem('skinsense_auth_token');
+    const token = await getStoredToken();
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
     }
-    await fetch('/api/user/history', {
+    await fetch(getApiUrl('/api/user/history'), {
       method: 'POST',
       headers,
       body: JSON.stringify({ scan }),

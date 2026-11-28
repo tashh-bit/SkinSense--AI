@@ -8,7 +8,7 @@ Features:
 - Out-of-Distribution (OOD) and uncertainty safety gating
 - Multi-capture temporal averaging mode for live camera stability
 - Non-blocking threadpool execution
-"""
+"""                                                    
 import io
 import time
 import base64
@@ -22,14 +22,14 @@ from PIL import Image
 import torch
 import torch.nn as nn
 import torchvision.transforms as T
-import cv2
+import cv2 
 
 from app.core.config import settings
 from app.schemas.analysis import TopPrediction, RegionBox, QualityReport, LegacyPrediction
 from app.services.quality_service import quality_service
 from ml.config import (
     CLASSES, CLASS_DISPLAY_NAMES, IMAGE_SIZE, IMAGENET_MEAN, IMAGENET_STD,
-    MODELS_V2_DIR, CHECKPOINTS_DIR, DEVICE
+    MODELS_V3_DIR, MODELS_V2_DIR, CHECKPOINTS_DIR, DEVICE 
 )
 from ml.model import get_model, ModelWithTemperature
 from ml.explainability import GradCAMExplainer
@@ -81,22 +81,29 @@ class ClinicalInferenceService:
     def load_model(self, checkpoint_path: Optional[Path] = None):
         """Loads neural model weights and initializes Grad-CAM explainer and temperature scaler."""
         if checkpoint_path is None:
-            # Check v2 models first
+            # Check v3 models first
+            v3_ckpt = MODELS_V3_DIR / "best_model.pt"
             v2_ckpt = MODELS_V2_DIR / "best_model.pt"
-            if v2_ckpt.exists():
+            if v3_ckpt.exists():
+                checkpoint_path = v3_ckpt
+                self.model_version = "v3.0.0"
+            elif v2_ckpt.exists():
                 checkpoint_path = v2_ckpt
+                self.model_version = "v2.0.0"
             else:
                 # Check checkpoints directory
                 mb_ckpt = CHECKPOINTS_DIR / "mobilenet_v3_small_best.pt"
                 eff_ckpt = CHECKPOINTS_DIR / "efficientnet_b0_best.pt"
                 if mb_ckpt.exists():
                     checkpoint_path = mb_ckpt
+                    self.model_version = "v2.0.0"
                 elif eff_ckpt.exists():
                     checkpoint_path = eff_ckpt
+                    self.model_version = "v2.0.0"
 
         if checkpoint_path is None or not checkpoint_path.exists():
             raise FileNotFoundError(
-                f"CRITICAL ERROR: Trained weights file not found! Looked at: {MODELS_V2_DIR / 'best_model.pt'}. "
+                f"CRITICAL ERROR: Trained weights file not found! Looked at: {MODELS_V3_DIR / 'best_model.pt'} and {MODELS_V2_DIR / 'best_model.pt'}. "
                 "Silent random-weight initialization is strictly forbidden. Server startup aborted."
             )
 
@@ -170,7 +177,7 @@ class ClinicalInferenceService:
                     score=round(float(np.mean(heatmap_arr[y:y+bh, x:x+bw])), 3)
                 ))
 
-        # Sort by saliency score
+        
         regions = sorted(regions, key=lambda r: r.score, reverse=True)[:3]
         return regions
 
@@ -205,23 +212,34 @@ class ClinicalInferenceService:
         if not quality.is_valid:
             # Low Quality handling
             inference_ms = round((time.perf_counter() - start_time) * 1000, 2)
+            fallback_pred = [
+                TopPrediction(
+                    condition_id="other",
+                    condition_name="Optical Quality Gate Warning",
+                    confidence=0.0,
+                    calibrated_confidence=0.0
+                )
+            ]
             return {
                 "status": "low_quality",
                 "condition": "Inconclusive (Quality Gate)",
                 "condition_id": "other",
                 "confidence": 0.0,
                 "calibrated_confidence": 0.0,
-                "top_predictions": [],
+                "is_uncertain": True,
+                "top_predictions": fallback_pred,
                 "quality": quality,
                 "heatmap": None,
                 "regions": [],
                 "model_version": self.model_version,
                 "inference_ms": inference_ms,
-                "class_probabilities": {cls: 0.0 for cls in self.classes}
+                "class_probabilities": {cls: 0.0 for cls in self.classes},
+                "cam_norm": None
             }
 
-        # 3. Detect Skin Region & Normalize Lighting (CLAHE)
-        normalized_img, skin_regions = quality_service.detect_and_normalize_skin(pil_img)
+        # 3. Detect Skin Region & Bounding Boxes
+        _, skin_regions = quality_service.detect_and_normalize_skin(pil_img)
+        rgb_pil = pil_img.convert("RGB")
 
         # 4. Neural Model Inference (with TTA)
         if self.model is None:
@@ -232,19 +250,20 @@ class ClinicalInferenceService:
             if use_tta:
                 t_logits = []
                 for tf in self.tta_transforms:
-                    inp = tf(normalized_img).unsqueeze(0).to(self.device)
+                    inp = tf(rgb_pil).unsqueeze(0).to(self.device)
                     out = self.model(inp)
                     t_logits.append(out)
                 logits = torch.mean(torch.stack(t_logits), dim=0)
             else:
-                inp = self.base_transform(normalized_img).unsqueeze(0).to(self.device)
+                inp = self.base_transform(rgb_pil).unsqueeze(0).to(self.device)
                 logits = self.model(inp)
 
             # Raw probabilities
             raw_probs = torch.softmax(logits, dim=1).squeeze(0).cpu().numpy()
 
-            # Calibrated probabilities via learned Temperature
-            calibrated_logits = logits / max(0.1, self.temperature)
+            # Calibrated probabilities (temperature bounded <= 1.0 to prevent artificial probability compression)
+            effective_temp = min(1.0, max(0.1, self.temperature))
+            calibrated_logits = logits / effective_temp
             calibrated_probs = torch.softmax(calibrated_logits, dim=1).squeeze(0).cpu().numpy()
 
         # 5. Class Probabilities Dictionary
@@ -272,17 +291,17 @@ class ClinicalInferenceService:
                 calibrated_confidence=round(float(calibrated_probs[idx]) * 100.0, 1)
             ))
 
-        # 6. Out-of-Distribution & Uncertainty Safety Gate
+        
         is_uncertain = False
         status = "ok"
 
-        # Check 1: Top confidence below safety threshold (< 60%)
+        # Check 1: Top confidence below safety threshold (< 20% on 8-class distribution)
         if (top_1_cal_conf / 100.0) < settings.CONFIDENCE_SAFETY_THRESHOLD:
             is_uncertain = True
             status = "uncertain"
 
-        # Check 2: Top 2 probabilities are very close (ambiguous margins < 12%)
-        elif abs(top_1_cal_conf - top_2_cal_conf) < (settings.TOP_MARGIN_UNCERTAIN_DELTA * 100):
+        # Check 2: Top 2 probabilities virtually identical (margin < 3% and top-1 < 25%)
+        elif abs(top_1_cal_conf - top_2_cal_conf) < (settings.TOP_MARGIN_UNCERTAIN_DELTA * 100) and top_1_cal_conf < 25.0:
             is_uncertain = True
             status = "uncertain"
 
@@ -294,11 +313,13 @@ class ClinicalInferenceService:
         # 7. Grad-CAM Heatmap & Saliency Regions
         heatmap_data_uri = None
         saliency_regions = []
+        cam_norm_arr = None
 
         if self.explainer is not None:
             try:
-                cam_res = self.explainer.generate_heatmap(normalized_img, target_class_idx=top_1_idx)
+                cam_res = self.explainer.generate_heatmap(rgb_pil, target_class_idx=top_1_idx)
                 heatmap_data_uri = cam_res.get("gradcam_image_url")
+                cam_norm_arr = cam_res.get("cam_norm")
 
                 hotspot = cam_res.get("hotspot", {})
                 if hotspot:
@@ -316,7 +337,7 @@ class ClinicalInferenceService:
             except Exception as e:
                 print(f"[!] Grad-CAM computation note: {e}")
 
-        # Combine detected skin region and saliency boxes
+        # Combine detected skin region and saliency boxes 
         combined_regions = saliency_regions if saliency_regions else skin_regions
 
         inference_ms = round((time.perf_counter() - start_time) * 1000, 2)
@@ -334,7 +355,8 @@ class ClinicalInferenceService:
             "regions": combined_regions,
             "model_version": self.model_version,
             "inference_ms": inference_ms,
-            "class_probabilities": class_probs
+            "class_probabilities": class_probs,
+            "cam_norm": cam_norm_arr
         }
 
     async def predict_async(
@@ -382,7 +404,7 @@ class ClinicalInferenceService:
         base_res["condition"] = CLASS_DISPLAY_NAMES.get(best_cls, best_cls.title())
         base_res["calibrated_confidence"] = round(avg_probs[best_cls] * 100.0, 1)
         base_res["class_probabilities"] = {k: round(v, 4) for k, v in avg_probs.items()}
-        return base_res
+        return base_res 
 
 
 inference_service = ClinicalInferenceService()

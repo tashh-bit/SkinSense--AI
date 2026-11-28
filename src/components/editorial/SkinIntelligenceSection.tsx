@@ -45,7 +45,7 @@ export const SkinIntelligenceSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-transparent border-t border-white/50 overflow-hidden">
+    <section id="understand-section" className="py-20 md:py-28 bg-transparent border-t border-white/50 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* Section Header */}

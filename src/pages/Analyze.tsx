@@ -7,6 +7,7 @@ import { EditorialButton } from '../components/ui/EditorialButton';
 import { MagneticPill } from '../components/motion/MagneticPill';
 import { sendPredictionRequest } from '../lib/analyzer';
 import { CameraCapture } from '../components/camera/CameraCapture';
+import { takePhotoWithCamera, pickPhotoFromGallery, isNativePlatform } from '../lib/nativeCamera';
 import {
   Upload,
   Camera,
@@ -19,6 +20,7 @@ import {
   Smile,
   Shield,
   Scan,
+  Image as ImageIcon,
 } from 'lucide-react';
 
 type AnalysisStep = 'upload' | 'preview' | 'analyzing';
@@ -35,18 +37,37 @@ const SCAN_STAGES = [
 
 const SAMPLE_PHOTOS = [
   {
-    name: 'Natural Glow (Balanced)',
-    url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
+    name: 'Natural Glow (Balanced Skin)',
+    url: '/samples/healthy.jpg',
   },
   {
-    name: 'Sun-Kissed (Mild Pigment)',
-    url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80',
+    name: 'Acne (Active Blemishes)',
+    url: '/samples/acne.jpg',
   },
   {
-    name: 'Sensitive Complexion',
-    url: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+    name: 'Sensitive Complexion (Eczema)',
+    url: '/samples/eczema.jpg',
+  },
+  {
+    name: 'Hyperpigmentation (Dark Spots)',
+    url: '/samples/pigmentation.jpg',
+  },
+  {
+    name: 'Psoriasis (Scaly Patches)',
+    url: '/samples/psoriasis.jpg',
+  },
+  {
+    name: 'Facial Flushing (Rosacea)',
+    url: '/samples/rosacea.jpg',
   },
 ];
+
+interface AnalysisErrorInfo {
+  type: 'quality' | 'server' | 'network';
+  title: string;
+  guidance: string;
+  issues?: string[];
+}
 
 export const Analyze: React.FC = () => {
   const { saveNewAnalysis, setCurrentPage } = useSkinSense();
@@ -54,7 +75,7 @@ export const Analyze: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isCameraActive, setIsCameraActive] = useState<boolean>(false);
   const [currentStageIndex, setCurrentStageIndex] = useState<number>(0);
-  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [analysisError, setAnalysisError] = useState<AnalysisErrorInfo | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const scanIntervalRef = useRef<number | null>(null);
@@ -82,6 +103,7 @@ export const Analyze: React.FC = () => {
         setSelectedImage(event.target.result as string);
         setStep('preview');
         setIsCameraActive(false);
+        setAnalysisError(null);
       }
     };
     reader.readAsDataURL(file);
@@ -97,9 +119,49 @@ export const Analyze: React.FC = () => {
           setSelectedImage(event.target.result as string);
           setStep('preview');
           setIsCameraActive(false);
+          setAnalysisError(null);
         }
       };
       reader.readAsDataURL(file);
+    }
+  };
+
+  const handleNativeCamera = async () => {
+    if (isNativePlatform()) {
+      try {
+        const captured = await takePhotoWithCamera();
+        if (captured?.dataUrl) {
+          setSelectedImage(captured.dataUrl);
+          setStep('preview');
+          setIsCameraActive(false);
+          setAnalysisError(null);
+        }
+      } catch (err) {
+        console.warn('Native camera capture error:', err);
+        setIsCameraActive(true);
+      }
+    } else {
+      // On web / desktop browsers, open the interactive optical viewfinder!
+      setIsCameraActive(true);
+    }
+  };
+
+  const handleNativeGallery = async () => {
+    if (isNativePlatform()) {
+      try {
+        const picked = await pickPhotoFromGallery();
+        if (picked?.dataUrl) {
+          setSelectedImage(picked.dataUrl);
+          setStep('preview');
+          setIsCameraActive(false);
+          setAnalysisError(null);
+        }
+      } catch (err) {
+        console.warn('Native gallery pick error:', err);
+        fileInputRef.current?.click();
+      }
+    } else {
+      fileInputRef.current?.click();
     }
   };
 
@@ -126,10 +188,14 @@ export const Analyze: React.FC = () => {
       if (result.status === 'low_quality') {
         if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
         setStep('preview');
-        setAnalysisError(
-          result.quality?.guidance ||
-          'Photo quality is insufficient (blurry or extreme lighting). Please steady your camera and retake in soft daylight.'
-        );
+        setAnalysisError({
+          type: 'quality',
+          title: 'Photo Unsuitable for Analysis — Please Upload Another Photo',
+          guidance:
+            result.quality?.guidance ||
+            'The uploaded photo was unclear, blurry, or had extreme lighting. Please upload or take another photo with sharp focus in soft daylight.',
+          issues: result.quality?.issues && result.quality.issues.length > 0 ? result.quality.issues : undefined,
+        });
         return;
       }
 
@@ -142,14 +208,36 @@ export const Analyze: React.FC = () => {
       console.error('Analysis execution failed:', err);
       if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
       setStep('preview');
-      setAnalysisError('Unable to complete optical telemetry. Please try again with a clearer photo.');
+      const errMsg = err instanceof Error ? err.message : String(err);
+      if (errMsg.includes('[NetworkError]')) {
+        setAnalysisError({
+          type: 'network',
+          title: 'Backend Connection Offline',
+          guidance: 'Cannot connect to the SkinSense AI backend service. Please ensure the Python API server is running on http://localhost:8000.',
+          issues: [errMsg.replace(/\[NetworkError\]\s*/, '')],
+        });
+      } else if (errMsg.includes('[ServerError]')) {
+        setAnalysisError({
+          type: 'server',
+          title: 'Inference Server Error',
+          guidance: 'The backend service encountered an internal error during optical processing. Please try again or check the server logs.',
+          issues: [errMsg.replace(/\[ServerError\]\s*/, '')],
+        });
+      } else {
+        setAnalysisError({
+          type: 'server',
+          title: 'Analysis Pipeline Error',
+          guidance: 'An unexpected error occurred while communicating with the analysis pipeline.',
+          issues: [errMsg],
+        });
+      }
     }
   };
 
   return (
     <div className="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-12 bg-transparent">
       <div className="max-w-4xl mx-auto space-y-8">
-        
+
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between">
           <button
@@ -178,6 +266,15 @@ export const Analyze: React.FC = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-8"
           >
+            {/* Always mounted hidden file input so fallback triggers never fail */}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleFileSelect}
+              className="hidden"
+            />
+
             {/* Header */}
             <div className="text-center space-y-3 max-w-xl mx-auto">
               <h1 className="editorial-heading text-4xl sm:text-5xl md:text-6xl font-light text-[#2A2420]">
@@ -188,6 +285,45 @@ export const Analyze: React.FC = () => {
               </p>
             </div>
 
+            {/* Mobile Primary Camera & Gallery Touch Actions */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto">
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                onClick={handleNativeCamera}
+                className="p-4 sm:p-5 rounded-3xl bg-[#2A2420] text-[#FAF7F0] hover:bg-[#3D352F] flex items-center gap-3.5 shadow-lg border border-white/20 transition-all text-left"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-[#FAF7F0]/15 flex items-center justify-center shrink-0">
+                  <Camera className="w-6 h-6 text-[#E5CA8F]" />
+                </div>
+                <div>
+                  <span className="font-serif text-lg font-medium block text-white leading-tight">
+                    Take Skin Photo
+                  </span>
+                  <span className="font-sans text-xs text-[#DDD5CB] block mt-0.5">
+                    Live camera capture
+                  </span>
+                </div>
+              </motion.button>
+
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                onClick={handleNativeGallery}
+                className="p-4 sm:p-5 rounded-3xl glass-strong hover:bg-white/60 flex items-center gap-3.5 shadow-sm border border-white/80 transition-all text-left"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-[#8C6D2B]/10 flex items-center justify-center shrink-0">
+                  <ImageIcon className="w-6 h-6 text-[#8C6D2B]" />
+                </div>
+                <div>
+                  <span className="font-serif text-lg font-medium block text-[#2A2420] leading-tight">
+                    Photo Gallery
+                  </span>
+                  <span className="font-sans text-xs text-[#554A42] block mt-0.5">
+                    Choose existing photo
+                  </span>
+                </div>
+              </motion.button>
+            </div>
+
             {/* Camera Viewfinder */}
             {isCameraActive ? (
               <CameraCapture
@@ -195,6 +331,7 @@ export const Analyze: React.FC = () => {
                   setSelectedImage(dataUrl);
                   setIsCameraActive(false);
                   setStep('preview');
+                  setAnalysisError(null);
                 }}
                 onCancel={() => setIsCameraActive(false)}
                 onFallbackUpload={() => {
@@ -210,14 +347,6 @@ export const Analyze: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 className="group relative cursor-pointer rounded-[2.5rem] p-10 sm:p-16 text-center border-2 border-dashed border-white/80 hover:border-[#8C6D2B] glass hover:bg-white/40 transition-all duration-300 shadow-soft"
               >
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileSelect}
-                  className="hidden"
-                />
-
                 <div className="max-w-md mx-auto space-y-5">
                   <motion.div
                     whileHover={{ scale: 1.08 }}
@@ -253,13 +382,23 @@ export const Analyze: React.FC = () => {
                       <EditorialButton
                         variant="secondary"
                         size="sm"
-                        onClick={() => setIsCameraActive(true)}
+                        onClick={handleNativeCamera}
                         className="gap-2 glass-btn"
                       >
                         <Camera className="w-3.5 h-3.5" />
-                        <span>Open Camera</span>
+                        <span>Take Photo</span>
                       </EditorialButton>
                     </MagneticPill>
+                  </div>
+
+                  <div className="pt-1 text-center" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      onClick={() => setIsCameraActive(true)}
+                      className="text-[11px] font-mono text-[#7D7166] hover:text-[#2A2420] underline transition-colors"
+                    >
+                      Or open live webcam viewfinder
+                    </button>
                   </div>
                 </div>
               </div>
@@ -287,6 +426,7 @@ export const Analyze: React.FC = () => {
                     onClick={() => {
                       setSelectedImage(sample.url);
                       setStep('preview');
+                      setAnalysisError(null);
                     }}
                     className="group relative rounded-2xl overflow-hidden aspect-[4/3] glass p-1 shadow-soft transition-all text-left focus:outline-none"
                   >
@@ -357,16 +497,42 @@ export const Analyze: React.FC = () => {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-2xl bg-[#85341E]/10 border border-[#85341E]/30 text-left flex items-start gap-3"
+                className={`p-4 rounded-2xl text-left flex items-start gap-3 border ${analysisError.type === 'network'
+                  ? 'bg-amber-500/10 border-amber-500/30'
+                  : analysisError.type === 'server'
+                    ? 'bg-rose-500/10 border-rose-500/30'
+                    : 'bg-[#85341E]/10 border-[#85341E]/30'
+                  }`}
               >
-                <AlertCircle className="w-5 h-5 text-[#85341E] shrink-0 mt-0.5" />
-                <div className="space-y-1 text-xs">
-                  <span className="font-semibold text-[#85341E] block font-sans">
-                    Optical Quality Gate Warning
+                <AlertCircle
+                  className={`w-5 h-5 shrink-0 mt-0.5 ${analysisError.type === 'network'
+                    ? 'text-amber-700'
+                    : analysisError.type === 'server'
+                      ? 'text-rose-700'
+                      : 'text-[#85341E]'
+                    }`}
+                />
+                <div className="space-y-1.5 text-xs flex-1">
+                  <span
+                    className={`font-semibold block font-sans ${analysisError.type === 'network'
+                      ? 'text-amber-800'
+                      : analysisError.type === 'server'
+                        ? 'text-rose-800'
+                        : 'text-[#85341E]'
+                      }`}
+                  >
+                    {analysisError.title}
                   </span>
                   <p className="text-[#554A42] leading-relaxed">
-                    {analysisError}
+                    {analysisError.guidance}
                   </p>
+                  {analysisError.issues && analysisError.issues.length > 0 && (
+                    <ul className="list-disc list-inside space-y-1 text-[#554A42] font-mono text-[11px] pt-1">
+                      {analysisError.issues.map((issue, idx) => (
+                        <li key={idx}>{issue}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </motion.div>
             )}
@@ -383,7 +549,7 @@ export const Analyze: React.FC = () => {
                   alt="Selected skin scan preview"
                   className="w-full h-full object-cover object-center"
                 />
-                
+
                 {/* Optical alignment frame overlay */}
                 <div className="absolute inset-4 rounded-2xl border border-white/40 pointer-events-none" />
 
@@ -405,15 +571,27 @@ export const Analyze: React.FC = () => {
                   </EditorialButton>
                 </MagneticPill>
 
-                <EditorialButton
-                  variant="secondary"
-                  size="md"
-                  onClick={() => setStep('upload')}
-                  className="gap-2 glass-btn"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Choose Different Photo</span>
-                </EditorialButton>
+                <div className="flex flex-wrap items-center gap-2">
+                  <EditorialButton
+                    variant="secondary"
+                    size="md"
+                    onClick={handleNativeCamera}
+                    className="gap-1.5 glass-btn text-xs"
+                  >
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>Retake Photo</span>
+                  </EditorialButton>
+
+                  <EditorialButton
+                    variant="secondary"
+                    size="md"
+                    onClick={handleNativeGallery}
+                    className="gap-1.5 glass-btn text-xs"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    <span>Change from Gallery</span>
+                  </EditorialButton>
+                </div>
               </div>
             </GlassCard>
           </motion.div>
@@ -441,7 +619,7 @@ export const Analyze: React.FC = () => {
 
             {/* Premium Scanning HUD */}
             <GlassCard variant="glass" className="p-8 rounded-[2.5rem] space-y-8">
-              
+
               {/* Image with subtle luminous aperture & scan line */}
               <div className="relative mx-auto max-w-xs aspect-[4/5] rounded-3xl overflow-hidden shadow-medium border border-white/40 bg-[#2A2420]">
                 <img
@@ -522,13 +700,12 @@ export const Analyze: React.FC = () => {
                     return (
                       <div
                         key={idx}
-                        className={`flex items-center gap-2.5 text-xs transition-opacity duration-300 ${
-                          isCurrent
-                            ? 'text-[#2A2420] font-medium'
-                            : isPassed
+                        className={`flex items-center gap-2.5 text-xs transition-opacity duration-300 ${isCurrent
+                          ? 'text-[#2A2420] font-medium'
+                          : isPassed
                             ? 'text-[#3D5440] font-medium'
                             : 'text-[#554A42] opacity-40'
-                        }`}
+                          }`}
                       >
                         {isPassed ? (
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#3D5440] shrink-0" />
@@ -545,8 +722,11 @@ export const Analyze: React.FC = () => {
               </div>
 
               {analysisError && (
-                <div className="p-4 rounded-2xl bg-[#F9EDE8] border border-[#E8C6BB] text-xs text-[#934029] flex items-center justify-between">
-                  <span>{analysisError}</span>
+                <div className="p-4 rounded-2xl bg-[#F9EDE8] border border-[#E8C6BB] text-xs text-[#934029] flex items-center justify-between gap-3">
+                  <div className="space-y-0.5 text-left">
+                    <span className="font-semibold block">{analysisError.title}</span>
+                    <p className="text-[#554A42]">{analysisError.guidance}</p>
+                  </div>
                   <EditorialButton
                     variant="outline"
                     size="sm"

@@ -56,20 +56,25 @@ class RecommendationService:
         # Clinical Safety Trigger: Low-confidence / high-risk / uncertain
         if confidence < (settings.CONFIDENCE_SAFETY_THRESHOLD * 100) or is_uncertain:
             doctor_alert = (
-                "AUTOMATED SCREENING SAFETY TRIGGER: The neural network registered elevated uncertainty "
-                f"({confidence:.1f}% confidence). In-person clinical dermatoscopy by a board-certified "
-                "dermatologist is recommended rather than relying on self-directed topicals."
+                f"Low confidence ({confidence:.1f}%): We recommend consulting a qualified dermatologist "
+                "in person for an accurate assessment rather than trying home remedies."
             )
             if doctor_alert not in when_to_see_doctor:
                 when_to_see_doctor.insert(0, doctor_alert)
 
         meta = {
             "condition_name": condition_data.get("condition_name", condition_id.title()),
+            "detected_concern": condition_data.get("detected_concern", condition_data.get("condition_name", condition_id.title())),
+            "what_it_means": condition_data.get("what_it_means", condition_data.get("summary", "")),
+            "common_signs": condition_data.get("common_signs", []),
+            "possible_causes": condition_data.get("possible_causes", []),
+            "basic_skincare_tips": condition_data.get("basic_skincare_tips", []),
+            "when_to_see_doctor": when_to_see_doctor or condition_data.get("when_to_see_doctor", []),
             "severity": target_sev,
             "severity_level": sev_data.get("severity_level", condition_data.get("default_severity_level", 2)),
             "detected_concerns": condition_data.get("detected_concerns", []),
             "key_observation": condition_data.get("key_observation", ""),
-            "summary": condition_data.get("summary", ""),
+            "summary": condition_data.get("what_it_means", condition_data.get("summary", "")),
             "avoid_ingredients": sev_data.get("avoid_ingredients", [])
         }
 

@@ -24,6 +24,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application source code and models
 COPY app/ ./app/
+COPY models/skinsense_v3/ ./models/skinsense_v3/
 COPY models/skinsense_v2/ ./models/skinsense_v2/
 COPY ml/ ./ml/
 

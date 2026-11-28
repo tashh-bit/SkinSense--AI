@@ -50,8 +50,15 @@ class SkinClassifier(nn.Module):
             )
 
         elif "efficientnet" in self.architecture:
-            weights = models.EfficientNet_B0_Weights.DEFAULT if pretrained else None
-            base_model = models.efficientnet_b0(weights=weights)
+            if "b2" in self.architecture:
+                weights = models.EfficientNet_B2_Weights.DEFAULT if pretrained else None
+                base_model = models.efficientnet_b2(weights=weights)
+            elif "b3" in self.architecture:
+                weights = models.EfficientNet_B3_Weights.DEFAULT if pretrained else None
+                base_model = models.efficientnet_b3(weights=weights)
+            else:
+                weights = models.EfficientNet_B0_Weights.DEFAULT if pretrained else None
+                base_model = models.efficientnet_b0(weights=weights)
             in_features = base_model.classifier[1].in_features
 
             self.features = base_model.features
@@ -183,3 +190,35 @@ def compute_ece(probs: np.ndarray, labels: np.ndarray, n_bins: int = 10) -> floa
             ece += np.abs(conf_in_bin - acc_in_bin) * prop_in_bin
 
     return float(ece)
+
+
+class SkinEnsembleClassifier(nn.Module):
+    """
+    Ensemble classifier aggregating predictions across multiple deep backbones
+    with support for Test-Time Augmentation (TTA).
+    """
+    def __init__(self, models_list: list, weights: Optional[list] = None):
+        super().__init__()
+        self.models_list = nn.ModuleList(models_list)
+        self.weights = weights if weights else [1.0 / len(models_list)] * len(models_list)
+
+    def forward(self, x: torch.Tensor, use_tta: bool = False) -> torch.Tensor:
+        if use_tta:
+            # TTA: original + horizontal flip
+            x_flip = torch.flip(x, dims=[-1])
+            p1 = self._predict_prob(x)
+            p2 = self._predict_prob(x_flip)
+            avg_prob = (p1 + p2) / 2.0
+        else:
+            avg_prob = self._predict_prob(x)
+        # Convert averaged probability back to logit space for standard downstream softmax/losses
+        return torch.log(avg_prob.clamp(min=1e-7))
+
+    def _predict_prob(self, x: torch.Tensor) -> torch.Tensor:
+        all_probs = []
+        for m, w in zip(self.models_list, self.weights):
+            logits = m(x)
+            probs = torch.softmax(logits, dim=1)
+            all_probs.append(probs * w)
+        return torch.stack(all_probs).sum(dim=0)
+

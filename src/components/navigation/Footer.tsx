@@ -14,7 +14,6 @@ export const Footer: React.FC = () => {
     { label: 'Diet & Nutrition', page: 'diet' },
     { label: 'Account / Login', page: 'login' },
     { label: 'History', page: 'history' },
-    { label: 'About', page: 'about' },
   ];
 
   return (

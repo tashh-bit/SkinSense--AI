@@ -1,4 +1,5 @@
 import { AnalysisResult } from '../types';
+import { getApiUrl } from './apiConfig';
 
 /**
  * Sends image Blob or file to the FastAPI prediction endpoint using multipart/form-data.
@@ -22,10 +23,11 @@ export async function sendPredictionRequest(
     });
   }
 
+  const configuredEndpoint = getApiUrl('/api/analyze');
   const endpoint =
     (typeof window !== 'undefined' &&
       (window as unknown as { __SKINSENSE_API_URL?: string }).__SKINSENSE_API_URL) ||
-    '/api/analyze';
+    configuredEndpoint;
 
   const formData = new FormData();
   if (typeof imageBlobOrUrl === 'string') {
@@ -47,19 +49,27 @@ export async function sendPredictionRequest(
   } catch (networkErr: unknown) {
     const msg = networkErr instanceof Error ? networkErr.message : String(networkErr);
     throw new Error(
-      `Cannot connect to SkinSense AI backend (${endpoint}): ${msg}. Please ensure the FastAPI server is running on http://localhost:8000.`
+      `[NetworkError] Cannot connect to SkinSense AI backend (${endpoint}): ${msg}. Please ensure the FastAPI server is running on http://localhost:8000.`
     );
   }
 
   if (!response.ok) {
     const errData = await response.json().catch(() => ({}));
     const errDetail = errData.detail || errData.message || response.statusText;
-    throw new Error(`Inference engine rejected image (HTTP ${response.status}): ${errDetail}`);
+    if (response.status === 502 || response.status === 503 || response.status === 504) {
+      throw new Error(
+        `[NetworkError] Backend server on http://127.0.0.1:8000 is unreachable (${response.status} ${errDetail}). The FastAPI uvicorn server is not running.`
+      );
+    } else if (response.status >= 500) {
+      throw new Error(`[ServerError] Server error (${response.status}): ${errDetail}. Please try again.`);
+    } else {
+      throw new Error(`[ClientError] Upload rejected (${response.status}): ${errDetail}`);
+    }
   }
 
   const data = await response.json();
   if (!data || !data.metrics) {
-    throw new Error('Inference server returned an invalid or incomplete response structure.');
+    throw new Error('[ServerError] Inference server returned an invalid or incomplete response structure.');
   }
 
   return {

@@ -22,7 +22,7 @@ export const History: React.FC = () => {
   const afterAnalysis = analyses[afterIndex] || analyses[0];
 
   // Calculate score difference
-  const scoreDiff = afterAnalysis.overallScore - beforeAnalysis.overallScore;
+  const scoreDiff = (afterAnalysis?.overallScore ?? 0) - (beforeAnalysis?.overallScore ?? 0);
 
   return (
     <div className="min-h-screen py-10 md:py-16 px-4 sm:px-6 lg:px-12 bg-transparent">

@@ -1,252 +1,495 @@
 {
   "acne": {
-    "condition_name": "Acne Vulgaris",
-    "display_title": "Follicular Blemish & Acne Management",
+    "condition_name": "Acne (Pimples & Clogged Pores)",
+    "display_title": "Acne & Blemish Care",
     "default_severity": "Moderate",
     "default_severity_level": 2,
-    "detected_concerns": ["Inflammatory Papules", "Follicular Congestion", "Mild Erythema", "Microcomedones"],
-    "key_observation": "Clustered follicular microcomedones with localized superficial inflammation.",
-    "summary": "Preliminary dermal screening indicates polymorphic inflammatory papules and localized microcomedones concentrated around follicular openings.",
+    "detected_concern": "Acne (Pimples & Clogged Pores)",
+    "what_it_means": "Small bumps, blackheads, whiteheads, or inflamed red pimples on your skin. They develop when natural skin oils and dead skin cells block your pores.",
+    "common_signs": [
+      "Red, tender bumps or whiteheads on the cheeks, forehead, or chin",
+      "Small clogged pores or blackheads in oilier areas",
+      "Localized redness and mild soreness around active breakouts"
+    ],
+    "possible_causes": [
+      "Extra oil production mixed with trapped dead skin cells",
+      "Natural skin bacteria multiplying inside clogged pores",
+      "Hormonal changes, stress, or heavy pore-clogging products"
+    ],
+    "basic_skincare_tips": [
+      "Wash your face gently twice a day with a mild, soap-free cleanser.",
+      "Use gentle ingredients like Salicylic Acid (BHA) or Niacinamide to keep pores clear.",
+      "Never pick, squeeze, or pop pimples to prevent scarring and dark marks.",
+      "Choose lightweight, oil-free, non-comedogenic moisturizers and sunscreen."
+    ],
+    "when_to_see_doctor": [
+      "If you develop deep, painful cysts or nodules under the skin.",
+      "If breakouts do not improve after 6 to 8 weeks of consistent gentle skincare.",
+      "If blemishes leave deep marks, scars, or persistent dark patches."
+    ],
+    "detected_concerns": ["Red Blemishes", "Clogged Pores", "Excess Oil", "Small Whiteheads"],
+    "key_observation": "Visible small bumps and clogged pores with localized redness around active spots.",
+    "summary": "The photo shows typical acne signs, including small blemishes and clogged pores. Gentle, non-comedogenic skincare can help clear pores without drying your skin.",
     "severities": {
       "Mild": {
         "severity_level": 1,
         "routine": [
-          {"step": 1, "phase": "Morning", "title": "Gentle Cleanser", "productName": "pH 5.5 Amino Acid Cleanser", "actives": ["Glycerin", "Zinc PCA"], "instructions": "Wash gently with lukewarm water, pat dry."},
-          {"step": 2, "phase": "Morning", "title": "Hydration", "productName": "Oil-Free Lightweight Gel Cream", "actives": ["Niacinamide 2%", "Centella Asiatica"], "instructions": "Apply 1-2 pumps across face."},
-          {"step": 3, "phase": "Morning", "title": "Sun Protection", "productName": "Mineral Matte SPF 50+", "actives": ["Zinc Oxide", "Titanium Dioxide"], "instructions": "Apply generously 15 minutes before sun exposure."},
-          {"step": 4, "phase": "Evening", "title": "Targeted Exfoliation", "productName": "Salicylic Acid 1.5% Clarifying Serum", "actives": ["BHA", "Allantoin"], "instructions": "Apply 3 nights per week to congested zones."}
+          {"step": 1, "phase": "Morning", "title": "Gentle Cleanser", "productName": "pH 5.5 Gentle Amino Acid Cleanser", "actives": ["Glycerin", "Zinc PCA"], "instructions": "Wash gently with lukewarm water and pat dry with a clean towel."},
+          {"step": 2, "phase": "Morning", "title": "Light Hydration", "productName": "Oil-Free Lightweight Gel Cream", "actives": ["Niacinamide 2%", "Centella Asiatica"], "instructions": "Apply 1-2 pumps across your face for balanced hydration."},
+          {"step": 3, "phase": "Morning", "title": "Sun Protection", "productName": "Matte Mineral SPF 50+", "actives": ["Zinc Oxide", "Titanium Dioxide"], "instructions": "Apply generously every morning before going outdoors."},
+          {"step": 4, "phase": "Evening", "title": "Gentle Pore Care", "productName": "Salicylic Acid 1.5% Clarifying Serum", "actives": ["BHA", "Allantoin"], "instructions": "Apply 3 nights per week to areas with blackheads or clogged pores."}
         ],
         "diet": [
-          {"category": "Antioxidants", "recommendation": "Incorporate low-glycemic berries, leafy greens, and zinc-rich pumpkin seeds."},
-          {"category": "Hydration", "recommendation": "Maintain 2.5L daily water intake to support cellular turnover."},
-          {"category": "Reduction", "recommendation": "Limit high-glycemic sugars and refined dairy which can spike IGF-1."}
+          {"category": "Antioxidants", "recommendation": "Enjoy fresh berries, green leafy vegetables, and zinc-rich pumpkin seeds."},
+          {"category": "Hydration", "recommendation": "Drink 2 to 3 liters of water daily to support healthy skin renewal."},
+          {"category": "Sugar Moderation", "recommendation": "Limit sugary snacks and refined drinks, which can trigger excess oil production."}
         ],
-        "ingredients": ["Salicylic Acid (BHA 1-2%)", "Niacinamide", "Zinc PCA", "Azelaic Acid", "Centella Asiatica"],
-        "avoid_ingredients": ["Coconut Oil", "Heavy Isopropyl Myristate", "Denatured Alcohol", "Harsh Walnut Scrubs"],
+        "ingredients": ["Salicylic Acid (BHA)", "Niacinamide", "Zinc PCA", "Azelaic Acid", "Centella Asiatica"],
+        "avoid_ingredients": ["Heavy Coconut Oil", "Harsh Abrasive Face Scrubs", "Drying Denatured Alcohol"],
         "when_to_see_doctor": [
-          "If papules fail to improve after 8 weeks of consistent non-comedogenic care.",
-          "If blemishes leave indented scars or persistent dark marks.",
-          "If rapid flare-ups occur following hormonal shifts."
+          "If pimples do not improve after 8 weeks of gentle daily care.",
+          "If blemishes leave indented scars or dark spots."
         ]
       },
       "Moderate": {
         "severity_level": 2,
         "routine": [
-          {"step": 1, "phase": "Morning", "title": "Clarifying Cleanser", "productName": "Foaming Zinc & Green Tea Cleanser", "actives": ["Zinc PCA", "Green Tea Extract"], "instructions": "Massage gently for 45 seconds."},
-          {"step": 2, "phase": "Morning", "title": "Antioxidant & Tone", "productName": "Azelaic Acid 10% Soothing Suspension", "actives": ["Azelaic Acid", "Colloidal Oat"], "instructions": "Soothes redness and inhibits microbial growth."},
-          {"step": 3, "phase": "Morning", "title": "Barrier Support", "productName": "Ceramide Hydra-Gel", "actives": ["Ceramides NP/AP", "Hyaluronic Acid"], "instructions": "Seals hydration without clogging pores."},
-          {"step": 4, "phase": "Morning", "title": "Daily Shield", "productName": "Broad Spectrum Fluid SPF 50+", "actives": ["Zinc Oxide", "Niacinamide"], "instructions": "Reapply every 2 hours if outdoors."},
-          {"step": 5, "phase": "Evening", "title": "Night Treatment", "productName": "Encapsulated Retinal 0.05% Emulsion", "actives": ["Retinaldehyde", "Bisabolol"], "instructions": "Apply pea-sized amount over dry skin 3 evenings/week."}
+          {"step": 1, "phase": "Morning", "title": "Clarifying Wash", "productName": "Foaming Zinc & Green Tea Cleanser", "actives": ["Zinc PCA", "Green Tea Extract"], "instructions": "Gently massage over damp skin for 45 seconds, then rinse."},
+          {"step": 2, "phase": "Morning", "title": "Soothing Care", "productName": "Azelaic Acid 10% Soothing Cream", "actives": ["Azelaic Acid", "Colloidal Oat"], "instructions": "Calms redness and helps keep skin clear of bacteria."},
+          {"step": 3, "phase": "Morning", "title": "Barrier Gel", "productName": "Ceramide Hydra-Gel", "actives": ["Ceramides", "Hyaluronic Acid"], "instructions": "Locks in hydration without feeling greasy or clogging pores."},
+          {"step": 4, "phase": "Morning", "title": "Daily Sunscreen", "productName": "Broad Spectrum Fluid SPF 50+", "actives": ["Zinc Oxide", "Niacinamide"], "instructions": "Protects healing skin from sun-induced dark marks."},
+          {"step": 5, "phase": "Evening", "title": "Night Treatment", "productName": "Gentle Retinal 0.05% Emulsion", "actives": ["Retinaldehyde", "Bisabolol"], "instructions": "Apply a small pea-sized amount on dry skin 2 to 3 evenings a week."}
         ],
         "diet": [
-          {"category": "Anti-Inflammatory", "recommendation": "Omega-3 rich wild salmon, walnuts, chia seeds to calm systemic inflammation."},
-          {"category": "Gut Health", "recommendation": "Probiotic foods (kefir, fermented kimchi) to balance the gut-skin axis."},
-          {"category": "Glycemic Index", "recommendation": "Replace white flour and sucrose with complex whole grains and lentils."}
+          {"category": "Healthy Fats", "recommendation": "Include wild salmon, walnuts, and chia seeds to naturally calm inflammation."},
+          {"category": "Gut Health", "recommendation": "Enjoy probiotic foods like yogurt and kefir to support balanced digestion."},
+          {"category": "Whole Foods", "recommendation": "Choose lentils, oats, and whole grains instead of white bread and sweets."}
         ],
-        "ingredients": ["Azelaic Acid 10%", "Adapalene / Retinal", "Salicylic Acid 2%", "Niacinamide 4%", "Green Tea EGCG"],
-        "avoid_ingredients": ["Comedogenic Cocoa Butter", "Fragrance / Essential Oils", "Physical Abrasive Scrubs"],
+        "ingredients": ["Azelaic Acid 10%", "Gentle Retinoid (Retinal)", "Salicylic Acid 2%", "Niacinamide 4%"],
+        "avoid_ingredients": ["Heavy Cocoa Butter", "Artificial Perfumes / Fragrance", "Rough Walnut Scrubs"],
         "when_to_see_doctor": [
-          "Deep, painful nodular or cystic lesions beneath the skin surface.",
-          "Lesions showing signs of secondary infection or persistent oozing.",
-          "Resistance to over-the-counter actives after 6 weeks.",
-          "Severe psychological distress or scarring from ongoing breakouts."
+          "Deep, painful lumps or cysts beneath the surface of the skin.",
+          "Breakouts that show signs of infection or weeping.",
+          "Lack of improvement after 6 weeks of consistent over-the-counter care.",
+          "Severe emotional distress or scarring from ongoing breakouts."
         ]
       }
     }
   },
   "eczema": {
-    "condition_name": "Atopic Dermatitis / Eczema",
-    "display_title": "Barrier Restoration & Eczema Relief",
+    "condition_name": "Eczema (Dry & Irritated Skin)",
+    "display_title": "Eczema & Sensitive Skin Relief",
     "default_severity": "Moderate",
     "default_severity_level": 2,
-    "detected_concerns": ["Stratum Corneum Micro-Fissuring", "Sub-Epidermal Erythema", "Elevated TEWL", "Desquamation"],
-    "key_observation": "Weakened acid mantle with diminished ceramides, exhibiting heightened sensitivity to environmental triggers.",
-    "summary": "AI pattern analysis reveals superficial desquamation (micro-scaling) and diffused erythema characteristic of lipid barrier depletion.",
+    "detected_concern": "Eczema (Dry & Irritated Skin)",
+    "what_it_means": "A common skin condition that makes patches of skin dry, red, itchy, and sensitive. It happens when the skin's protective moisture barrier is weakened and loses water easily.",
+    "common_signs": [
+      "Dry, rough, or flaky patches of skin",
+      "Red or brownish irritation that feels itchy or tight",
+      "Heightened sensitivity to dry weather or scented products"
+    ],
+    "possible_causes": [
+      "A weakened skin moisture barrier that loses water quickly",
+      "Exposure to dry air, hot water, harsh soaps, or synthetic fragrances",
+      "Genetic sensitivity or exposure to dust and common irritants"
+    ],
+    "basic_skincare_tips": [
+      "Apply a rich, fragrance-free moisturizer within 3 minutes of washing to lock in water.",
+      "Use lukewarm water instead of hot showers, which can strip natural oils.",
+      "Avoid products containing alcohol, artificial perfumes, and harsh physical scrubs.",
+      "Look for soothing barrier ingredients like Ceramides and Colloidal Oatmeal."
+    ],
+    "when_to_see_doctor": [
+      "If itching is intense and disrupts your sleep or daily routine.",
+      "If the skin cracks, oozes fluid, or shows signs of a bacterial infection.",
+      "If regular gentle moisturizers do not bring noticeable relief within two weeks."
+    ],
+    "detected_concerns": ["Dry Rough Patches", "Skin Redness", "Weakened Moisture Barrier", "Surface Flakiness"],
+    "key_observation": "Weakened moisture barrier showing signs of dryness, redness, and sensitivity.",
+    "summary": "The scan shows dry, sensitive patches where your skin's moisture barrier needs extra support. Rich, fragrance-free moisturizers will help soothe and protect the area.",
     "severities": {
       "Mild": {
         "severity_level": 1,
         "routine": [
-          {"step": 1, "phase": "Morning & Evening", "title": "Syndet Cleanser", "productName": "Soap-Free Gentle Barrier Wash", "actives": ["Colloidal Oatmeal", "Glycerin"], "instructions": "Wash with lukewarm water, never hot."},
-          {"step": 2, "phase": "Post-Bath (Within 3 min)", "title": "Barrier Cream", "productName": "Ceramide 3:1:1 Intensive Balm", "actives": ["Ceramides", "Cholesterol", "Free Fatty Acids"], "instructions": "Soak and seal technique."},
-          {"step": 3, "phase": "Daytime", "title": "Mineral Sunscreen", "productName": "Pure Physical Zinc SPF 50", "actives": ["100% Non-Nano Zinc Oxide"], "instructions": "Chemical filters can sting compromised barrier."}
+          {"step": 1, "phase": "Morning & Evening", "title": "Gentle Wash", "productName": "Soap-Free Gentle Barrier Wash", "actives": ["Colloidal Oatmeal", "Glycerin"], "instructions": "Wash gently with lukewarm water, never hot water."},
+          {"step": 2, "phase": "After Washing (Within 3 min)", "title": "Barrier Cream", "productName": "Ceramide Intensive Moisture Balm", "actives": ["Ceramides", "Fatty Acids"], "instructions": "Apply generously over damp skin to seal in moisture."},
+          {"step": 3, "phase": "Morning", "title": "Mineral Sunscreen", "productName": "Pure Physical Zinc SPF 50", "actives": ["Non-Nano Zinc Oxide"], "instructions": "Protects sensitive skin without causing stinging."}
         ],
         "diet": [
-          {"category": "Barrier Lipids", "recommendation": "Healthy fats like avocado, flaxseed oil, and evening primrose oil."},
-          {"category": "Hydration", "recommendation": "Electrolyte-rich broths and consistent water intake."}
+          {"category": "Healthy Fats", "recommendation": "Add avocado, flaxseed oil, and olive oil to your meals to support skin barrier lipids."},
+          {"category": "Hydration", "recommendation": "Drink plenty of water and warm herbal teas to keep your body hydrated."}
         ],
-        "ingredients": ["Colloidal Oatmeal", "Ceramides (NP, AP, EOP)", "Ectoin", "Squalane", "Centella Asiatica"],
-        "avoid_ingredients": ["Sulfates (SLS/SLES)", "Fragrance / Parfum", "Limonene / Linalool", "AHA / BHA Chemical Peels"],
+        "ingredients": ["Colloidal Oatmeal", "Ceramides", "Squalane", "Centella Asiatica"],
+        "avoid_ingredients": ["Harsh Sulfates (SLS)", "Artificial Fragrance / Perfume", "Strong Chemical Peels"],
         "when_to_see_doctor": [
-          "Cracked skin that oozes yellow fluid or develops golden honey-colored crusts.",
-          "Severe itching that disrupts regular sleep.",
-          "Skin that remains fiery red despite intensive emollient therapy."
+          "Cracked skin that oozes fluid or develops crusts.",
+          "Severe itching that prevents you from sleeping well.",
+          "Redness that does not improve with regular moisturizing."
         ]
       },
       "Moderate": {
         "severity_level": 2,
         "routine": [
-          {"step": 1, "phase": "All Day", "title": "Ultra-Rich Emollient", "productName": "Lipid Replenishing Ointment", "actives": ["Petrolatum", "Ceramide Complex", "Madecassoside"], "instructions": "Apply 3-4 times daily over damp skin."},
-          {"step": 2, "phase": "Evening", "title": "Anti-Itch Compress", "productName": "Thermal Spring Water & Ectoin Compress", "actives": ["Thermal Minerals", "Ectoin"], "instructions": "Apply cold compress for 10 minutes to soothe active itch."}
+          {"step": 1, "phase": "Throughout the Day", "title": "Rich Barrier Cream", "productName": "Lipid Replenishing Ointment", "actives": ["Petrolatum", "Ceramide Complex", "Madecassoside"], "instructions": "Apply 2 to 3 times a day over clean, damp skin."},
+          {"step": 2, "phase": "Evening", "title": "Soothing Compress", "productName": "Cool Water Soothing Compress", "actives": ["Thermal Water", "Ectoin"], "instructions": "Apply a cool damp cloth for 5-10 minutes to soothe active itching."}
         ],
         "diet": [
-          {"category": "Histamine Moderation", "recommendation": "Monitor high-histamine aged cheeses, wine, or cured meats if flare-ups correlate."},
-          {"category": "Omega Fatty Acids", "recommendation": "Supplement with high-EPA pharmaceutical grade fish oil or algae oil."}
+          {"category": "Balanced Nutrition", "recommendation": "Eat fresh vegetables, berries, and omega-3 rich fish to support overall skin wellness."},
+          {"category": "Food Sensitivities", "recommendation": "Notice if certain spicy or aged foods make your skin itchier."}
         ],
-        "ingredients": ["Ectoin 7%", "Pharmaceutical Grade Petrolatum", "Ceramides 3:1:1 Ratio", "Colloidal Oatmeal 2%"],
-        "avoid_ingredients": ["Retinoids", "Alpha-Hydroxy Acids", "Benzyl Alcohol", "Botanical Extracts"],
+        "ingredients": ["Ceramides", "Colloidal Oatmeal", "Pure Petroleum Jelly", "Centella Asiatica"],
+        "avoid_ingredients": ["Retinoids / Strong Acids", "Alcohol-based Toners", "Heavily Scented Body Sprays"],
         "when_to_see_doctor": [
-          "CRITICAL: Signs of eczema herpeticum (multiple small fluid-filled blisters).",
-          "Secondary bacterial infection with warmth, swelling, or systemic fever.",
-          "Failure to respond to barrier repair emollients within 72 hours.",
-          "Need for prescription topical calcineurin inhibitors or topical corticosteroids."
+          "Small fluid-filled blisters or open weeping skin.",
+          "Signs of infection like warmth, swelling, or fever.",
+          "If barrier creams do not bring improvement within 3 to 4 days.",
+          "To discuss prescription soothing creams with a doctor."
         ]
       }
     }
   },
   "pigmentation": {
-    "condition_name": "Hyperpigmentation & Melasma",
-    "display_title": "Melanin Modulation & Tone Radiance",
+    "condition_name": "Hyperpigmentation (Dark Spots & Uneven Tone)",
+    "display_title": "Dark Spot & Tone Care",
     "default_severity": "Moderate",
     "default_severity_level": 2,
-    "detected_concerns": ["Epidermal Melanin Clustering", "Uneven Optical Tone", "Post-Inflammatory Macules", "Photo-Aging Discoloration"],
-    "key_observation": "Localized overproduction of melanin triggered by cumulative UV exposure and cellular oxidative stress.",
-    "summary": "Preliminary analysis registers optical density variances corresponding to patchy hyper-melanosis across high sun-exposure zones.",
+    "detected_concern": "Hyperpigmentation (Dark Spots & Uneven Tone)",
+    "what_it_means": "Dark patches or spots on your skin caused by extra pigment production. They may appear due to sun exposure, acne marks, or hormonal changes.",
+    "common_signs": [
+      "Flat brown, tan, or dark spots on sun-exposed areas",
+      "Dark marks left behind after pimples or bug bites heal",
+      "Symmetrical darker patches across the forehead or cheeks"
+    ],
+    "possible_causes": [
+      "Sun exposure triggering the skin to produce extra melanin pigment",
+      "Healing marks left after acne breakouts or skin irritation",
+      "Hormonal fluctuations from pregnancy, birth control, or stress"
+    ],
+    "basic_skincare_tips": [
+      "Apply broad-spectrum SPF 50+ sunscreen every single morning, rain or shine.",
+      "Use gentle brightening ingredients like Vitamin C, Niacinamide, or Azelaic Acid.",
+      "Avoid harsh aggressive scrubbing, which can irritate the skin and darken marks.",
+      "Keep skin well-hydrated to support healthy natural cellular turnover."
+    ],
+    "when_to_see_doctor": [
+      "If any dark spot changes in size, shape, color, or has irregular jagged borders.",
+      "If dark patches spread rapidly or itch and bleed.",
+      "If you want professional treatments like prescription creams or clinical peels."
+    ],
+    "detected_concerns": ["Dark Sun Spots", "Uneven Skin Tone", "Post-Acne Marks", "Patchy Color Variance"],
+    "key_observation": "Concentrations of extra pigment on high-sun exposure zones or past breakout areas.",
+    "summary": "The analysis shows visible dark spots or uneven skin tone. Consistent daily sunscreen and gentle brightening serums can gradually fade these marks over time.",
     "severities": {
       "Mild": {
         "severity_level": 1,
         "routine": [
-          {"step": 1, "phase": "Morning", "title": "Brightening Cleanser", "productName": "Gentle L-Ascorbic Glow Cleanser", "actives": ["Vitamin C", "Glycerin"], "instructions": "Massage onto damp skin."},
-          {"step": 2, "phase": "Morning", "title": "Pigment Inhibitor", "productName": "Alpha-Arbutin 2% + HA Serum", "actives": ["Alpha-Arbutin", "Hyaluronic Acid"], "instructions": "Targets tyrosinase activity."},
-          {"step": 3, "phase": "Morning & Midday", "title": "Broad Spectrum Protection", "productName": "Tinted Mineral Fluid SPF 50+ PA++++", "actives": ["Iron Oxides", "Zinc Oxide"], "instructions": "Iron oxides protect against visible HEV blue light."}
+          {"step": 1, "phase": "Morning", "title": "Brightening Cleanser", "productName": "Gentle Vitamin C Glow Cleanser", "actives": ["Vitamin C", "Glycerin"], "instructions": "Wash gently with lukewarm water and pat dry."},
+          {"step": 2, "phase": "Morning", "title": "Tone Evening Serum", "productName": "Alpha-Arbutin 2% + HA Serum", "actives": ["Alpha-Arbutin", "Hyaluronic Acid"], "instructions": "Apply 3-4 drops across face to gently even out tone."},
+          {"step": 3, "phase": "Morning & Midday", "title": "Daily Sunscreen", "productName": "Tinted Mineral Fluid SPF 50+", "actives": ["Zinc Oxide", "Iron Oxides"], "instructions": "Essential step: reapply every 2 hours when outdoors to prevent darkening."}
         ],
         "diet": [
-          {"category": "Polyphenols", "recommendation": "Pomegranate, green tea, dark berries, and citrus bioflavonoids."},
-          {"category": "Carotenoids", "recommendation": "Cooked tomatoes (lycopene), carrots, sweet potatoes to build internal UV defense."}
+          {"category": "Antioxidants", "recommendation": "Eat citrus fruits, bell peppers, tomatoes, and green tea to support natural skin radiance."},
+          {"category": "Sun Resilience", "recommendation": "Enjoy cooked tomatoes (rich in lycopene) and sweet potatoes."}
         ],
-        "ingredients": ["Alpha-Arbutin", "Tranexamic Acid", "Niacinamide 5%", "Vitamin C (L-Ascorbic / THD)", "Azelaic Acid"],
-        "avoid_ingredients": ["Excessive Physical Scrubbing (worsens PIH)", "Citrus Juices (Phytophotodermatitis risk)"],
+        "ingredients": ["Vitamin C", "Niacinamide 5%", "Alpha-Arbutin", "Azelaic Acid"],
+        "avoid_ingredients": ["Aggressive Physical Scrubs", "Applying Lemon Juice Directly to Skin"],
         "when_to_see_doctor": [
-          "Any asymmetrical, irregular bordered, or rapidly changing pigmented lesion (ABCDE criteria).",
-          "Persistent dermal melasma resistant to topical tyrosinase inhibitors."
+          "Any spot that looks asymmetric, has jagged borders, or changes rapidly.",
+          "Persistent dark patches that do not lighten after several months of sun protection."
         ]
       },
       "Moderate": {
         "severity_level": 2,
         "routine": [
-          {"step": 1, "phase": "Morning", "title": "Triple Pigment Blocker", "productName": "Tranexamic Acid 5% + Niacinamide 5% Serum", "actives": ["Tranexamic Acid", "Niacinamide", "Kojic Acid Dipalmitate"], "instructions": "Apply morning and evening."},
-          {"step": 2, "phase": "Morning", "title": "Strict HEV/UVA Guard", "productName": "SPF 50+ Tinted Barrier Cream", "actives": ["Iron Oxides", "Zinc Oxide 18%"], "instructions": "Tinted iron oxides are mandatory for melasma."},
-          {"step": 3, "phase": "Evening", "title": "Cellular Turnover", "productName": "Retinal 0.1% Micro-Renewal Emulsion", "actives": ["Retinaldehyde", "Bakuchiol"], "instructions": "Accelerates dispersion of melanin deposits."}
+          {"step": 1, "phase": "Morning", "title": "Tone Defense Serum", "productName": "Tranexamic Acid 5% + Niacinamide Serum", "actives": ["Tranexamic Acid", "Niacinamide"], "instructions": "Apply morning and evening after washing."},
+          {"step": 2, "phase": "Morning", "title": "Broad Spectrum SPF", "productName": "SPF 50+ Tinted Shield", "actives": ["Zinc Oxide", "Iron Oxides"], "instructions": "Tinted sunscreens help shield against visible light that worsens dark spots."},
+          {"step": 3, "phase": "Evening", "title": "Night Renewal", "productName": "Gentle Retinal Renewal Emulsion", "actives": ["Retinaldehyde", "Bakuchiol"], "instructions": "Apply a pea-sized amount 2-3 nights a week to encourage natural skin renewal."}
         ],
         "diet": [
-          {"category": "Glutathione Precursors", "recommendation": "Sulfur-rich garlic, onions, cruciferous vegetables, and whey protein."},
-          {"category": "Vitamin C & E", "recommendation": "Kiwi, bell peppers, almonds for synergistic antioxidant recycling."}
+          {"category": "Antioxidant Foods", "recommendation": "Kiwi, spinach, almonds, and colorful berries for skin wellness."},
+          {"category": "Hydration", "recommendation": "Drink at least 2 liters of water daily to keep skin healthy."}
         ],
-        "ingredients": ["Tranexamic Acid 5%", "Azelaic Acid 15%", "Retinaldehyde", "Iron Oxides", "Licorice Root Glabridin"],
-        "avoid_ingredients": ["Hydroquinone without clinical supervision", "Aggressive At-Home Chemical Peels"],
+        "ingredients": ["Tranexamic Acid", "Azelaic Acid", "Niacinamide", "Vitamin C"],
+        "avoid_ingredients": ["Unprescribed Strong Bleaching Creams", "Harsh Chemical Peels Done at Home"],
         "when_to_see_doctor": [
-          "Rule out dysplastic nevi or cutaneous melanoma via dermoscopy.",
-          "Discussion of prescription compounding (e.g. modified Kligman formula).",
-          "Clinical candidacy for in-office Picosecond laser or medical chemical peels."
+          "To have any suspicious or changing moles evaluated professionally.",
+          "For advice on prescription treatments like targeted dermatological creams.",
+          "If dark patches are widespread across your cheeks or forehead."
         ]
       }
     }
   },
   "fungal": {
-    "condition_name": "Superficial Fungal / Tinea Pattern",
-    "display_title": "Antimicrobial & Mycological Balance",
+    "condition_name": "Fungal Skin Infection (Ringworm / Yeast)",
+    "display_title": "Fungal & Yeast Skin Care",
     "default_severity": "Moderate",
     "default_severity_level": 2,
-    "detected_concerns": ["Annular Erythematous Borders", "Peripheral Fine Scaling", "Moisture Retention Sensitivity"],
-    "key_observation": "Overgrowth facilitated by localized humidity, heat, and lipid-rich topical formulations.",
-    "summary": "Visual signatures display demarcated circular or oval contours with peripheral scaling, consistent with Malassezia or dermatophyte colonization.",
+    "detected_concern": "Fungal Skin Infection (Ringworm / Yeast)",
+    "what_it_means": "A superficial skin condition caused by microscopic yeast or fungi that grow in warm, moist areas of the skin. It often causes circular, itchy, or scaly patches.",
+    "common_signs": [
+      "Itchy circular or oval patches with slightly raised edges",
+      "Fine surface scaling or peeling around the edges of the patch",
+      "Clusters of tiny, uniform, itchy bumps in sweat-prone areas"
+    ],
+    "possible_causes": [
+      "Moisture and sweat trapped against the skin during hot or humid weather",
+      "Wearing tight, non-breathable synthetic clothing or athletic gear",
+      "Using heavy occlusive oils that feed natural skin yeast"
+    ],
+    "basic_skincare_tips": [
+      "Keep the affected area clean, dry, and well-ventilated.",
+      "Change out of sweaty clothes promptly after exercise.",
+      "Avoid sharing towels, pillows, or personal clothing with others.",
+      "Avoid applying heavy plant oils, butter, or steroid creams without advice."
+    ],
+    "when_to_see_doctor": [
+      "To confirm the condition with a simple clinical test if you are unsure.",
+      "If the rash spreads, feels intensely itchy, or doesn't improve with over-the-counter care.",
+      "If the rash is near your eyes, scalp, or fingernails."
+    ],
+    "detected_concerns": ["Circular Red Patches", "Surface Flaking", "Moisture Sensitivity", "Mild Itching"],
+    "key_observation": "Demarcated round patches with surface scaling, often triggered by warmth and trapped moisture.",
+    "summary": "The photo shows characteristics typical of a superficial fungal or yeast irritation. Keeping the skin clean, cool, and dry is essential while using targeted care.",
     "severities": {
       "Mild": {
         "severity_level": 1,
         "routine": [
-          {"step": 1, "phase": "Morning & Evening", "title": "Antifungal Wash", "productName": "Zinc Pyrithione 1% Therapeutic Cleanser", "actives": ["Zinc Pyrithione", "Tea Tree Extract"], "instructions": "Leave lather on skin for 2 minutes before rinsing."},
-          {"step": 2, "phase": "Daytime", "title": "Fungal-Safe Hydration", "productName": "100% Pure Squalane Moisture Fluid", "actives": ["Pure Hemisqualane"], "instructions": "Avoid heavy plant oils that feed Malassezia species."},
-          {"step": 3, "phase": "Morning", "title": "Matte Mineral Screen", "productName": "Oil-Free Lightweight SPF 50", "actives": ["Zinc Oxide", "Silica"], "instructions": "Keeps skin matte and aerated."}
+          {"step": 1, "phase": "Morning & Evening", "title": "Targeted Cleanser", "productName": "Zinc Pyrithione 1% Gentle Wash", "actives": ["Zinc Pyrithione"], "instructions": "Lather gently, leave on skin for 1 minute, then rinse thoroughly."},
+          {"step": 2, "phase": "Daytime", "title": "Fungal-Safe Hydration", "productName": "Pure Squalane Lightweight Gel", "actives": ["Squalane"], "instructions": "Use light hydration; avoid heavy plant oils like olive or coconut oil."},
+          {"step": 3, "phase": "Morning", "title": "Breathable Sunscreen", "productName": "Oil-Free Matte SPF 50", "actives": ["Zinc Oxide"], "instructions": "Keeps skin protected without trapping sweat."}
         ],
         "diet": [
-          {"category": "Sugar Moderation", "recommendation": "Reduce refined simple sugars and yeasts that fuel fungal proliferations."},
-          {"category": "Antimicrobial Foods", "recommendation": "Fresh crushed garlic (allicin), oregano, and unsweetened coconut water."}
+          {"category": "Fresh Whole Foods", "recommendation": "Eat fresh vegetables, garlic, and fresh herbs."},
+          {"category": "Sugar Moderation", "recommendation": "Limit excessive sweets and sodas that can fuel yeast growth."}
         ],
-        "ingredients": ["Ketoconazole 1-2%", "Zinc Pyrithione", "Climbazole", "Piroctone Olamine", "Pure Squalane (C15)"],
-        "avoid_ingredients": ["Heavy Esters / Polysorbates", "Fatty Acids (Palmitic, Stearic, Oleic)", "Fermented Galactomyces (feeds Malassezia)"],
+        "ingredients": ["Zinc Pyrithione", "Ketoconazole", "Climbazole", "Pure Squalane"],
+        "avoid_ingredients": ["Heavy Coconut Oil", "Olive Oil", "Heavy Vaseline Wraps on Active Fungus"],
         "when_to_see_doctor": [
-          "If condition spreads or fails to resolve within 10 days.",
-          "Severe itching accompanied by skin weeping or pustules."
+          "If the rash spreads or does not improve within 10 days.",
+          "If there is intense itching, oozing, or skin cracking."
         ]
       },
       "Moderate": {
         "severity_level": 2,
         "routine": [
-          {"step": 1, "phase": "Morning & Evening", "title": "Targeted Antifungal Topical", "productName": "Ketoconazole 2% Antimicrobial Emulsion", "actives": ["Ketoconazole 2%"], "instructions": "Apply thin layer to affected zone and 2cm beyond margins."},
-          {"step": 2, "phase": "Environment", "title": "Dryness & Ventilation", "productName": "Microclimate Ventilation Protocol", "actives": ["Moisture Control"], "instructions": "Keep skin cool, ventilated, and change athletic gear immediately."}
+          {"step": 1, "phase": "Morning & Evening", "title": "Antifungal Cream", "productName": "Over-The-Counter Antifungal Cream", "actives": ["Clotrimazole / Ketoconazole"], "instructions": "Apply a thin layer over the patch and slightly beyond its edges."},
+          {"step": 2, "phase": "Throughout the Day", "title": "Dryness & Hygiene", "productName": "Clean Cotton Routine", "actives": ["Clean Towel"], "instructions": "Pat dry with a fresh towel; never share towels."}
         ],
         "diet": [
-          {"category": "Gut Mycobiome", "recommendation": "L. rhamnosus and S. boulardii probiotics to maintain microflora equilibrium."}
+          {"category": "Gut Wellness", "recommendation": "Eat unsweetened yogurt and drink plenty of water."}
         ],
-        "ingredients": ["Ketoconazole 2%", "Terbinafine HCl", "Ciclopirox Olamine"],
-        "avoid_ingredients": ["All Plant Oils except MCT / Squalane", "Occlusive Petrolatum Wraps"],
+        "ingredients": ["Ketoconazole", "Terbinafine", "Clotrimazole"],
+        "avoid_ingredients": ["Heavy Plant Oils", "Steroid Creams without a Doctor's Prescription"],
         "when_to_see_doctor": [
-          "Mandatory clinical consultation if involving nails, scalp, or widespread body surfaces.",
-          "Need for oral systemic antifungal therapy (e.g. Fluconazole/Itraconazole).",
-          "Immunocompromised patients must be evaluated immediately."
+          "If the infection involves your scalp, nails, or large body areas.",
+          "If you might need prescription oral medication.",
+          "If you have diabetes or a weakened immune system."
         ]
       }
     }
   },
   "healthy": {
-    "condition_name": "Balanced & Healthy Epidermis",
-    "display_title": "Proactive Barrier Preservation",
+    "condition_name": "Healthy & Balanced Skin",
+    "display_title": "Balanced Skin Maintenance",
     "default_severity": "Optimal",
     "default_severity_level": 1,
-    "detected_concerns": ["Optimal Stratum Corneum Hydration", "Minimal Follicular Occlusion", "Balanced Sebum Production"],
-    "key_observation": "Optimal barrier function with well-maintained moisture retention and minimal phototoxic stress.",
-    "summary": "Dermal image mapping demonstrates homogeneous stratum corneum texture, minimal vascular inflammation, and well-regulated lipid distribution.",
+    "detected_concern": "Healthy & Balanced Skin",
+    "what_it_means": "Your skin is in a balanced, healthy state! The natural protective barrier is working well, keeping moisture inside and irritants out.",
+    "common_signs": [
+      "Smooth texture with a natural healthy glow",
+      "Even skin tone without prominent redness or discoloration",
+      "Comfortable feeling throughout the day (neither too dry nor too oily)"
+    ],
+    "possible_causes": [
+      "Consistent gentle skincare habits",
+      "Good daily hydration and sun protection",
+      "A resilient, well-maintained skin moisture barrier"
+    ],
+    "basic_skincare_tips": [
+      "Keep up your daily basics: gentle cleansing, lightweight hydration, and daily SPF 50+.",
+      "Stay well-hydrated throughout the day and eat a balanced, colorful diet.",
+      "Avoid over-cleansing or introducing too many strong active ingredients at the same time.",
+      "Clean your pillowcases regularly and wash away sunscreen before going to bed."
+    ],
+    "when_to_see_doctor": [
+      "For routine yearly skin wellness checkups.",
+      "If you ever notice an unusual spot or changing mole."
+    ],
+    "detected_concerns": ["Optimal Moisture Balance", "Smooth Skin Texture", "Even Complexion"],
+    "key_observation": "Well-balanced skin barrier with good hydration and minimal visible inflammation.",
+    "summary": "Great news! Your skin shows a healthy, resilient barrier with balanced moisture and even tone. Continue your daily basics to keep it looking and feeling its best.",
     "severities": {
       "Optimal": {
         "severity_level": 1,
         "routine": [
-          {"step": 1, "phase": "Morning & Evening", "title": "Gentle Cleanser", "productName": "Balanced pH 5.5 Hydrating Cleanser", "actives": ["Hyaluronic Acid", "Ceramides"], "instructions": "Maintains physiological acid mantle."},
-          {"step": 2, "phase": "Morning", "title": "Antioxidant Protection", "productName": "Vitamin C 15% + Ferulic Acid Serum", "actives": ["L-Ascorbic Acid", "Ferulic Acid", "Vitamin E"], "instructions": "Neutralizes environmental free radicals."},
-          {"step": 3, "phase": "Morning", "title": "Daily UV Shield", "productName": "Broad Spectrum Invisible Fluid SPF 50+", "actives": ["UVA/UVB Filters", "Niacinamide"], "instructions": "Protects against premature photo-aging."},
-          {"step": 4, "phase": "Evening", "title": "Cellular Regeneration", "productName": "Barrier Ceramide Night Cream", "actives": ["3 Essential Ceramides", "Peptide Complex"], "instructions": "Locks in hydration during overnight circadian repair."}
+          {"step": 1, "phase": "Morning & Evening", "title": "Gentle Cleanser", "productName": "Balanced Hydrating Cleanser", "actives": ["Hyaluronic Acid", "Ceramides"], "instructions": "Cleanses away daily buildup while keeping your moisture barrier intact."},
+          {"step": 2, "phase": "Morning", "title": "Antioxidant Serum", "productName": "Vitamin C Daily Serum", "actives": ["Vitamin C", "Vitamin E"], "instructions": "Protects your skin against daily pollution and environmental stressors."},
+          {"step": 3, "phase": "Morning", "title": "Daily Sunscreen", "productName": "Broad Spectrum Fluid SPF 50+", "actives": ["UVA/UVB Filters"], "instructions": "The best step to keep your skin youthful and prevent sun damage."},
+          {"step": 4, "phase": "Evening", "title": "Night Moisturizer", "productName": "Ceramide Night Cream", "actives": ["Ceramides", "Peptides"], "instructions": "Locks in hydration overnight so you wake up with soft, refreshed skin."}
         ],
         "diet": [
-          {"category": "Long-Term Radiance", "recommendation": "Rainbow plant diet with diverse polyphenols, colorful bell peppers, and avocado."},
-          {"category": "Hydration", "recommendation": "Drink 2 to 3 liters of water or herbal teas daily."}
+          {"category": "Healthy Diet", "recommendation": "Eat colorful fruits, leafy greens, nuts, and healthy fats like olive oil."},
+          {"category": "Hydration", "recommendation": "Drink 2 to 3 liters of water daily."}
         ],
-        "ingredients": ["Vitamin C (L-Ascorbic Acid)", "Hyaluronic Acid", "Niacinamide", "Ceramides", "Broad-Spectrum SPF"],
-        "avoid_ingredients": ["Harsh Over-Exfoliation", "Smoking / Excessive Alcohol", "Unprotected Sun Exposure"],
+        "ingredients": ["Hyaluronic Acid", "Ceramides", "Vitamin C", "Broad-Spectrum SPF"],
+        "avoid_ingredients": ["Over-cleansing", "Excessive Exfoliation", "Skipping Sunscreen"],
         "when_to_see_doctor": [
-          "Annual proactive full-body skin examination with a dermatologist.",
-          "Any new or changing mole following ABCDE criteria."
+          "Annual skin checkup with a dermatologist.",
+          "If any mole changes size, shape, or color."
+        ]
+      }
+    }
+  },
+  "psoriasis": {
+    "condition_name": "Psoriasis (Thick & Scaly Patches)",
+    "display_title": "Psoriasis & Scaly Patch Care",
+    "default_severity": "Moderate",
+    "default_severity_level": 2,
+    "detected_concern": "Psoriasis (Thick & Scaly Patches)",
+    "what_it_means": "A skin condition where new skin cells grow faster than normal, building up into thick, red patches often topped with silvery flakes. It is related to how the immune system behaves.",
+    "common_signs": [
+      "Raised red patches with clear, sharp borders",
+      "Silvery or white flakes that easily shed from the surface",
+      "Dry, cracked skin that may feel tender or occasionally itchy"
+    ],
+    "possible_causes": [
+      "An overactive immune response speeding up skin cell turnover",
+      "Family history or genetics",
+      "Triggers such as cold dry weather, skin injury, stress, or infections"
+    ],
+    "basic_skincare_tips": [
+      "Apply thick, fragrance-free creams or ointments right after bathing to soften scales.",
+      "Take short, lukewarm baths and gently pat your skin dry.",
+      "Do not peel or pick at dry flakes, as this can irritate the skin further.",
+      "Use gentle soothing moisturizers containing ingredients like Urea or Colloidal Oat."
+    ],
+    "when_to_see_doctor": [
+      "To get an accurate clinical diagnosis and specialized prescription treatment.",
+      "If patches cover large areas of skin, crack, or cause significant discomfort.",
+      "If skin symptoms are accompanied by joint stiffness or swelling."
+    ],
+    "detected_concerns": ["Thickened Red Skin", "Silvery Surface Flakes", "Dry Scaly Patches", "Mild Itching"],
+    "key_observation": "Well-defined red patches with surface silvery scales, typical of psoriasis.",
+    "summary": "The photo shows thick, red patches with silvery flaking characteristic of psoriasis. Intensive daily moisturizing helps soften scales and soothe irritation.",
+    "severities": {
+      "Moderate": {
+        "severity_level": 2,
+        "routine": [
+          {"step": 1, "phase": "Morning", "title": "Gentle Wash", "productName": "Ultra-Soothing Gentle Wash", "actives": ["Colloidal Oat", "Glycerin"], "instructions": "Cleanse gently with lukewarm water; do not scrub with loofahs."},
+          {"step": 2, "phase": "Morning", "title": "Soothing Cream", "productName": "Urea 10% Smoothing Cream", "actives": ["Urea", "Ceramides"], "instructions": "Apply over dry patches to soften and smooth rough flaking."},
+          {"step": 3, "phase": "Morning", "title": "Sunscreen", "productName": "Physical Mineral SPF 50+", "actives": ["Zinc Oxide"], "instructions": "Protects delicate skin from sunburn and irritation."},
+          {"step": 4, "phase": "Evening", "title": "Night Barrier Cream", "productName": "Rich Emollient Night Balm", "actives": ["Ceramides", "Centella Asiatica"], "instructions": "Apply before bed to lock in deep overnight moisture."}
+        ],
+        "diet": [
+          {"category": "Anti-Inflammatory", "recommendation": "Enjoy omega-3 rich fish, flaxseeds, walnuts, and leafy greens."},
+          {"category": "Moderation", "recommendation": "Limit alcohol and highly processed sugary foods, which can worsen flare-ups."}
+        ],
+        "ingredients": ["Urea (5-10%)", "Ceramides", "Colloidal Oatmeal", "Centella Asiatica"],
+        "avoid_ingredients": ["Aggressive Mechanical Scrubs", "Strong Perfumes", "Picking at Skin Flakes"],
+        "when_to_see_doctor": [
+          "Joint stiffness, morning pain, or swollen fingers/toes.",
+          "Patches covering large areas of your body.",
+          "Cracked, painful, or bleeding skin requiring medical prescription therapy."
+        ]
+      }
+    }
+  },
+  "rosacea": {
+    "condition_name": "Rosacea (Facial Redness & Flushing)",
+    "display_title": "Rosacea & Redness Relief",
+    "default_severity": "Moderate",
+    "default_severity_level": 2,
+    "detected_concern": "Rosacea (Facial Redness & Flushing)",
+    "what_it_means": "A common sensitive skin condition that causes persistent redness, flushing, and visible tiny blood vessels, usually on the cheeks, nose, and forehead.",
+    "common_signs": [
+      "Frequent blushing, flushing, or persistent redness on the central face",
+      "Small visible red blood vessels across the cheeks or nose",
+      "Sensitive skin that stings or burns easily when applying products",
+      "Small red bumps that look like pimples but do not have blackheads"
+    ],
+    "possible_causes": [
+      "Sensitive facial blood vessels that dilate easily",
+      "Triggers like hot drinks, spicy foods, alcohol, and sudden weather changes",
+      "Sun exposure, strong winds, and emotional stress"
+    ],
+    "basic_skincare_tips": [
+      "Identify and avoid your individual triggers (e.g., spicy meals, intense heat).",
+      "Use very gentle, fragrance-free skincare made specifically for reactive skin.",
+      "Wear mineral sunscreen (zinc oxide or titanium dioxide) every day to protect against UV heat.",
+      "Avoid harsh scrubs, alcohol toners, and hot water on your face."
+    ],
+    "when_to_see_doctor": [
+      "If facial redness is persistent, uncomfortable, or worsening.",
+      "If your eyes feel gritty, dry, or irritated (ocular rosacea).",
+      "For prescription creams (like Azelaic Acid or Ivermectin) that effectively calm redness."
+    ],
+    "detected_concerns": ["Cheek Redness", "Flushing Tendency", "Sensitive Skin", "Small Red Bumps"],
+    "key_observation": "Central facial redness and flushing sensitivity without typical blackheads.",
+    "summary": "The photo indicates signs of facial rosacea, including localized redness and sensitive flushing. Calming, fragrance-free products and daily mineral sunscreen provide relief.",
+    "severities": {
+      "Moderate": {
+        "severity_level": 2,
+        "routine": [
+          {"step": 1, "phase": "Morning", "title": "Gentle Milky Cleanser", "productName": "Calming Anti-Redness Cleanser", "actives": ["Allantoin", "Thermal Water"], "instructions": "Cleanse with cool to lukewarm water; pat dry delicately."},
+          {"step": 2, "phase": "Morning", "title": "Redness Soothing Gel", "productName": "Azelaic Acid 10% Soothing Gel", "actives": ["Azelaic Acid 10%"], "instructions": "Helps calm visible redness and smooth out bumps."},
+          {"step": 3, "phase": "Morning", "title": "Mineral Sunscreen", "productName": "Tinted Mineral Fluid SPF 50+", "actives": ["Zinc Oxide"], "instructions": "Mineral zinc oxide reflects sun heat without stinging sensitive skin."},
+          {"step": 4, "phase": "Evening", "title": "Barrier Relief Balm", "productName": "Cica Calming Recovery Balm", "actives": ["Madecassoside", "Panthenol B5"], "instructions": "Soothes irritated skin and supports overnight recovery."}
+        ],
+        "diet": [
+          {"category": "Trigger Care", "recommendation": "Avoid piping-hot drinks, very spicy foods, and excess alcohol."},
+          {"category": "Hydration", "recommendation": "Drink cool water and chilled herbal teas to keep your body refreshed."}
+        ],
+        "ingredients": ["Azelaic Acid 10%", "Zinc Oxide (Mineral)", "Centella Asiatica (Cica)", "Panthenol"],
+        "avoid_ingredients": ["Menthol, Camphor, Eucalyptus", "Witch Hazel and Denatured Alcohol", "Harsh Glycolic Acid Peels"],
+        "when_to_see_doctor": [
+          "Eyes feeling gritty, stinging, or bloodshot (ocular symptoms).",
+          "Thickening of the skin on or around the nose.",
+          "Persistent intense burning that doesn't calm with gentle skincare."
         ]
       }
     }
   },
   "other": {
-    "condition_name": "Out-of-Distribution / Non-Dermal Sample",
-    "display_title": "Inconclusive Dermal Screening",
+    "condition_name": "Unable to identify the skin concern accurately",
+    "display_title": "Inconclusive Analysis",
     "default_severity": "Inconclusive",
     "default_severity_level": 0,
-    "detected_concerns": ["Uncertain Optical Characteristics", "Possible Non-Skin or Artifact Image", "Low Neural Confidence"],
-    "key_observation": "The image features do not closely match typical dermatological training signatures.",
-    "summary": "The AI model encountered visual patterns that fall outside confident diagnostic thresholds. This can happen with non-skin objects, severe glare, or ambiguous dermal presentations.",
+    "detected_concern": "Unable to identify the skin concern accurately",
+    "what_it_means": "The AI system could not confidently identify a specific skin condition from this photo. This can happen with complex or mixed skin patterns, unusual lighting, or conditions outside our trained categories.",
+    "common_signs": [
+      "The photo may have shadows, reflections, or soft focus",
+      "The skin features do not strongly match a single clear condition",
+      "Multiple overlapping skin factors may be present"
+    ],
+    "possible_causes": [
+      "Lighting, blur, or camera angle limiting visual clarity",
+      "Complex or overlapping skin characteristics",
+      "A condition that requires an in-person clinical examination"
+    ],
+    "basic_skincare_tips": [
+      "Retake the photo in bright, indirect natural daylight facing a window.",
+      "Stick to simple basics: a gentle cleanser and a mild, fragrance-free moisturizer.",
+      "Do not apply strong medicated creams or acids before getting professional guidance."
+    ],
+    "when_to_see_doctor": [
+      "Because AI analysis is inconclusive, consulting a qualified dermatologist is the safest and best choice.",
+      "Seek immediate medical attention if you experience severe pain, spreading redness, bleeding, or open sores."
+    ],
+    "detected_concerns": ["Uncertain Visual Pattern", "Low Match Confidence", "Non-Specific Signs"],
+    "key_observation": "The image features do not confidently match any of our standard trained skin condition classes.",
+    "summary": "We could not identify your skin concern with high confidence. We recommend retaking a clear photo in soft daylight or consulting a dermatologist for an accurate examination.",
     "severities": {
       "Inconclusive": {
         "severity_level": 0,
         "routine": [
-          {"step": 1, "phase": "Immediate Next Step", "title": "Retake Photo in Natural Light", "productName": "Camera Retake Protocol", "actives": ["Clean Lens", "Soft Daylight"], "instructions": "Wipe camera lens, ensure soft direct lighting, and frame facial skin clearly."}
+          {"step": 1, "phase": "Next Step", "title": "Retake in Natural Light", "productName": "Photo Retake Guide", "actives": ["Soft Daylight", "Clean Lens"], "instructions": "Ensure clean camera lens, face a window with soft light, and frame clearly."}
         ],
         "diet": [],
-        "ingredients": ["Gentle Moisturizer", "Broad-Spectrum SPF 50"],
-        "avoid_ingredients": ["Self-medicating with unprescribed strong topical steroids or acids"],
+        "ingredients": ["Gentle Cleanser", "Basic Fragrance-Free Moisturizer", "Broad-Spectrum SPF 50"],
+        "avoid_ingredients": ["Self-medicating with unprescribed strong steroid or acid creams"],
         "when_to_see_doctor": [
-          "RECOMMENDED: Because this automated screening is inconclusive, consult a dermatologist for an in-person visual examination.",
-          "If any spot is bleeding, rapidly growing, painful, or changing color."
+          "Consult a qualified dermatologist for an in-person visual examination.",
+          "Seek prompt medical care if any spot is bleeding, rapidly growing, painful, or changing color."
         ]
       }
     }

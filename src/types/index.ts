@@ -1,14 +1,30 @@
-export type Page = 'home' | 'analyze' | 'results' | 'skin' | 'routine' | 'history' | 'about' | 'diet' | 'login' | 'products';
+export type Page = 'home' | 'analyze' | 'results' | 'skin' | 'routine' | 'history' | 'about' | 'diet' | 'login' | 'products' | 'dermatologists';
 
 export type MetricStatus = 'optimal' | 'balanced' | 'moderate' | 'attention' | 'low';
 
-export type DetectedCondition = 'acne' | 'eczema' | 'fungal_infection' | 'pigmentation' | 'dryness' | 'general_barrier';
+export type DetectedCondition =
+  | 'acne'
+  | 'eczema'
+  | 'pigmentation'
+  | 'fungal'
+  | 'fungal_infection'
+  | 'psoriasis'
+  | 'rosacea'
+  | 'healthy'
+  | 'other'
+  | 'dryness'
+  | 'general_barrier';
 
 export interface User {
   id: string;
   name: string;
   email: string;
+  picture?: string;
+  avatar?: string;
+  googleId?: string;
+  authProvider?: string;
   createdAt?: string;
+  lastLoginAt?: string;
 }
 
 export type ProductTier = 'affordable' | 'mid' | 'premium';
@@ -90,12 +106,27 @@ export interface QualityReport {
   guidance?: string;
 }
 
+export interface ConditionExplanation {
+  detected_concern: string;
+  what_it_means: string;
+  common_signs: string[];
+  possible_causes: string[];
+  basic_skincare_tips: string[];
+  when_to_see_doctor: string[];
+}
+
 export interface AnalysisResult {
   id: string;
   date: string;
   formattedDate: string;
   imageUrl: string;
-  overallScore: number;
+  overallScore: number | null;
+  scoreTier?: string;
+  scoreTierDescription?: string;
+  severityLevel?: string;
+  positiveObservations?: string[];
+  areasForAttention?: string[];
+  skincareSuggestions?: string[];
   skinType: 'Balanced' | 'Combination' | 'Dry' | 'Oily' | 'Sensitive';
   headline: string;
   summary: string;
@@ -112,6 +143,7 @@ export interface AnalysisResult {
   regions?: RegionBox[];
   heatmap?: string;
   quality?: QualityReport;
+  explanation?: ConditionExplanation;
 }
 
 export interface DietNutrient {

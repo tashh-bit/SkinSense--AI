@@ -142,9 +142,9 @@ export const Login: React.FC = () => {
           prefersReduced
             ? {}
             : {
-                y: [0, -18, 0],
-                rotateZ: [-14, -11, -14],
-              }
+              y: [0, -18, 0],
+              rotateZ: [-14, -11, -14],
+            }
         }
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         className="hidden sm:block absolute -top-4 left-6 lg:left-24 w-52 h-64 rounded-3xl p-4 border border-white/70 shadow-2xl backdrop-blur-xl pointer-events-none z-10"
@@ -180,9 +180,9 @@ export const Login: React.FC = () => {
           prefersReduced
             ? {}
             : {
-                y: [0, 16, 0],
-                rotateZ: [16, 13, 16],
-              }
+              y: [0, 16, 0],
+              rotateZ: [16, 13, 16],
+            }
         }
         transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
         style={{
@@ -214,9 +214,9 @@ export const Login: React.FC = () => {
           prefersReduced
             ? {}
             : {
-                y: [0, -14, 0],
-                rotateZ: [10, 13, 10],
-              }
+              y: [0, -14, 0],
+              rotateZ: [10, 13, 10],
+            }
         }
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
         style={{
@@ -249,9 +249,9 @@ export const Login: React.FC = () => {
           prefersReduced
             ? {}
             : {
-                y: [0, 12, 0],
-                rotateZ: [-18, -15, -18],
-              }
+              y: [0, 12, 0],
+              rotateZ: [-18, -15, -18],
+            }
         }
         transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
         style={{
@@ -427,7 +427,7 @@ export const Login: React.FC = () => {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
               />
             </svg>
-            <span>Continue with Google</span>
+            <span>{isAuthLoading ? 'Connecting to Google...' : 'Continue with Google'}</span>
           </button>
 
           {/* Divider */}
@@ -542,9 +542,8 @@ export const Login: React.FC = () => {
                     {[1, 2, 3, 4].map((step) => (
                       <div
                         key={step}
-                        className={`h-full flex-1 rounded-full transition-all duration-300 ${
-                          strength.score >= step ? strength.color : 'bg-transparent'
-                        }`}
+                        className={`h-full flex-1 rounded-full transition-all duration-300 ${strength.score >= step ? strength.color : 'bg-transparent'
+                          }`}
                       />
                     ))}
                   </div>

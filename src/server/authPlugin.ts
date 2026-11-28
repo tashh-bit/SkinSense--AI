@@ -45,8 +45,12 @@ interface StoredUser {
   id: string;
   name: string;
   email: string;
-  passwordHash: string;
+  passwordHash?: string;
+  picture?: string;
+  googleId?: string;
+  authProvider?: string;
   createdAt: string;
+  lastLoginAt?: string;
   history?: unknown[];
 }
 
@@ -141,6 +145,66 @@ function extractToken(req: import('http').IncomingMessage): string | null {
   if (authHeader && authHeader.startsWith('Bearer ')) {
     return authHeader.substring(7);
   }
+  return null;
+}
+
+interface GoogleProfile {
+  sub: string;
+  email: string;
+  email_verified: boolean;
+  name?: string;
+  given_name?: string;
+  family_name?: string;
+  picture?: string;
+  aud?: string;
+}
+
+async function verifyGoogleToken(tokenPayload: { credential?: string; accessToken?: string }): Promise<GoogleProfile | null> {
+  const { credential, accessToken } = tokenPayload;
+
+  // 1. If an ID Token (credential) is provided
+  if (credential) {
+    try {
+      const resp = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+      if (!resp.ok) return null;
+      const data = (await resp.json()) as Record<string, any>;
+      if (!data || !data.sub || !data.email) return null;
+      return {
+        sub: String(data.sub),
+        email: String(data.email),
+        email_verified: data.email_verified === 'true' || data.email_verified === true,
+        name: data.name || data.given_name || String(data.email).split('@')[0],
+        picture: data.picture || '',
+        aud: data.aud,
+      };
+    } catch (err) {
+      console.error('[GoogleAuth] ID token verification network error:', err);
+      return null;
+    }
+  }
+
+  // 2. If an Access Token is provided
+  if (accessToken) {
+    try {
+      const resp = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!resp.ok) return null;
+      const data = (await resp.json()) as Record<string, any>;
+      if (!data || !data.sub || !data.email) return null;
+      return {
+        sub: String(data.sub),
+        email: String(data.email),
+        email_verified: data.email_verified === true || data.email_verified === 'true',
+        name: data.name || data.given_name || String(data.email).split('@')[0],
+        picture: data.picture || '',
+      };
+    } catch (err) {
+      console.error('[GoogleAuth] Access token verification network error:', err);
+      return null;
+    }
+  }
+
   return null;
 }
 
@@ -250,7 +314,7 @@ export function authPlugin(): Plugin {
           const users = ensureDatabase();
           const user = users.find((u) => u.email === email);
 
-          if (!user || !bcrypt.compareSync(password, user.passwordHash)) {
+          if (!user || !user.passwordHash || !bcrypt.compareSync(password, user.passwordHash)) {
             res.statusCode = 401;
             return res.end(JSON.stringify({ error: 'Incorrect email or password. Please verify credentials.' }));
           }
@@ -281,32 +345,89 @@ export function authPlugin(): Plugin {
           );
         }
 
-        // 3. POST /api/auth/google (Simulated secure Google OAuth)
+        // 3. POST /api/auth/google (Genuine Google OAuth 2.0 verification)
         if (url === '/api/auth/google' && req.method === 'POST') {
           const body = await getJsonBody(req);
-          const name = sanitizeString(body.name) || 'Google User';
-          const email = sanitizeString(body.email).toLowerCase() || 'user@google.com';
+          const credential = typeof body.credential === 'string' ? body.credential.trim() : '';
+          const accessToken = typeof body.accessToken === 'string' ? body.accessToken.trim() : '';
+
+          if (!credential && !accessToken) {
+            res.statusCode = 400;
+            return res.end(
+              JSON.stringify({
+                error: 'Authentication failed: No Google credential or access token was provided.',
+              })
+            );
+          }
+
+          const googleProfile = await verifyGoogleToken({ credential, accessToken });
+
+          if (!googleProfile) {
+            res.statusCode = 401;
+            return res.end(
+              JSON.stringify({
+                error: 'Google authentication failed: Invalid, revoked, or expired token.',
+              })
+            );
+          }
+
+          if (!googleProfile.email_verified) {
+            res.statusCode = 403;
+            return res.end(
+              JSON.stringify({
+                error: 'Your Google email address is not verified by Google. Please verify your email first.',
+              })
+            );
+          }
+
+          const expectedClientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID;
+          if (expectedClientId && googleProfile.aud && googleProfile.aud !== expectedClientId) {
+            res.statusCode = 401;
+            return res.end(
+              JSON.stringify({
+                error: 'Unauthorized client: Google token audience does not match configured Client ID.',
+              })
+            );
+          }
+
+          const email = googleProfile.email.toLowerCase().trim();
+          const name = googleProfile.name || email.split('@')[0];
+          const picture = googleProfile.picture || '';
+          const googleId = googleProfile.sub;
 
           const users = ensureDatabase();
-          let user = users.find((u) => u.email === email);
+          let user = users.find((u) => u.email === email || (u.googleId && u.googleId === googleId));
 
           if (!user) {
-            const passwordHash = bcrypt.hashSync(Math.random().toString(36), 10);
+            // New user registration via Google
             user = {
-              id: `usr-g-${Date.now()}`,
+              id: `usr-g-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
               name,
               email,
-              passwordHash,
+              picture,
+              googleId,
+              authProvider: 'google',
               createdAt: new Date().toISOString(),
+              lastLoginAt: new Date().toISOString(),
               history: [],
             };
             users.push(user);
-            saveUsers(users);
+          } else {
+            // Returning user: update profile details
+            user.name = name;
+            if (picture) user.picture = picture;
+            user.googleId = googleId;
+            user.authProvider = user.authProvider || 'google';
+            user.lastLoginAt = new Date().toISOString();
           }
 
-          const token = jwt.sign({ id: user.id, email: user.email, name: user.name }, JWT_SECRET, {
-            expiresIn: '7d',
-          });
+          saveUsers(users);
+
+          const token = jwt.sign(
+            { id: user.id, email: user.email, name: user.name, picture: user.picture },
+            JWT_SECRET,
+            { expiresIn: '7d' }
+          );
 
           res.setHeader(
             'Set-Cookie',
@@ -323,7 +444,12 @@ export function authPlugin(): Plugin {
           return res.end(
             JSON.stringify({
               success: true,
-              user: { id: user.id, name: user.name, email: user.email },
+              user: {
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                picture: user.picture,
+              },
               token,
             })
           );
@@ -346,7 +472,11 @@ export function authPlugin(): Plugin {
               return res.end(JSON.stringify({ user: null, error: 'User account not found' }));
             }
             res.statusCode = 200;
-            return res.end(JSON.stringify({ user: { id: user.id, name: user.name, email: user.email } }));
+            return res.end(
+              JSON.stringify({
+                user: { id: user.id, name: user.name, email: user.email, picture: user.picture },
+              })
+            );
           } catch {
             res.statusCode = 401;
             return res.end(JSON.stringify({ user: null, error: 'Invalid or expired session token' }));

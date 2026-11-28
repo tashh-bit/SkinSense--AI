@@ -2,7 +2,7 @@ import React from 'react';
 import { formatScoreColor } from '../../lib/utils';
 
 interface MetricGaugeProps {
-  score: number;
+  score: number | null | undefined;
   label?: string;
   size?: number;
   strokeWidth?: number;
@@ -18,11 +18,14 @@ export const MetricGauge: React.FC<MetricGaugeProps> = ({
   subtext,
   className = '',
 }) => {
+  const isAvailable = typeof score === 'number' && !isNaN(score);
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const normalizedScore = Math.min(100, Math.max(0, score));
-  const strokeDashoffset = circumference - (normalizedScore / 100) * circumference;
-  const colors = formatScoreColor(score);
+  const normalizedScore = isAvailable ? Math.min(100, Math.max(0, score)) : 0;
+  const strokeDashoffset = isAvailable
+    ? circumference - (normalizedScore / 100) * circumference
+    : circumference;
+  const colors = isAvailable ? formatScoreColor(score) : { ring: '#EAE4DA' };
 
   return (
     <div className={`flex flex-col items-center justify-center text-center ${className}`}>
@@ -55,10 +58,10 @@ export const MetricGauge: React.FC<MetricGaugeProps> = ({
         {/* Center content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="font-serif text-3xl md:text-4xl text-[#191614] font-medium tracking-tight">
-            {score}
+            {isAvailable ? score : '--'}
           </span>
           <span className="font-mono text-[9px] uppercase tracking-widest text-[#8F857B]">
-            / 100
+            {isAvailable ? '/ 100' : 'N/A'}
           </span>
         </div>
       </div>

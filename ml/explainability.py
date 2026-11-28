@@ -141,5 +141,6 @@ class GradCAMExplainer:
                 "center_y_pct": center_y,
                 "estimated_radius_pct": max(8.0, radius)
             },
-            "peak_activation_score": round(float(cam_max), 4)
+            "peak_activation_score": round(float(cam_max), 4),
+            "cam_norm": cam_norm
         }

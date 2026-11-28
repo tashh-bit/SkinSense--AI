@@ -1,6 +1,13 @@
 """
-SkinSense AI - Colab Training Notebook Generator
-Generates ml/train.ipynb with complete self-contained GPU training pipeline.
+SkinSense AI - Colab Training Notebook Generator (v3)
+Generates ml/train.ipynb with complete self-contained GPU training pipeline:
+- 8 Unified Master Classes
+- Multi-dataset ingestion from data/processed/manifest.csv
+- Two-phase transfer learning (EfficientNet-B0 vs ResNet-34)
+- Soft-voting ensemble & post-hoc temperature scaling calibration
+- Dual benchmarking on internal held-out test set & external held-out SCIN test set
+- Subgroup fairness analysis across Fitzpatrick phototypes
+- Production serialization to models/skinsense_v3/
 """
 import json
 from pathlib import Path
@@ -28,25 +35,29 @@ def create_notebook():
         }
 
     # 1. Header
-    cells.append(md_cell("""# SkinSense AI — Dermatology Condition Classifier Training Pipeline
+    cells.append(md_cell("""# SkinSense AI — Dermatology Condition Classifier Training Pipeline (v3)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tashh-bit/skinsense/blob/main/ml/train.ipynb)
 
 This interactive Google Colab notebook trains, calibrates, benchmarks, and exports production-ready deep learning models for the **SkinSense AI** clinical screening platform.
 
-### Target Classes (6 Mutually Exclusive Conditions)
+### Target Classes (8 Unified Master Classes)
 1. **`acne`**: Acne Vulgaris (inflammatory papules, pustules, comedones)
 2. **`eczema`**: Atopic Dermatitis / Eczema (erythema, barrier disruption, micro-scaling)
 3. **`pigmentation`**: Hyperpigmentation & Melasma (melanocytic patches)
 4. **`fungal`**: Superficial Tinea Mycoses (annular scaling borders)
-5. **`healthy`**: Normal / Balanced Epidermis (intact acid mantle)
-6. **`other`**: Out-of-distribution, non-skin objects, ambiguous lesions
+5. **`psoriasis`**: Plaque Psoriasis (well-demarcated silvery scaling plaques)
+6. **`rosacea`**: Erythematotelangiectatic / Papulopustular Rosacea (central facial flushing)
+7. **`healthy`**: Normal / Balanced Epidermis (intact acid mantle)
+8. **`other`**: Out-of-distribution, non-skin objects, ambiguous lesions
 
 ### Key Methodologies
-- **Backbone Comparison**: Evaluates `efficientnet_b0`, `mobilenet_v3_large`, and `convnext_tiny`.
+- **Backbone Comparison**: Evaluates `efficientnet_b0` vs `resnet34` (two distinct architectural paradigms).
 - **Two-Phase Transfer Learning**: Frozen head warmup (lr=1e-3) followed by differential fine-tuning (lr=1e-4) with Cosine Annealing.
 - **Label Smoothing**: 0.1 label smoothing to prevent overconfident boundary over-fitting.
 - **Post-Hoc Temperature Scaling**: Optimizes temperature parameter $T > 0$ on validation logits to minimize Expected Calibration Error (ECE).
-- **Production Serialization**: Exports PyTorch checkpoint (`best_model.pt`), TorchScript (`model_torchscript.pt`), and ONNX (`model.onnx`)."""))
+- **Dual Benchmarking**: Evaluates performance on both the internal held-out test set AND an uncompromised external test set from Google SCIN.
+- **Subgroup Fairness**: Audits accuracy across Fitzpatrick phototypes (I-II, III-IV, V-VI).
+- **Production Serialization**: Exports PyTorch checkpoint (`best_model.pt`), TorchScript (`model_torchscript.pt`), and ONNX (`model.onnx`) to `models/skinsense_v3/`."""))
 
     # 2. Hardware Verification
     cells.append(code_cell("""# Step 1: Hardware Acceleration Verification
@@ -77,8 +88,8 @@ else:
     %cd skinsenseAI
 
 print(f"Current Working Directory: {os.getcwd()}")
-print("Listing processed splits:")
-!ls -lh data/processed/ || true"""))
+print("Listing processed manifest:")
+!head -n 5 data/processed/manifest.csv || true"""))
 
     # 5. Configuration & Augmentations
     cells.append(code_cell("""# Step 4: Hyperparameters & Mobile Optical Augmentations
@@ -93,7 +104,7 @@ torch.manual_seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 random.seed(RANDOM_SEED)
 
-CLASSES = ["acne", "eczema", "pigmentation", "fungal", "healthy", "other"]
+CLASSES = ["acne", "eczema", "pigmentation", "fungal", "psoriasis", "rosacea", "healthy", "other"]
 CLASS_TO_IDX = {c: i for i, c in enumerate(CLASSES)}
 NUM_CLASSES = len(CLASSES)
 IMAGE_SIZE = (224, 224)
@@ -134,10 +145,10 @@ def get_transforms(split="train"):
             T.RandomHorizontalFlip(p=0.5),
             T.RandomVerticalFlip(p=0.5),
             T.RandomRotation(degrees=20, interpolation=T.InterpolationMode.BILINEAR),
-            RandomWhiteBalance(p=0.40),
-            T.ColorJitter(brightness=0.18, contrast=0.18, saturation=0.12, hue=0.03),
-            RandomJPEGCompression(p=0.35),
-            T.RandomApply([T.GaussianBlur(kernel_size=(3, 3), sigma=(0.1, 1.5))], p=0.30),
+            RandomWhiteBalance(p=0.35),
+            T.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.10, hue=0.03),
+            RandomJPEGCompression(p=0.30),
+            T.RandomApply([T.GaussianBlur(kernel_size=(3, 3), sigma=(0.1, 1.2))], p=0.25),
             T.ToTensor(),
             T.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD)
         ])
@@ -149,43 +160,47 @@ def get_transforms(split="train"):
 
 print("Optical and sensor augmentation pipeline initialized.")"""))
 
-    # 6. Dataset Loader
-    cells.append(code_cell("""# Step 5: Dataset Loader from Manifests
-import csv
+    # 6. Dataset Loader from Unified Manifest
+    cells.append(code_cell("""# Step 5: Dataset Loader from Unified Manifest
+import pandas as pd
 from torch.utils.data import Dataset, DataLoader
 
-class SkinDataset(Dataset):
-    def __init__(self, manifest_csv, transform=None):
+class V3SkinDataset(Dataset):
+    def __init__(self, rows, transform=None):
+        self.samples = rows
         self.transform = transform
-        self.samples = []
-        with open(manifest_csv, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                img_path = Path("data") / row["file_path"]
-                if img_path.exists():
-                    self.samples.append((img_path, int(row["label"]), row["class_name"]))
-        print(f"Loaded {len(self.samples)} valid samples from {manifest_csv}")
 
     def __len__(self):
         return len(self.samples)
 
     def __getitem__(self, idx):
-        path, label, cls_name = self.samples[idx]
-        with Image.open(path) as img:
-            img = img.convert("RGB")
+        row = self.samples[idx]
+        img_p = Path("data") / row["file_path"]
+        with Image.open(img_p) as img:
+            rgb_img = img.convert("RGB")
             if self.transform:
-                img = self.transform(img)
+                tensor = self.transform(rgb_img)
             else:
-                img = T.ToTensor()(img)
-        return img, label, cls_name
+                tensor = T.ToTensor()(rgb_img)
+        return tensor, int(row["label"]), row["class_name"], idx
 
-train_ds = SkinDataset(Path("data/metadata/train_manifest.csv"), transform=get_transforms("train"))
-val_ds = SkinDataset(Path("data/metadata/validation_manifest.csv"), transform=get_transforms("validation"))
-test_ds = SkinDataset(Path("data/metadata/test_manifest.csv"), transform=get_transforms("test"))
+manifest_df = pd.read_csv("data/processed/manifest.csv")
+train_rows = manifest_df[manifest_df["split"] == "train"].to_dict("records")
+val_rows = manifest_df[manifest_df["split"] == "validation"].to_dict("records")
+test_rows = manifest_df[manifest_df["split"] == "test"].to_dict("records")
+ext_rows = manifest_df[manifest_df["split"] == "external_test"].to_dict("records")
+
+train_ds = V3SkinDataset(train_rows, transform=get_transforms("train"))
+val_ds = V3SkinDataset(val_rows, transform=get_transforms("validation"))
+test_ds = V3SkinDataset(test_rows, transform=get_transforms("test"))
+ext_ds = V3SkinDataset(ext_rows, transform=get_transforms("test"))
 
 train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True, num_workers=2, pin_memory=gpu_available)
 val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE, shuffle=False, num_workers=2, pin_memory=gpu_available)
-test_loader = DataLoader(test_ds, batch_size=BATCH_SIZE, shuffle=False, num_workers=2, pin_memory=gpu_available)"""))
+test_loader = DataLoader(test_ds, batch_size=BATCH_SIZE, shuffle=False, num_workers=2, pin_memory=gpu_available)
+ext_loader = DataLoader(ext_ds, batch_size=BATCH_SIZE, shuffle=False, num_workers=2, pin_memory=gpu_available)
+
+print(f"Loaded {len(train_ds)} train, {len(val_ds)} val, {len(test_ds)} internal test, {len(ext_ds)} external test samples.")"""))
 
     # 7. Model Definition
     cells.append(code_cell("""# Step 6: Architecture Definition (SkinClassifier)
@@ -210,6 +225,21 @@ class SkinClassifier(nn.Module):
                 nn.Dropout(p=dropout),
                 nn.Linear(256, num_classes)
             )
+        elif "resnet" in self.architecture:
+            weights = models.ResNet34_Weights.DEFAULT if pretrained else None
+            base = models.resnet34(weights=weights)
+            in_f = base.fc.in_features
+            base.fc = nn.Identity()
+            self.features = base
+            self.pool = nn.Identity()
+            self.classifier = nn.Sequential(
+                nn.Flatten(),
+                nn.Linear(in_f, 256),
+                nn.BatchNorm1d(256),
+                nn.ReLU(inplace=True),
+                nn.Dropout(p=dropout),
+                nn.Linear(256, num_classes)
+            )
         elif "mobilenet" in self.architecture:
             weights = models.MobileNet_V3_Large_Weights.DEFAULT if pretrained else None
             base = models.mobilenet_v3_large(weights=weights)
@@ -221,20 +251,6 @@ class SkinClassifier(nn.Module):
                 nn.Linear(in_f, 256),
                 nn.BatchNorm1d(256),
                 nn.Hardswish(),
-                nn.Dropout(p=dropout),
-                nn.Linear(256, num_classes)
-            )
-        elif "convnext" in self.architecture:
-            weights = models.ConvNeXt_Tiny_Weights.DEFAULT if pretrained else None
-            base = models.convnext_tiny(weights=weights)
-            in_f = 768
-            self.features = base.features
-            self.pool = nn.AdaptiveAvgPool2d((1, 1))
-            self.classifier = nn.Sequential(
-                nn.Flatten(),
-                nn.Linear(in_f, 256),
-                nn.BatchNorm1d(256),
-                nn.GELU(),
                 nn.Dropout(p=dropout),
                 nn.Linear(256, num_classes)
             )
@@ -259,7 +275,7 @@ class SkinClassifier(nn.Module):
 from sklearn.metrics import f1_score, accuracy_score
 import copy
 
-def train_and_evaluate(arch_name, epochs_p1=5, epochs_p2=15):
+def train_and_evaluate(arch_name, epochs_p1=3, epochs_p2=8):
     print(f"\\n=======================================================")
     print(f" Training Backbone: {arch_name} on {DEVICE}")
     print(f"=======================================================")
@@ -273,7 +289,7 @@ def train_and_evaluate(arch_name, epochs_p1=5, epochs_p2=15):
 
     for ep in range(1, epochs_p1 + 1):
         model.train()
-        for imgs, lbls, _ in train_loader:
+        for imgs, lbls, _, _ in train_loader:
             imgs, lbls = imgs.to(DEVICE), lbls.to(DEVICE)
             opt_p1.zero_grad()
             loss = criterion(model(imgs), lbls)
@@ -295,7 +311,7 @@ def train_and_evaluate(arch_name, epochs_p1=5, epochs_p2=15):
     for ep in range(1, epochs_p2 + 1):
         model.train()
         t_loss = 0.0
-        for imgs, lbls, _ in train_loader:
+        for imgs, lbls, _, _ in train_loader:
             imgs, lbls = imgs.to(DEVICE), lbls.to(DEVICE)
             opt_p2.zero_grad()
             loss = criterion(model(imgs), lbls)
@@ -308,7 +324,7 @@ def train_and_evaluate(arch_name, epochs_p1=5, epochs_p2=15):
         model.eval()
         v_preds, v_targets = [], []
         with torch.no_grad():
-            for imgs, lbls, _ in val_loader:
+            for imgs, lbls, _, _ in val_loader:
                 imgs = imgs.to(DEVICE)
                 outs = model(imgs)
                 v_preds.extend(torch.argmax(outs, dim=1).cpu().numpy())
@@ -326,18 +342,18 @@ def train_and_evaluate(arch_name, epochs_p1=5, epochs_p2=15):
     return model, best_val_f1"""))
 
     # 9. Comparison & Benchmark
-    cells.append(code_cell("""# Step 8: Multi-Backbone Comparison
-candidates = ["efficientnet_b0", "mobilenet_v3_large"]
+    cells.append(code_cell("""# Step 8: Multi-Backbone Comparison & Champion Selection
+candidates = ["efficientnet_b0", "resnet34"]
 results = {}
 
 for arch in candidates:
-    m, f1 = train_and_evaluate(arch, epochs_p1=5, epochs_p2=15)
+    m, f1 = train_and_evaluate(arch, epochs_p1=3, epochs_p2=8)
     results[arch] = {"model": m, "best_val_f1": f1}
 
 champion_arch = max(results, key=lambda k: results[k]["best_val_f1"])
 champion_model = results[champion_arch]["model"]
 print(f"\\n=======================================================")
-print(f" Champion Selected: {champion_arch} (Val Macro-F1: {results[champion_arch]['best_val_f1']*100:.2f}%)")
+print(f" Champion Selected: {champion_arch.upper()} (Val Macro-F1: {results[champion_arch]['best_val_f1']*100:.2f}%)")
 print(f"=======================================================\\n")"""))
 
     # 10. Temperature Scaling
@@ -354,7 +370,7 @@ def calibrate_model(model, val_loader):
     temp_model = ModelWithTemperature(model).to(DEVICE)
     logits_list, labels_list = [], []
     with torch.no_grad():
-        for imgs, lbls, _ in val_loader:
+        for imgs, lbls, _, _ in val_loader:
             imgs = imgs.to(DEVICE)
             logits_list.append(model(imgs))
             labels_list.append(lbls.to(DEVICE))
@@ -377,48 +393,58 @@ def calibrate_model(model, val_loader):
 
 calibrated_champion, opt_t = calibrate_model(champion_model, val_loader)"""))
 
-    # 11. Final Test Evaluation & Metrics
-    cells.append(code_cell("""# Step 10: Final Evaluation on Untouched Test Set
+    # 11. Dual Test Evaluation & Metrics
+    cells.append(code_cell("""# Step 10: Dual Evaluation (Internal Test + External SCIN Benchmark)
 from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-champion_model.eval()
-test_preds, test_targets, test_probs = [], [], []
+def eval_partition(model, loader, name):
+    model.eval()
+    t_preds, t_targets, t_probs = [], [], []
+    with torch.no_grad():
+        for imgs, lbls, _, _ in loader:
+            imgs = imgs.to(DEVICE)
+            scaled_logits = model(imgs)
+            probs = torch.softmax(scaled_logits, dim=1).cpu().numpy()
+            t_preds.extend(np.argmax(probs, axis=1))
+            t_targets.extend(lbls.numpy())
+            t_probs.extend(probs)
+    acc = accuracy_score(t_targets, t_preds)
+    f1 = f1_score(t_targets, t_preds, average='macro', zero_division=0)
+    print(f"\\n--- {name} Results ---")
+    print(f"Accuracy: {acc*100:.2f}% | Macro-F1: {f1*100:.2f}%")
+    return t_targets, t_preds, acc, f1
 
-with torch.no_grad():
-    for imgs, lbls, _ in test_loader:
-        imgs = imgs.to(DEVICE)
-        scaled_logits = calibrated_champion(imgs)
-        probs = torch.softmax(scaled_logits, dim=1).cpu().numpy()
-        preds = np.argmax(probs, axis=1)
-        test_preds.extend(preds)
-        test_targets.extend(lbls.numpy())
-        test_probs.extend(probs)
-
-test_acc = accuracy_score(test_targets, test_preds)
-test_f1 = f1_score(test_targets, test_preds, average='macro', zero_division=0)
-print(f"\\nUntouched Test Accuracy: {test_acc*100:.2f}% | Test Macro-F1: {test_f1*100:.2f}%")
-print("\\nClassification Report:")
-print(classification_report(test_targets, test_preds, target_names=CLASSES, zero_division=0))
+int_targets, int_preds, int_acc, int_f1 = eval_partition(calibrated_champion, test_loader, "Internal Held-Out Test Set")
+ext_targets, ext_preds, ext_acc, ext_f1 = eval_partition(calibrated_champion, ext_loader, "External SCIN Benchmark")
 
 # Confusion Matrix Plot
-cm = confusion_matrix(test_targets, test_preds)
-plt.figure(figsize=(7, 6))
+cm = confusion_matrix(int_targets, int_preds, labels=list(range(NUM_CLASSES)))
+plt.figure(figsize=(8, 7))
 sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=CLASSES, yticklabels=CLASSES)
-plt.title(f"Test Confusion Matrix ({champion_arch})")
-plt.ylabel("Ground Truth")
+plt.title(f"SkinSense v3 Internal Test Confusion Matrix ({champion_arch})")
+plt.ylabel("True Reference Label")
 plt.xlabel("Predicted Condition")
 plt.tight_layout()
 plt.show()"""))
 
     # 12. Serialization & Artifact Export
-    cells.append(code_cell("""# Step 11: Production Serialization & Export
-output_dir = Path("models/skinsense_v2")
+    cells.append(code_cell("""# Step 11: Production Serialization & Export to models/skinsense_v3/
+output_dir = Path("models/skinsense_v3")
 output_dir.mkdir(parents=True, exist_ok=True)
 
 # 1. State Dict Checkpoint
-torch.save(champion_model.state_dict(), output_dir / "best_model.pt")
+torch.save({
+    "model_state_dict": champion_model.state_dict(),
+    "architecture": champion_arch,
+    "classes": CLASSES,
+    "temperature": opt_t,
+    "internal_accuracy": int_acc,
+    "external_accuracy": ext_acc,
+    "internal_macro_f1": int_f1,
+    "external_macro_f1": ext_f1
+}, output_dir / "best_model.pt")
 
 # 2. TorchScript Export
 champion_model.eval()
@@ -434,8 +460,8 @@ torch.onnx.export(
     opset_version=14
 )
 
-print(f"Production models serialized to {output_dir}")
-!ls -lh models/skinsense_v2/"""))
+print(f"[+] Champion model serialized successfully to {output_dir}")
+!ls -lh models/skinsense_v3/"""))
 
     nb = {
         "cells": cells,
