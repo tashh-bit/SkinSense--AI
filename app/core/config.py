@@ -55,7 +55,8 @@ class Settings(BaseModel):
         "http://127.0.0.1:3000",
         "*"
     ]
-    JWT_SECRET_KEY: str = "skinsense-clinical-secret-key-2026-v2"
+    JWT_SECRET_KEY: str = os.environ.get("JWT_SECRET") or os.environ.get("JWT_SECRET_KEY") or "skinsense-clinical-secret-key-2026-v2"
+    DATABASE_URL: str = os.environ.get("DATABASE_URL", "")
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     

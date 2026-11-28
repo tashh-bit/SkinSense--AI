@@ -58,7 +58,7 @@ export async function loginUser(
     });
     const data = await res.json();
     if (!res.ok) {
-      return { success: false, error: data.error || 'Failed to sign in.' };
+      return { success: false, error: data.error || data.detail || data.message || 'Failed to sign in.' };
     }
     if (data.token) {
       await persistToken(data.token);
@@ -82,7 +82,7 @@ export async function registerUser(
     });
     const data = await res.json();
     if (!res.ok) {
-      return { success: false, error: data.error || 'Registration failed.' };
+      return { success: false, error: data.error || data.detail || data.message || 'Registration failed.' };
     }
     if (data.token) {
       await persistToken(data.token);

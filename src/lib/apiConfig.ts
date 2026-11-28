@@ -4,18 +4,19 @@ import { Preferences } from '@capacitor/preferences';
 const BACKEND_URL_KEY = 'skinsense_custom_backend_url';
 
 export function getDefaultBaseUrl(): string {
+  const envBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
   if (!Capacitor.isNativePlatform()) {
-    return '';
+    return envBase;
   }
   const platform = Capacitor.getPlatform();
   if (platform === 'android') {
     // 10.0.2.2 is Android emulator's loopback to host machine
-    return import.meta.env.VITE_API_BASE_URL || 'http://10.0.2.2:8000';
+    return envBase || 'http://10.0.2.2:8000';
   }
   if (platform === 'ios') {
-    return import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+    return envBase || 'http://127.0.0.1:8000';
   }
-  return '';
+  return envBase;
 }
 
 let cachedBaseUrl: string | null = null;

@@ -81,3 +81,54 @@ def test_google_session_provisioning_and_me():
     assert me_resp.json()["user"]["email"] == "tester.automated@skinsense.ai"
 
 
+def test_register_login_and_user_history():
+    """Verify production email/password registration, login, and scan history persistence."""
+    import uuid
+    unique_email = f"deploy_test_{uuid.uuid4().hex[:8]}@skinsense.ai"
+    reg_resp = client.post(
+        "/api/auth/register",
+        json={"name": "Deploy Tester", "email": unique_email, "password": "StrongPassword123"}
+    )
+    assert reg_resp.status_code == 200
+    reg_data = reg_resp.json()
+    assert reg_data["success"] is True
+    assert reg_data["user"]["email"] == unique_email
+    assert "token" in reg_data
+
+    # Reject wrong password
+    bad_login = client.post(
+        "/api/auth/login",
+        json={"email": unique_email, "password": "WrongPassword"}
+    )
+    assert bad_login.status_code == 401
+
+    # Valid login
+    login_resp = client.post(
+        "/api/auth/login",
+        json={"email": unique_email, "password": "StrongPassword123", "rememberMe": True}
+    )
+    assert login_resp.status_code == 200
+    token = login_resp.json()["token"]
+
+    # History requires auth
+    unauth_hist = client.get("/api/user/history")
+    assert unauth_hist.status_code == 401
+
+    # Save and retrieve scan history
+    sample_scan = {"condition_id": "healthy", "skin_health_score": 88, "timestamp": "2026-11-29T00:00:00Z"}
+    save_resp = client.post(
+        "/api/user/history",
+        json={"scan": sample_scan},
+        headers={"Authorization": f"Bearer {token}"}
+    )
+    assert save_resp.status_code == 200
+    assert save_resp.json()["success"] is True
+
+    get_resp = client.get("/api/user/history", headers={"Authorization": f"Bearer {token}"})
+    assert get_resp.status_code == 200
+    history = get_resp.json()["history"]
+    assert len(history) >= 1
+    assert history[0]["condition_id"] == "healthy"
+
+
+

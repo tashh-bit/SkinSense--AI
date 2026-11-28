@@ -5,15 +5,25 @@ Genuine token verification and OAuth code exchange against Google Identity Servi
 import os
 import json
 import time
+import hmac
+import hashlib
+import secrets
 import urllib.request
 import urllib.parse
-from pathlib import Path
 from typing import Optional, Dict, Any, List
 from pydantic import BaseModel
 from fastapi import APIRouter, HTTPException, Depends, Response, Request, status
 from fastapi.responses import HTMLResponse
 
 from app.core.config import settings
+from app.core.database import (
+    find_user_by_email,
+    find_user_by_id,
+    find_user_by_email_or_google,
+    upsert_user,
+    get_user_history as db_get_user_history,
+    add_user_history as db_add_user_history,
+)
 from app.core.security import (
     create_access_token, decode_access_token,
     get_current_user_optional, get_current_user_required
@@ -21,7 +31,6 @@ from app.core.security import (
 
 router = APIRouter(tags=["Authentication"])
 
-DB_PATH = settings.DATA_DIR / "users.json"
 GOOGLE_USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
 GOOGLE_TOKENINFO_URL = "https://oauth2.googleapis.com/tokeninfo"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -49,20 +58,45 @@ class RegisterRequest(BaseModel):
     password: str
 
 
-def load_users() -> List[Dict[str, Any]]:
-    if not DB_PATH.exists():
-        return []
-    try:
-        with open(DB_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return []
+class ScanHistoryRequest(BaseModel):
+    scan: Dict[str, Any]
 
 
-def save_users(users: List[Dict[str, Any]]) -> None:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(DB_PATH, "w", encoding="utf-8") as f:
-        json.dump(users, f, indent=2, ensure_ascii=False)
+def hash_password(password: str) -> str:
+    salt = secrets.token_hex(16)
+    derived = hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=salt.encode("utf-8"),
+        n=16384,
+        r=8,
+        p=1,
+    ).hex()
+    return f"scrypt:{salt}:{derived}"
+
+
+def verify_password(password: str, stored_hash: str) -> bool:
+    if not stored_hash:
+        return False
+    if stored_hash.startswith("scrypt:"):
+        try:
+            _, salt, expected_hex = stored_hash.split(":", 2)
+            derived = hashlib.scrypt(
+                password.encode("utf-8"),
+                salt=salt.encode("utf-8"),
+                n=16384,
+                r=8,
+                p=1,
+            ).hex()
+            return hmac.compare_digest(derived, expected_hex)
+        except Exception:
+            return False
+    if stored_hash.startswith("$2"):
+        try:
+            import bcrypt  # type: ignore
+            return bcrypt.checkpw(password.encode("utf-8"), stored_hash.encode("utf-8"))
+        except Exception:
+            return False
+    return False
 
 
 def verify_google_token(access_token: Optional[str], credential: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -149,8 +183,8 @@ def provision_google_session(profile: Dict[str, Any], response: Optional[Respons
     picture = profile["picture"]
     google_id = profile["sub"]
 
-    users = load_users()
-    user = next((u for u in users if u.get("email") == email or u.get("googleId") == google_id), None)
+    user = find_user_by_email_or_google(email, google_id)
+    now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
     if not user:
         user = {
@@ -160,20 +194,18 @@ def provision_google_session(profile: Dict[str, Any], response: Optional[Respons
             "picture": picture,
             "googleId": google_id,
             "authProvider": "google",
-            "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "lastLoginAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "history": []
+            "createdAt": now_iso,
+            "lastLoginAt": now_iso,
         }
-        users.append(user)
     else:
         user["name"] = name
         if picture:
             user["picture"] = picture
         user["googleId"] = google_id
         user["authProvider"] = user.get("authProvider") or "google"
-        user["lastLoginAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        user["lastLoginAt"] = now_iso
 
-    save_users(users)
+    upsert_user(user)
 
     token = create_access_token({
         "id": user["id"],
@@ -324,6 +356,127 @@ async def auth_google_callback(
     return HTMLResponse(content=html_success, status_code=200)
 
 
+@router.post("/api/auth/register")
+async def register(req: RegisterRequest, response: Response):
+    """Registers a new local user account and issues a signed JWT session."""
+    name = req.name.strip()[:120]
+    email = req.email.lower().strip()
+    password = req.password or ""
+
+    if not name or not email or not password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please provide name, email, and password.",
+        )
+    if "@" not in email or "." not in email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please provide a valid email address.",
+        )
+    if len(password) < 6:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Password must be at least 6 characters long.",
+        )
+
+    existing = find_user_by_email(email)
+    if existing:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email already exists.",
+        )
+
+    now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    user = {
+        "id": f"usr-{int(time.time()*1000)}-{secrets.token_hex(3)}",
+        "name": name,
+        "email": email,
+        "passwordHash": hash_password(password),
+        "picture": "",
+        "googleId": "",
+        "authProvider": "local",
+        "createdAt": now_iso,
+        "lastLoginAt": now_iso,
+    }
+    upsert_user(user)
+
+    token = create_access_token({
+        "id": user["id"],
+        "email": user["email"],
+        "name": user["name"],
+        "picture": "",
+    })
+
+    response.set_cookie(
+        key="token",
+        value=token,
+        httponly=True,
+        samesite="lax",
+        max_age=7 * 24 * 3600,
+        path="/",
+    )
+
+    return {
+        "success": True,
+        "user": {"id": user["id"], "name": user["name"], "email": user["email"]},
+        "token": token,
+    }
+
+
+@router.post("/api/auth/login")
+async def login(req: LoginRequest, response: Response):
+    """Authenticates an email/password account and issues a signed JWT session."""
+    email = req.email.lower().strip()
+    password = req.password or ""
+
+    if not email or not password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email and password are required.",
+        )
+
+    user = find_user_by_email(email)
+    if not user or not verify_password(password, user.get("passwordHash", "")):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password.",
+        )
+
+    user["lastLoginAt"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    upsert_user(user)
+
+    max_age = 30 * 24 * 3600 if req.rememberMe else 24 * 3600
+    token = create_access_token(
+        {
+            "id": user["id"],
+            "email": user["email"],
+            "name": user["name"],
+            "picture": user.get("picture", ""),
+        },
+        expires_delta_seconds=max_age,
+    )
+
+    response.set_cookie(
+        key="token",
+        value=token,
+        httponly=True,
+        samesite="lax",
+        max_age=max_age,
+        path="/",
+    )
+
+    return {
+        "success": True,
+        "user": {
+            "id": user["id"],
+            "name": user["name"],
+            "email": user["email"],
+            "picture": user.get("picture", ""),
+        },
+        "token": token,
+    }
+
+
 @router.get("/api/auth/me")
 async def get_me(current_user: Optional[Dict[str, Any]] = Depends(get_current_user_optional)):
     """Retrieves authenticated user profile information."""
@@ -332,8 +485,7 @@ async def get_me(current_user: Optional[Dict[str, Any]] = Depends(get_current_us
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Unauthenticated"
         )
-    users = load_users()
-    user = next((u for u in users if u.get("id") == current_user.get("id")), None)
+    user = find_user_by_id(current_user.get("id", ""))
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -353,4 +505,26 @@ async def get_me(current_user: Optional[Dict[str, Any]] = Depends(get_current_us
 async def logout(response: Response):
     """Terminates session and clears cookie."""
     response.delete_cookie(key="token", path="/")
+    return {"success": True}
+
+
+@router.get("/api/user/history")
+async def get_history(current_user: Dict[str, Any] = Depends(get_current_user_required)):
+    """Returns persistent scan history for the authenticated user."""
+    history = db_get_user_history(current_user["id"])
+    return {"history": history}
+
+
+@router.post("/api/user/history")
+async def save_history(
+    req: ScanHistoryRequest,
+    current_user: Dict[str, Any] = Depends(get_current_user_required),
+):
+    """Persists a new skin analysis scan into the authenticated user's history."""
+    if not req.scan:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Missing scan object.",
+        )
+    db_add_user_history(current_user["id"], req.scan)
     return {"success": True}
