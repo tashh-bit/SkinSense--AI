@@ -1,0 +1,6 @@
+/requirements*.txt
+/pyproject.toml
+/app
+/ml
+/models
+/tests
