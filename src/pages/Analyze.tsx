@@ -212,8 +212,8 @@ export const Analyze: React.FC = () => {
       if (errMsg.includes('[NetworkError]')) {
         setAnalysisError({
           type: 'network',
-          title: 'Backend Connection Offline',
-          guidance: 'Cannot connect to the SkinSense AI backend service. Please ensure the Python API server is running on http://localhost:8000.',
+          title: 'Analysis Server Unavailable',
+          guidance: 'Unable to reach the SkinSense AI analysis server. If the free-tier server just woke up from sleep, this can take up to 50–60 seconds—please wait a moment and click Retry.',
           issues: [errMsg.replace(/\[NetworkError\]\s*/, '')],
         });
       } else if (errMsg.includes('[ServerError]')) {

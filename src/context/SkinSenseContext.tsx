@@ -280,9 +280,10 @@ export const SkinSenseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     });
     setCurrentAnalysis(newAnalysis);
 
-    // Save to user account if authenticated
+    // Save anonymized telemetry to user account if authenticated (never persist raw facial photos)
     if (user) {
-      saveUserScanHistory(newAnalysis).catch(() => {});
+      const sanitizedForCloud = { ...newAnalysis, imageUrl: '' };
+      saveUserScanHistory(sanitizedForCloud).catch(() => {});
     }
   };
 

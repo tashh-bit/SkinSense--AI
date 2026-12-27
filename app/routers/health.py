@@ -32,7 +32,7 @@ def health_check():
 @router.get("/api/ready")
 def readiness_check():
     """Readiness probe ensuring the neural model weights are resident in RAM."""
-    if not inference_service.is_ready or inference_service.model is None:
+    if not inference_service.is_ready or (inference_service.model is None and inference_service.onnx_net is None):
         raise HTTPException(status_code=503, detail="Inference engine is warming up or model weights are loading.")
     return {"status": "ready", "model": inference_service.architecture}
 

@@ -49,7 +49,7 @@ export async function sendPredictionRequest(
   } catch (networkErr: unknown) {
     const msg = networkErr instanceof Error ? networkErr.message : String(networkErr);
     throw new Error(
-      `[NetworkError] Cannot connect to SkinSense AI backend (${endpoint}): ${msg}. Please ensure the FastAPI server is running on http://localhost:8000.`
+      `[NetworkError] Cannot reach the SkinSense AI analysis server (${endpoint}): ${msg}. If the server was sleeping, it may take 45–60 seconds to wake up—please wait a moment and try again.`
     );
   }
 
@@ -58,7 +58,7 @@ export async function sendPredictionRequest(
     const errDetail = errData.detail || errData.message || response.statusText;
     if (response.status === 502 || response.status === 503 || response.status === 504) {
       throw new Error(
-        `[NetworkError] Backend server on http://127.0.0.1:8000 is unreachable (${response.status} ${errDetail}). The FastAPI uvicorn server is not running.`
+        `[NetworkError] The analysis server is waking up or temporarily unavailable (${response.status} ${errDetail}). Please wait a few seconds and retry.`
       );
     } else if (response.status >= 500) {
       throw new Error(`[ServerError] Server error (${response.status}): ${errDetail}. Please try again.`);

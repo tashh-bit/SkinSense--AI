@@ -18,6 +18,7 @@ import { Diet } from './pages/Diet';
 import { Login } from './pages/Login';
 import { Products } from './pages/Products';
 import { NearbyDermatologists } from './pages/NearbyDermatologists';
+import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { EditorialButton } from './components/ui/EditorialButton';
 import { AmbientGlassBackground } from './components/ui/AmbientGlassBackground';
 import { AlertCircle, RefreshCw } from 'lucide-react';
@@ -106,6 +107,8 @@ const PageRouter: React.FC = () => {
       return <Products />;
     case 'dermatologists':
       return <NearbyDermatologists />;
+    case 'privacy':
+      return <PrivacyPolicy />;
     case 'login':
       return <Login />;
     default:

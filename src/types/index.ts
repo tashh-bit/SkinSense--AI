@@ -1,4 +1,4 @@
-export type Page = 'home' | 'analyze' | 'results' | 'skin' | 'routine' | 'history' | 'about' | 'diet' | 'login' | 'products' | 'dermatologists';
+export type Page = 'home' | 'analyze' | 'results' | 'skin' | 'routine' | 'history' | 'about' | 'diet' | 'login' | 'products' | 'dermatologists' | 'privacy';
 
 export type MetricStatus = 'optimal' | 'balanced' | 'moderate' | 'attention' | 'low';
 

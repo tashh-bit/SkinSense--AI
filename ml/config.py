@@ -2,7 +2,13 @@
 SkinSense AI - Machine Learning Configuration & Hyperparameters
 """
 from pathlib import Path
-import torch
+
+try:
+    import torch
+    _HAS_TORCH = True
+except ImportError:
+    torch = None  # type: ignore
+    _HAS_TORCH = False
 
 # Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -66,7 +72,7 @@ PATIENCE = 5
 LABEL_SMOOTHING = 0.05
 
 # Device Selection
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu") if _HAS_TORCH else "cpu"
 
 # Safety & Uncertainty Thresholds (Calibrated for 8-class decision surface)
 CONFIDENCE_THRESHOLD = 0.38  # Minimum top-class probability before flagging as uncertain (>3x random baseline 12.5%)
