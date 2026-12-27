@@ -1,3 +1,4 @@
+# Exclude Python backend, ML training/models, and tests from Vercel frontend builds
 /requirements*.txt
 /pyproject.toml
 /app
