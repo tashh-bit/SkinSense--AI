@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { AnimatedCounter } from '../motion/AnimatedCounter';
 import { Sparkles, Activity, CalendarCheck } from 'lucide-react';
+import { getApiUrl, parseJsonSafely } from '../../lib/apiConfig';
 
 interface StatItem {
   numericValue: number;
@@ -39,8 +40,8 @@ export const StatsColumn: React.FC = () => {
   const [stats, setStats] = React.useState<StatItem[]>(DEFAULT_STATS);
 
   React.useEffect(() => {
-    fetch('/api/model-info')
-      .then((res) => (res.ok ? res.json() : null))
+    fetch(getApiUrl('/api/model-info'))
+      .then((res) => (res.ok ? parseJsonSafely<Record<string, any>>(res) : null))
       .then((data) => {
         if (data && data.test_accuracy) {
           setStats([

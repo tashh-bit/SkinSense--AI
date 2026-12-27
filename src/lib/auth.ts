@@ -1,6 +1,6 @@
 import { User, AnalysisResult } from '../types';
 import { promptGoogleAuth } from './googleAuth';
-import { getApiUrl } from './apiConfig';
+import { getApiUrl, parseJsonSafely } from './apiConfig';
 import { Preferences } from '@capacitor/preferences';
 
 export interface AuthResponse {
@@ -56,9 +56,12 @@ export async function loginUser(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password, rememberMe }),
     });
-    const data = await res.json();
-    if (!res.ok) {
-      return { success: false, error: data.error || data.detail || data.message || 'Failed to sign in.' };
+    const data = await parseJsonSafely<Record<string, any>>(res);
+    if (!res.ok || !data) {
+      return {
+        success: false,
+        error: data?.error || data?.detail || data?.message || `Server returned an empty or invalid response (HTTP ${res.status}).`,
+      };
     }
     if (data.token) {
       await persistToken(data.token);
@@ -80,9 +83,12 @@ export async function registerUser(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, email, password }),
     });
-    const data = await res.json();
-    if (!res.ok) {
-      return { success: false, error: data.error || data.detail || data.message || 'Registration failed.' };
+    const data = await parseJsonSafely<Record<string, any>>(res);
+    if (!res.ok || !data) {
+      return {
+        success: false,
+        error: data?.error || data?.detail || data?.message || `Server returned an empty or invalid response (HTTP ${res.status}).`,
+      };
     }
     if (data.token) {
       await persistToken(data.token);
@@ -111,9 +117,12 @@ export async function loginWithGoogle(): Promise<AuthResponse> {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ accessToken: authResult.accessToken }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        return { success: false, error: data.error || data.detail || 'Google authentication failed on server.' };
+      const data = await parseJsonSafely<Record<string, any>>(res);
+      if (!res.ok || !data) {
+        return {
+          success: false,
+          error: data?.error || data?.detail || `Google authentication failed on server (HTTP ${res.status}).`,
+        };
       }
       if (data.token) {
         await persistToken(data.token);
@@ -136,8 +145,8 @@ export async function getCurrentUser(): Promise<User | null> {
     }
     const res = await fetch(getApiUrl('/api/auth/me'), { headers });
     if (!res.ok) return null;
-    const data = await res.json();
-    return data.user || null;
+    const data = await parseJsonSafely<Record<string, any>>(res);
+    return data?.user || null;
   } catch {
     return null;
   }
@@ -161,8 +170,8 @@ export async function getUserHistory(): Promise<AnalysisResult[]> {
     }
     const res = await fetch(getApiUrl('/api/user/history'), { headers });
     if (!res.ok) return [];
-    const data = await res.json();
-    return data.history || [];
+    const data = await parseJsonSafely<Record<string, any>>(res);
+    return data?.history || [];
   } catch {
     return [];
   }

@@ -61,6 +61,16 @@ export function getApiUrl(path: string): string {
   return `${base}${cleanPath}`;
 }
 
+export async function parseJsonSafely<T = Record<string, any>>(res: Response): Promise<T | null> {
+  try {
+    const text = await res.text();
+    if (!text || !text.trim()) return null;
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
 export async function checkBackendConnection(): Promise<{
   ok: boolean;
   status?: string;

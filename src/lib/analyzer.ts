@@ -1,5 +1,5 @@
 import { AnalysisResult } from '../types';
-import { getApiUrl } from './apiConfig';
+import { getApiUrl, parseJsonSafely } from './apiConfig';
 
 /**
  * Sends image Blob or file to the FastAPI prediction endpoint using multipart/form-data.
@@ -54,7 +54,7 @@ export async function sendPredictionRequest(
   }
 
   if (!response.ok) {
-    const errData = await response.json().catch(() => ({}));
+    const errData = (await parseJsonSafely<Record<string, any>>(response)) || {};
     const errDetail = errData.detail || errData.message || response.statusText;
     if (response.status === 502 || response.status === 503 || response.status === 504) {
       throw new Error(
@@ -67,9 +67,9 @@ export async function sendPredictionRequest(
     }
   }
 
-  const data = await response.json();
+  const data = await parseJsonSafely<any>(response);
   if (!data || !data.metrics) {
-    throw new Error('[ServerError] Inference server returned an invalid or incomplete response structure.');
+    throw new Error('[ServerError] Inference server returned an empty or non-JSON response. Please verify VITE_API_BASE_URL points to the backend.');
   }
 
   return {
