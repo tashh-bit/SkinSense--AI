@@ -285,7 +285,7 @@ async function runWebGoogleAuth(clientId: string): Promise<GoogleAuthResult> {
 
   // Fallback Web: Popup window to backend OAuth callback
   return new Promise<GoogleAuthResult>((resolve, reject) => {
-    const callbackUrl = `${window.location.origin}/api/auth/google/callback`;
+    const callbackUrl = getApiUrl('/api/auth/google/callback');
     const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(
       clientId
     )}&redirect_uri=${encodeURIComponent(

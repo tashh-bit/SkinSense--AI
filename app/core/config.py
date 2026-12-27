@@ -31,6 +31,24 @@ def _load_env_file(env_path: Path):
 _load_env_file(ROOT_DIR / ".env")
 
 
+def _build_cors_origins() -> List[str]:
+    origins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
+    frontend_url = os.environ.get("FRONTEND_URL", "").strip().rstrip("/")
+    if frontend_url and frontend_url not in origins:
+        origins.append(frontend_url)
+    extra = os.environ.get("CORS_ORIGINS", "")
+    for item in extra.split(","):
+        cleaned = item.strip().rstrip("/")
+        if cleaned and cleaned not in origins:
+            origins.append(cleaned)
+    return origins
+
+
 class Settings(BaseModel):
     PROJECT_NAME: str = "SkinSense AI"
     VERSION: str = "2.0.0"
@@ -48,13 +66,7 @@ class Settings(BaseModel):
     GOOGLE_CLIENT_SECRET: str = os.environ.get("GOOGLE_CLIENT_SECRET", "")
     
     # Security & CORS
-    CORS_ORIGINS: List[str] = [
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "*"
-    ]
+    CORS_ORIGINS: List[str] = _build_cors_origins()
     JWT_SECRET_KEY: str = os.environ.get("JWT_SECRET") or os.environ.get("JWT_SECRET_KEY") or "skinsense-clinical-secret-key-2026-v2"
     DATABASE_URL: str = os.environ.get("DATABASE_URL", "")
     JWT_ALGORITHM: str = "HS256"

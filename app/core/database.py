@@ -4,6 +4,7 @@ Uses PostgreSQL when DATABASE_URL is configured (e.g. Neon / Supabase free tier)
 and falls back to local data/users.json for offline development and pytest runs.
 """
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -15,9 +16,13 @@ _pg_initialized = False
 
 
 def _get_pg_conn():
-    """Returns a psycopg connection when DATABASE_URL is configured, else None."""
+    """Returns a psycopg connection when DATABASE_URL is configured, else None (fails loudly in production)."""
     db_url = (settings.DATABASE_URL or "").strip()
     if not db_url:
+        if os.environ.get("RENDER") or os.environ.get("ENV", "").lower() == "production" or os.environ.get("REQUIRE_DATABASE", "").lower() == "true":
+            raise RuntimeError(
+                "DATABASE_URL is required in production. Refusing to fall back to ephemeral data/users.json."
+            )
         return None
     import psycopg
     from psycopg.rows import dict_row
