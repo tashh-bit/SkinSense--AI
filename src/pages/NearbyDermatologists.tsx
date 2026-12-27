@@ -21,7 +21,6 @@ import {
   ChevronDown,
   X,
   AlertCircle,
-  KeyRound,
   RefreshCw,
 } from 'lucide-react';
 import { GlassCard } from '../components/ui/GlassCard';
@@ -39,8 +38,6 @@ import {
   geocodeLocation,
   calculateDistanceKm,
   getPlaceDetails,
-  getGoogleMapsApiKey,
-  saveGoogleMapsApiKey,
   SKINSENSE_MAP_STYLE,
   getFallbackClinics,
 } from '../lib/googleMaps';
@@ -85,9 +82,6 @@ export const NearbyDermatologists: React.FC = () => {
   const leafletMarkersRef = useRef<any[]>([]);
 
   const [sdkReady, setSdkReady] = useState<boolean>(false);
-  const [hasApiKey, setHasApiKey] = useState<boolean>(!!getGoogleMapsApiKey());
-  const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
-  const [apiKeyInput, setApiKeyInput] = useState<string>('');
 
   // Mobile Bottom Sheet
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
@@ -178,9 +172,6 @@ export const NearbyDermatologists: React.FC = () => {
     loadGoogleMapsSDK().then((ready) => {
       if (isMounted) {
         setSdkReady(ready);
-        if (ready) {
-          setHasApiKey(true);
-        }
       }
     });
 
@@ -484,23 +475,6 @@ export const NearbyDermatologists: React.FC = () => {
     }
   };
 
-  // 8. Custom API Key Setup
-  const handleSaveApiKey = async () => {
-    const trimmed = apiKeyInput.trim();
-    if (!trimmed) return;
-    saveGoogleMapsApiKey(trimmed);
-    const ok = await loadGoogleMapsSDK(trimmed);
-    if (ok) {
-      setHasApiKey(true);
-      setShowKeyModal(false);
-      window.location.reload();
-    } else {
-      setHasApiKey(true);
-      setShowKeyModal(false);
-      window.location.reload();
-    }
-  };
-
   return (
     <div className="min-h-screen py-6 md:py-10 px-4 sm:px-6 lg:px-12 bg-transparent text-[#2A2420]">
       <div className="max-w-7xl mx-auto space-y-6">
@@ -516,14 +490,6 @@ export const NearbyDermatologists: React.FC = () => {
                 <ShieldCheck className="w-3.5 h-3.5 text-[#3D5440]" />
                 Strict Privacy: Scan Data Never Shared
               </span>
-              <button
-                onClick={() => setShowKeyModal(true)}
-                className="glass-chip text-[11px] font-mono text-[#8C6D2B] hover:text-[#2A2420] flex items-center gap-1 transition-colors cursor-pointer"
-                title="Google Maps API Key Settings"
-              >
-                <KeyRound className="w-3.5 h-3.5 text-[#8C6D2B]" />
-                <span>{hasApiKey ? 'Google Cloud API: Connected' : 'Google Cloud Key'}</span>
-              </button>
             </div>
             <h1 className="editorial-heading text-3xl sm:text-4xl md:text-5xl font-light text-[#2A2420]">
               Nearby Dermatologists.
@@ -533,7 +499,7 @@ export const NearbyDermatologists: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <EditorialButton
               variant="outline"
               size="sm"
@@ -542,6 +508,16 @@ export const NearbyDermatologists: React.FC = () => {
             >
               <span>Back to Analysis</span>
             </EditorialButton>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=dermatologist+near+me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-btn text-xs font-medium text-[#2A2420] hover:bg-white/70 transition-colors"
+            >
+              <MapPin className="w-3.5 h-3.5 text-[#8C6D2B]" />
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-3 h-3 opacity-75" />
+            </a>
             <EditorialButton
               variant="primary"
               size="sm"
@@ -953,63 +929,6 @@ export const NearbyDermatologists: React.FC = () => {
                 </div>
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* API Key Modal */}
-        <AnimatePresence>
-          {showKeyModal && (
-            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="max-w-md w-full glass-strong p-6 rounded-3xl border border-white/90 shadow-2xl space-y-4"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <KeyRound className="w-4 h-4 text-[#8C6D2B]" />
-                    <h3 className="font-serif text-xl text-[#2A2420]">
-                      Google Maps API Key
-                    </h3>
-                  </div>
-                  <button
-                    onClick={() => setShowKeyModal(false)}
-                    className="p-1 rounded-full hover:bg-black/5"
-                  >
-                    <X className="w-4 h-4 text-[#554A42]" />
-                  </button>
-                </div>
-
-                <p className="font-sans text-xs text-[#554A42] leading-relaxed">
-                  Enter your Google Maps JavaScript API key (with Places API enabled) to load live Google Maps tiles directly in your session:
-                </p>
-
-                <input
-                  type="text"
-                  value={apiKeyInput}
-                  onChange={(e) => setApiKeyInput(e.target.value)}
-                  placeholder="AIzaSy..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-white/80 focus:border-[#8C6D2B] text-xs font-mono text-[#2A2420] outline-none"
-                />
-
-                <div className="flex justify-end gap-2 pt-2">
-                  <button
-                    onClick={() => setShowKeyModal(false)}
-                    className="glass-btn px-3 py-1.5 text-xs text-[#554A42]"
-                  >
-                    Cancel
-                  </button>
-                  <EditorialButton
-                    variant="primary"
-                    size="sm"
-                    onClick={handleSaveApiKey}
-                  >
-                    Save & Load Map
-                  </EditorialButton>
-                </div>
-              </motion.div>
-            </div>
           )}
         </AnimatePresence>
       </div>
