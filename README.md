@@ -1,26 +1,56 @@
-# SkinSense AI — Clinical Skincare Telemetry & Analysis Platform
+# SkinSense AI — Smart Dermatology Screening & Skincare Guidance Platform
 
-SkinSense AI is a full-stack dermatological screening and personalized skincare guidance platform powered by deep transfer learning (`efficientnet_b0`), automated optical quality gates, and evidence-grounded clinical protocols.
+SkinSense AI is a full-stack web and mobile application that screens facial skin images for common dermatological concerns, applies optical quality gates and confidence calibration, and provides personalized skincare routines plus nearby dermatologist discovery.
 
----
+**Live Application**: [https://skin-sense-ai-webh.vercel.app](https://skin-sense-ai-webh.vercel.app)
 
-## 🏛 System Architecture
-
-- **Machine Learning**: PyTorch 2.5 (`SkinClassifier` with `efficientnet_b0` backbone), Test-Time Augmentation (TTA), Platt Temperature Scaling calibration, Grad-CAM saliency mapping, and ONNX/TorchScript exports.
-- **Backend**: FastAPI modular architecture (`app/`), threadpool async inference, Laplacian edge blur and luminance quality gating, strict magic-byte validation, EXIF privacy stripping, and dynamic routine synthesis.
-- **Frontend**: React 18, TypeScript, TailwindCSS / Vanilla CSS, Lucide icons, Framer Motion.
+> **Medical Disclaimer**: SkinSense AI is an informational screening tool powered by computer vision and deep learning. It is **not** a medical diagnosis and does not replace professional dermatological evaluation. Always consult a qualified dermatologist for persistent, worsening, or concerning skin conditions.
 
 ---
 
-## 🚀 Quick Start Guide
+## Tech Stack
 
-### 1. Prerequisites
-- Python 3.10+ (Python 3.12 recommended)
-- Node.js 18+ & npm
-- Docker (optional)
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide Icons, Leaflet / OpenStreetMap
+- **Mobile**: Capacitor 8 (Android APK build via GitHub Actions)
+- **Backend**: FastAPI (Python 3.12), Uvicorn, Pydantic
+- **Machine Learning**: EfficientNet-B0 (`SkinClassifier`), ONNX Runtime (production inference), PyTorch 2.5 (training & Grad-CAM), Platt Temperature Scaling, Laplacian blur & luminance quality gates
+- **Auth & Database**: Neon PostgreSQL (`psycopg`), JWT session auth, Google OAuth 2.0
+- **Hosting**: Vercel (frontend) & Render Docker Free Tier (backend)
 
-### 2. Backend Setup & Run
+---
 
+## Folder Structure
+
+```text
+skinsenseAI/
+├── app/                  # FastAPI backend (routes, auth, DB, ONNX/PyTorch inference, quality gates)
+├── ml/                   # Dataset cleaning, v3 training pipeline, evaluation & calibration scripts
+├── models/               # Trained model artifacts (ONNX & PyTorch checkpoints, metrics.json)
+├── src/                  # React + TypeScript frontend (pages, components, API client)
+├── public/               # Static assets
+├── tests/                # Backend & scoring pytest suite
+├── scripts/              # Utility scripts
+├── android/              # Capacitor Android project
+├── ios/                  # Capacitor iOS project
+├── Dockerfile            # Production Docker image (ONNX Runtime backend)
+├── vercel.json           # Vercel SPA routing config
+├── requirements.txt      # Full Python dependencies (training + backend)
+├── requirements-prod.txt # Lightweight production dependencies (ONNX Runtime)
+└── .env.example          # Environment variable template
+```
+
+---
+
+## Running Locally
+
+### Prerequisites
+- Python 3.10+ (3.12 recommended)
+- Node.js 18+ and npm
+
+### 1. Environment Setup
+Copy `.env.example` to `.env` and fill in your local values (database URL, JWT secret, optional Google OAuth credentials).
+
+### 2. Backend (FastAPI)
 ```bash
 # Activate virtual environment
 # Windows:
@@ -28,68 +58,19 @@ SkinSense AI is a full-stack dermatological screening and personalized skincare 
 # Linux/macOS:
 source .venv/bin/activate
 
-# Install dependencies (if not already installed)
 pip install -r requirements.txt
-
-# Start the FastAPI server (runs on http://localhost:8000)
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
+API docs are available at `http://localhost:8000/docs`.
 
-Interactive API documentation will be accessible at:
-- **Swagger UI**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **ReDoc**: [http://localhost:8000/redoc](http://localhost:8000/redoc)
-
-### 3. Frontend Setup & Run
-
+### 3. Frontend (React + Vite)
 ```bash
-# In the project root:
 npm install
-
-# Start Vite development server (runs on http://localhost:5173)
 npm run dev
 ```
+Open `http://localhost:5173`. Vite proxies `/api` requests to `http://localhost:8000`.
 
-The frontend will automatically proxy `/api` requests to `http://localhost:8000`.
-
----
-
-## 🧪 Running the Backend Test Suite
-
-Run the automated pytest suite covering optical quality gates, preprocessing parity, security validation, and endpoint contracts:
-
+### 4. Tests
 ```bash
-python -m pytest tests/test_backend.py -v
+python -m pytest tests/ -v
 ```
-
----
-
-## 🐳 Running with Docker
-
-Run the containerized backend:
-
-```bash
-# Build and start container
-docker compose up --build -d
-
-# Inspect health status
-curl http://localhost:8000/api/health
-```
-
----
-
-## 📡 Key API Endpoints
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/analyze` | Single dermal image clinical inference & skincare routine synthesis |
-| `POST` | `/api/analyze-multi` | Multi-image capture averaging mode (3 frames) |
-| `GET` | `/api/health` | Service health status and loaded model details |
-| `GET` | `/api/ready` | Readiness probe for Kubernetes / cloud orchestrators |
-| `GET` | `/api/model-info` | Real champion model benchmark accuracy, F1, and per-class metrics |
-| `GET` | `/api/classes` | Supported dermatological class hierarchy |
-
----
-
-## ⚠️ Medical Disclaimer
-
-*SkinSense AI is an informational screening aid powered by computer vision and deep learning. It does NOT constitute a clinical medical diagnosis or prescription. Always consult a board-certified dermatologist for persistent, suspicious, or painful skin conditions.*
